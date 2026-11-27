@@ -3490,6 +3490,39 @@ for (const [id, route] of Object.entries(ROUTES)) {
     }
 
     check(`article ${path} structured data`, problems.length === 0, problems.join('; '));
+
+    const visibleBreadcrumb = /<nav class="article-breadcrumb" aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/nav>/.exec(html);
+    const visibleNav = visibleBreadcrumb?.[2] ?? '';
+    const visibleLinks = [...visibleNav.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    const visibleItems = [...visibleNav.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+    const currentPage = /<li aria-current="page"[^>]*>([\s\S]*?)<\/li>/.exec(visibleNav)?.[1];
+    const visibleTitle = /<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/.exec(html)?.[1];
+    const expectedHome = `/${lang}/`;
+    const expectedHubPath = `/${lang}${lang === 'en' ? '/guides/' : '/guias/'}`;
+    const visibleProblems = [];
+
+    if (!visibleBreadcrumb) visibleProblems.push('missing visible breadcrumb navigation');
+    if (visibleBreadcrumb?.[1] !== (lang === 'en' ? 'Breadcrumb navigation' : 'Ruta de navegación')) {
+      visibleProblems.push(`unexpected accessible label ${visibleBreadcrumb?.[1]}`);
+    }
+    if (!/^\s*<ol\b[^>]*>/.test(visibleNav)) visibleProblems.push('breadcrumb must use an ordered list');
+    if (visibleItems.length !== 3 || !/^<li aria-current="page"/.test(visibleItems[2]?.[0] ?? '')) {
+      visibleProblems.push('breadcrumb must have three ordered entries with the current article last');
+    }
+    if (
+      visibleLinks.length !== 2 ||
+      visibleLinks[0]?.[1] !== expectedHome ||
+      visibleLinks[0]?.[2] !== 'GymLab' ||
+      visibleLinks[1]?.[1] !== expectedHubPath ||
+      visibleLinks[1]?.[2] !== (lang === 'en' ? 'Guides' : 'Guías')
+    ) {
+      visibleProblems.push(`unexpected visible breadcrumb links ${JSON.stringify(visibleLinks)}`);
+    }
+    if (!currentPage || currentPage.includes('<a ') || currentPage !== visibleTitle) {
+      visibleProblems.push('current article must be plain text marked aria-current="page"');
+    }
+
+    check(`article ${path} visible breadcrumb`, visibleProblems.length === 0, visibleProblems.join('; '));
   }
 }
 

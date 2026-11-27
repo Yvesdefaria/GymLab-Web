@@ -1,0 +1,61 @@
+# Visible article-to-hub breadcrumb
+
+## Objective
+
+Add a visible, accessible navigation trail to every bilingual article, connecting the homepage and localized guides hub to the current article.
+
+## Problem and why
+
+Article pages already emit a localized `BreadcrumbList` in JSON-LD, but readers have no visible breadcrumb navigation. The current page hierarchy supports the trail home → guides hub → article.
+
+## Scope and constraints
+
+- Render a visible breadcrumb in the shared `ArticleLayout`.
+- Use localized labels and real URLs: home → `/es/guias/` or `/en/guides/` → current article.
+- Ancestors are links; the current article is plain text marked `aria-current="page"`.
+- Add built-output checks for both locales and preserve existing JSON-LD, canonical, and hreflang behavior.
+- Do not add sibling-guide links or change article content in this subtask.
+- Keep the Phase 2 sibling-link count open: its 2–3 links conflict with Phase 11's six RelatedGuides cards and require a separate decision.
+
+## Authorized scope
+
+- `src/layouts/ArticleLayout.astro`
+- `scripts/check-i18n.mjs`
+- `PLAN.md`
+- `odd/tasks/article-hub-breadcrumb.md`
+
+## Route and trigger
+
+- Route: delegated direct, one bounded writer.
+- Trigger: the visible component, bilingual built-output assertions, and roadmap/task evidence require coordinated changes across multiple non-trivial files.
+- TDD: add the assertion first, build the static output, observe the expected failure, then implement.
+
+## Checklist
+
+- [x] **AHB-1** — Render and verify the localized visible article breadcrumb, then record the completed subtask and remaining sibling-link decision.
+
+## Acceptance criteria
+
+- Every built Spanish and English article shows a visible breadcrumb with the correct home, hub, and current-page entries.
+- Ancestor links resolve to built pages, the current entry is not linked, and it carries `aria-current="page"`.
+- Existing article JSON-LD and route metadata remain unchanged.
+- `npm run verify` passes.
+
+## Checks
+
+- TDD red: `cmd /c "npm run build && npm run check:i18n"` after adding assertions and before production changes.
+- Task closure: `npm run verify` (`check:copy`, build, then `check:i18n`).
+- Runtime check: inspect one Spanish and one English article at desktop and mobile widths for wrapping and clipping.
+
+## Progress
+
+- Started on `feat/article-structured-data` after AJS-1 commits `b2a2cb9` and `22c0908`.
+- Last committed-only RDD assessment for the slice from `188ace6`: `medium`, `under_budget` (239 lines).
+- TDD RED: `cmd /c "npm run build && npm run check:i18n"` built 1,592 pages, then failed the new visible-breadcrumb assertion on all 1,574 article routes because no breadcrumb navigation existed.
+- GREEN/closure: `npm run verify` passed: 40,137/40,137 copy checks, 1,592 pages built, and 29,521/29,521 i18n checks.
+- Runtime: the repo's `scripts/with_server.py` helper is absent; Python Playwright against `npm run preview` passed ES/EN articles at 1280px and 375px, confirming localized ancestor links, current-page text, wrapping, and no horizontal overflow.
+- The visible breadcrumb is complete. Sibling recommendations remain open; Phase 2's 2–3 links and Phase 11's six-card RelatedGuides spec still need an owner decision.
+
+## Next step
+
+Parent session to inspect and commit AHB-1 separately. Do not add a sibling list until the count mismatch is resolved.

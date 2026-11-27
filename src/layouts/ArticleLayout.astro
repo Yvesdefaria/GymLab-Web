@@ -77,6 +77,16 @@ const copy = {
   />
   <article class="article-page">
     <div class="frame">
+      <nav
+        class="article-breadcrumb"
+        aria-label={lang === 'en' ? 'Breadcrumb navigation' : 'Ruta de navegación'}
+      >
+        <ol>
+          <li><a href={`/${lang}/`}>GymLab</a></li>
+          <li><a href={`/${lang}${guidesHub.path}`}>{guidesHub.name}</a></li>
+          <li aria-current="page">{data.h1}</li>
+        </ol>
+      </nav>
       <header class="article-head">
         <div class="article-head__rule">
           <span class="article-head__label">{data.section}</span>
@@ -156,6 +166,38 @@ const copy = {
 <style>
   .article-page {
     padding-block: clamp(3rem, 6vw, 4.75rem) var(--floor-section);
+  }
+
+  .article-breadcrumb {
+    margin-bottom: 1.25rem;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .article-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-breadcrumb li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .article-breadcrumb li + li::before {
+    content: "›";
+    margin-right: 0.65rem;
+    color: var(--color-accent);
+  }
+
+  .article-breadcrumb a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   .article-head__rule {

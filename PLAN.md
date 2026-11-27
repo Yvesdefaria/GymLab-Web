@@ -106,9 +106,11 @@ come from the app-side roadmap (2026-11-13).
 - [x] Guides hub and global discovery shipped 2026-11-26: `/es/guias/` + `/en/guides/` with
       block/section anchors, the Explorar header panel and the site search. The cascade and
       `GUIDES_ENABLED` are gone. Evidence: `odd/tasks/header-search-session.md`.
-- [ ] Finish internal linking: every article is listed by the hub, but article → hub breadcrumbs
-      and 2–3 sibling links per article are still missing. Per-section hubs remain optional
-      (they would need unique copy).
+- [x] Visible article → hub breadcrumbs shipped 2026-11-27: homepage → localized guides hub → current
+      article, with localized labels. Evidence: `odd/tasks/article-hub-breadcrumb.md`.
+- [ ] Add sibling recommendations to each article. The count is unresolved: this phase says 2–3 links,
+      while Phase 11 specifies six RelatedGuides cards. Decide whether these describe one component
+      before implementing either list. Per-section hubs remain optional (they would need unique copy).
 - [ ] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
 - [ ] Deploy the redirect map with the first bulk publish: old slug → `/es/<slug>/` `301`, generated
       from the archive manifest, 20 sampled before release.
