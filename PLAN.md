@@ -107,7 +107,8 @@ come from the app-side roadmap (2026-11-13).
       block/section anchors, the Explorar header panel and the site search. The cascade and
       `GUIDES_ENABLED` are gone. Evidence: `odd/tasks/header-search-session.md`.
 - [x] Visible article → hub breadcrumbs shipped 2026-11-27: homepage → localized guides hub → current
-      article, with localized labels. Evidence: `odd/tasks/article-hub-breadcrumb.md`.
+      article, with localized labels. Evidence: commit `d3bec34`; `npm run verify` passed
+      (40,137 copy assertions, 1,592 pages, 29,521 i18n assertions).
 - [ ] Add sibling recommendations to each article. The count is unresolved: this phase says 2–3 links,
       while Phase 11 specifies six RelatedGuides cards. Decide whether these describe one component
       before implementing either list. Per-section hubs remain optional (they would need unique copy).
