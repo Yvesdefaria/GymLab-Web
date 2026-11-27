@@ -92,7 +92,8 @@ come from the app-side roadmap (2026-11-13).
 - [x] Add `Article` + `BreadcrumbList` JSON-LD to `ArticleLayout`: author = Organization GymLab,
       `dateModified` from valid `updated`, and no `datePublished` because reliable first-publication
       metadata is unavailable. The Organization author and `updated` field already exist, so the
-      content schema needs no expansion.
+      content schema needs no expansion. Evidence: commit `b2a2cb9`; `npm run verify` passed
+      (40,137 copy assertions, 1,592 pages, 27,947 i18n assertions).
 - [ ] Set `og:type=article` and a 1200×630 per-article OG image; keep pending until Phase 5 produces
       accurate per-article image derivatives.
 - [x] Extend `check:i18n` to assert each locale's article graph, source `updated`, Organization author,

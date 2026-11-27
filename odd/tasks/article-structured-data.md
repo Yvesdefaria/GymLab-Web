@@ -71,8 +71,11 @@ Article pages share `ArticleLayout`, but the rendered page currently has no arti
 - **Full verification:** `npm run verify` passed: `check:copy` 40,137/40,137, build 1,592 pages, and `check:i18n` 27,947/27,947.
 - Article schema uses the existing `updated` metadata when it is a valid calendar date, references the existing GymLab Organization as author, and omits `datePublished`. The gate checks both locale source entries against their generated graphs.
 - `PLAN.md` now leaves `og:type=article` pending and defers per-article image derivatives to Phase 5. The neutral-Spanish CTA copy was already present and is marked complete.
-- Runtime verification: N/A; static metadata is emitted at build time. No dependencies added; no commit, push, deploy, or native review performed.
+- Runtime verification: N/A; static metadata is emitted at build time. No dependencies added, pushed, or deployed.
+- Implementation work-unit commit: `b2a2cb9` (`feat(seo): add article structured data`).
+- Committed-only RDD assessment against branch point `188ace6`: `medium`, `review_due=false`, `under_budget`; the review boundary remains at the branch point for a later slice.
+- A workspace preflight requested intended-untracked selection before START; it created no lineage or review authority and was superseded by the committed-only assessment.
 
 ## Next step
 
-AJS-1 is implemented and verified. Parent review and the authorized work-unit commit remain.
+AJS-1 is implemented, verified, documented in `PLAN.md`, and committed. Next: Phase 2 internal linking, after its overlap with the related-guides plan is resolved.
