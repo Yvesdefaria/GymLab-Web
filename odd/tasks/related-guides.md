@@ -58,15 +58,17 @@ Articles currently provide a route back to the guides hub but no links to relate
 
 - Owner selected six cards from Phase 11; this supersedes Phase 2's older 2–3 link count.
 - Started on `feat/article-structured-data` after breadcrumb commits `d3bec34` and `f2c370f`.
-- Committed-only RDD assessment against branch point `188ace6`: `medium`, `under_budget` (386 changed lines). Keep `188ace6` as the review boundary.
+- Starting committed-only RDD assessment against branch point `188ace6`: `medium`, `under_budget` (386 changed lines). Keep `188ace6` as the review boundary.
 - TDD RED: `cmd /c "npm run build && npm run check:i18n"` built successfully, then failed as expected with 3,148 RelatedGuides/link assertions failing because the section was absent.
 - The English `By Muscle` block has only four articles total. Selection therefore prefers same-section results, fills from the same block, then uses remaining ranked same-locale articles to preserve exactly six links.
 - Runtime QA covered 28 route/viewport combinations across all observed locale/block values at 360, 390, 768, and 1280px, including an existing 60-character H1. It verified six built same-locale links, no self-link/page overflow, overflow-only controls, button endpoint states, keyboard scrolling, and reduced-motion behavior.
 - Screenshot review found no responsive overflow; Playwright screenshots are in the approved temp directory, not the repository.
 - The preview helper left its exact `astro preview` child listening after reporting shutdown; that process was stopped and port 4321 was confirmed clear.
 - Final `npm run verify` passed: 40,137/40,137 copy checks, 1,592 built pages, and 37,391/37,391 i18n checks.
-- No commit, push, deploy, or native review has been performed for RG-1; the parent will create the task commit after its review.
+- RG-1 work-unit commit: `e9701d7` (`feat(content): add related guide cards`).
+- Committed-only RDD assessment against `188ace6`: `medium`, `review_due=false`, `under_budget` (776 changed lines); keep the review boundary at `188ace6`.
+- No push, deploy, or native review has been performed for RG-1.
 
 ## Next step
 
-Parent reviews the verified diff and creates the separate RG-1 task commit.
+RG-1 is implemented, verified, documented, and committed. The optional editorial override remains deferred.

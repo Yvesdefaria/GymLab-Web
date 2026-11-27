@@ -109,10 +109,10 @@ come from the app-side roadmap (2026-11-13).
 - [x] Visible article → hub breadcrumbs shipped 2026-11-27: homepage → localized guides hub → current
       article, with localized labels. Evidence: commit `d3bec34`; `npm run verify` passed
       (40,137 copy assertions, 1,592 pages, 29,521 i18n assertions).
-- [ ] Add six same-locale RelatedGuides cards to each article, following Phase 11's scoring, fallback,
-      accessibility and responsive requirements. The owner selected six on 2026-11-27; implementation
-      is verified locally and awaiting its task commit. Do not add a separate 2–3 link list.
-      Per-section hubs remain optional.
+- [x] Add six same-locale RelatedGuides cards to each article, following Phase 11's scoring, fallback,
+      accessibility and responsive requirements. The owner selected six on 2026-11-27. Evidence:
+      commit `e9701d7`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
+      37,391 i18n assertions). Do not add a separate 2–3 link list. Per-section hubs remain optional.
 - [ ] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
 - [ ] Deploy the redirect map with the first bulk publish: old slug → `/es/<slug>/` `301`, generated
       from the archive manifest, 20 sampled before release.
@@ -256,6 +256,8 @@ relevance can be computed at build time and the section added once.
   text-first. The section does not go on the landing, the calculators or the legal pages in this phase.
 - **Acceptance:** every article ends with six working links to same-locale pages, no content file is
   edited, `check:copy` / build / `check:i18n` stay green, and no page overflows horizontally.
+- **Evidence:** commit `e9701d7`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
+  37,391 i18n assertions). The optional editorial override remains deferred.
 - **Trap:** a carousel that hides the links behind an interaction, or a card grid that ships the full
   hero in a thumbnail slot. This phase adds internal linking and navigation, not a new image pipeline.
 
