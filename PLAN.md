@@ -4,7 +4,7 @@ Handoff document to continue this project in a new session. Canonical project ru
 `AGENTS.md`. Closed work and the measurement baselines are archived in `COMPLETED.md`; task-by-task
 evidence lives in `odd/tasks/*.md` and in Engram (project `webgymlab`).
 
-Last updated: 2026-11-26.
+Last updated: 2026-11-27.
 
 ## Where we are
 
@@ -17,6 +17,9 @@ Last updated: 2026-11-26.
   **40,137/40,137**, `check:i18n` **26,373/26,373**. The live search index
   (`/search/es.json`) returns **787 guides, 53 sections and 7 pages**; `/es/` and `/en/`
   serve the new header. Runtime suite: **55/55**.
+- Production status above was last verified on 2026-11-26. The later article schema,
+  visible breadcrumb and RelatedGuides changes are implemented and verified on
+  `feat/article-structured-data`, but remain pending delivery and are not live.
 - The header is a global bar — brand, `Explorar`, search, language, CTA — and carries no
   landing anchors. The guides cascade was replaced by the Explorar panel; the hub lives at
   `/es/guias/` + `/en/guides/`. Handoff: `odd/tasks/header-search-session.md`.
@@ -38,9 +41,10 @@ Last updated: 2026-11-26.
 - Docs: `odd/tasks/content-library-session.md` (the handoff), `odd/tasks/content-pages.md` (the closed
   checklist), `odd/tasks/content-library-batch-79.md` (the last batch) and
   `odd/tasks/guides-page-contract.md` (the page contract and copy gate).
-- **No content rows are pending.** What is left is the phased work, not more pages: Phase 1 JSON-LD and
-  per-article OG, Phase 2's remaining internal links and `llms.txt`, Phase 3 CTA, Phase 5 image
-  pipeline, Phase 6 the Search Console reading, Phase 7 the scaling architecture.
+- **No content rows are pending.** The article schema, breadcrumb and RelatedGuides changes are
+  implemented on the feature branch and still need delivery. Remaining planned work includes
+  per-article OG images, Phase 2's `llms.txt` and confirmed legacy-URL migration, Phase 3 CTA, Phase 5
+  image pipeline, current Search Console review, and the remaining Phase 7 route-manifest cleanup.
 - **Follow-up:** ten hero pairs score 6 or less: the pre-existing exact duplicate
   (`remo-polea-sentado` with `superserie-de-espalda-para-terminar-tu-rutina`), and nine near pairs at
   3-6 (`aperturas-mancuernas-banco-inclinado` vs `press-inclinado-barra` at 3;
@@ -73,31 +77,25 @@ Ten marketing skills were run against the repo and the live zone (`seo-audit`, `
 `image`, `launch`). Conclusions are grouped into phases; each phase is a work unit. Phases 8 and 9
 come from the app-side roadmap (2026-11-13).
 
-**Correction to the record:** the first guide is built locally but **not deployed**.
-`https://gymlab.dev/es/rutinas-espalda/` and `/en/back-routines/` return `404`; the live
-`sitemap-0.xml` still publishes 12 URLs while `dist/` has 14. Local `main` is 2 commits ahead
-(`db3343b`, `ca8dd8e`).
+### Superseded pre-library instructions
 
-### Phase 0 — Ship what exists
-
-- [ ] Push `db3343b` + `ca8dd8e`; verify both article URLs return `200` and `sitemap-0.xml` has 14 URLs.
-- [ ] Fix the article language switch: it renders `/en/rutinas-espalda/` and `/es/back-routines/`, both
-      `404`. `localeSwitchPath` only swaps the prefix because the article pair is not in `ROUTES`.
-      Pass `alternates` into `Header` or resolve the slug from the collection.
-- [ ] Extend `check:i18n` to assert every `lang-switch` href resolves to a built file. The gate
-      validates canonical and hreflang (correct), not the visible switcher.
+The old Phase 0 instructions are closed history: the 787-page bilingual guide library is deployed
+(see `odd/tasks/content-library-session.md`). The deployed baseline already included article language
+alternates and a `lang-switch` assertion (verified in commit `188ace6`). Only the newer Article
+JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 1 — Article contract
 
-- [x] Add `Article` + `BreadcrumbList` JSON-LD to `ArticleLayout`: author = Organization GymLab,
+- [x] Implement `Article` + `BreadcrumbList` JSON-LD in `ArticleLayout`: author = Organization GymLab,
       `dateModified` from valid `updated`, and no `datePublished` because reliable first-publication
       metadata is unavailable. The Organization author and `updated` field already exist, so the
-      content schema needs no expansion. Evidence: commit `b2a2cb9`; `npm run verify` passed
-      (40,137 copy assertions, 1,592 pages, 27,947 i18n assertions).
+      content schema needs no expansion. Verified on the feature branch; pending delivery.
+      Evidence: commit `b2a2cb9`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
+      27,947 i18n assertions).
 - [ ] Set `og:type=article` and a 1200×630 per-article OG image; keep pending until Phase 5 produces
       accurate per-article image derivatives.
 - [x] Extend `check:i18n` to assert each locale's article graph, source `updated`, Organization author,
-      and localized canonical breadcrumb.
+      and localized canonical breadcrumb. Verified on the feature branch; pending delivery.
 - [x] Fix the voseo in the article CTA ("Llevá" → "Lleva"); `ArticleLayout` currently uses neutral
       Spanish copy.
 
@@ -106,16 +104,19 @@ come from the app-side roadmap (2026-11-13).
 - [x] Guides hub and global discovery shipped 2026-11-26: `/es/guias/` + `/en/guides/` with
       block/section anchors, the Explorar header panel and the site search. The cascade and
       `GUIDES_ENABLED` are gone. Evidence: `odd/tasks/header-search-session.md`.
-- [x] Visible article → hub breadcrumbs shipped 2026-11-27: homepage → localized guides hub → current
-      article, with localized labels. Evidence: commit `d3bec34`; `npm run verify` passed
-      (40,137 copy assertions, 1,592 pages, 29,521 i18n assertions).
+- [x] Visible article → hub breadcrumbs implemented and verified on the feature branch; pending
+      delivery: homepage → localized guides hub → current article, with localized labels. Evidence:
+      commit `d3bec34`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
+      29,521 i18n assertions).
 - [x] Add six same-locale RelatedGuides cards to each article, following Phase 11's scoring, fallback,
-      accessibility and responsive requirements. The owner selected six on 2026-11-27. Evidence:
-      commit `e9701d7`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
-      37,391 i18n assertions). Do not add a separate 2–3 link list. Per-section hubs remain optional.
+      accessibility and responsive requirements. The owner selected six on 2026-11-27. Implemented
+      and verified on the feature branch; pending delivery. Evidence: commit `e9701d7`;
+      `npm run verify` passed (40,137 copy assertions, 1,592 pages, 37,391 i18n assertions).
+      Do not add a separate 2–3 link list. Per-section hubs remain optional.
 - [ ] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
-- [ ] Deploy the redirect map with the first bulk publish: old slug → `/es/<slug>/` `301`, generated
-      from the archive manifest, 20 sampled before release.
+- [ ] Plan a follow-up legacy-URL migration using the archive manifest as the source: validate a
+      sample before release, then map confirmed old slugs to their current routes with `301`s.
+      URL mapping gaps remain for an owner/content decision; do not infer or invent mappings.
 
 ### Phase 3 — Conversion
 
@@ -123,8 +124,8 @@ come from the app-side roadmap (2026-11-13).
       chips below say "Próximamente en Google Play / App Store", and the email FAQ asks to hear about
       a launch of something already usable. Split: web app = "Probar en el navegador"; stores =
       "Avísame cuando llegue".
-- [ ] Change the article CTA from "Descargar la app" to "Abrir la app"; it currently promises a
-      download that does not exist.
+- [x] Article CTA already says "Abrir la app" in the deployed baseline (`188ace6`,
+      `src/layouts/ArticleLayout.astro`); no CTA code change is needed.
 - [ ] Add a trust line by every CTA: "Sin cuenta · Gratis · Tus datos en tu teléfono" (all true).
 - [ ] Add a chooser above the eleven tables: goal → routine → days, so the reader picks in ten seconds.
 
@@ -139,62 +140,65 @@ come from the app-side roadmap (2026-11-13).
 
 ### Phase 5 — Images
 
-- [ ] Build the image pipeline before article #2: move heroes to `src/assets`, render `<Picture>` with
-      AVIF/WebP at 480/768/1200 px, quality ~80, budget ≤150 KB at 1200 px. The current hero is a
-      single 3375×2250 JPEG at 462 KB with no `srcset`.
-- [ ] Make `heroSource`, `heroLicense` and `heroAuthor` **required** frontmatter. 792 images cannot be
-      audited retroactively; a required field is the only ledger that survives.
+- [ ] Build the image pipeline before the next new content/image surface and per-article OG derivatives:
+      move heroes to `src/assets`, render `<Picture>` with AVIF/WebP at 480/768/1200 px, quality ~80,
+      budget ≤150 KB at 1200 px. Existing hero images are not retroactively optimized by this task.
+- [ ] Make `heroSource`, `heroLicense` and `heroAuthor` **required** frontmatter for new image entries.
+      The existing library is legacy and is not retrofitted here: 787 published bilingual guides use
+      787 unique hero paths. Retain the current image constraints for future entries.
 - [ ] Add `/content/*` to `public/_headers`; heroes carry no cache rule today.
 - [ ] Keep every image vendored: the CSP is `img-src 'self'`, so hotlinked sources break when the CSP
       leaves report-only.
 
-### Phase 6 — Scale, after the template is right
+### Phase 6 — Scale and measurement
 
-- [x] 20-article pilot and 20-exercise pilot, then measure before scaling to 792 / 873. **46 pages
-      built; the measurement on 2026-11-19 is still pending.**
-- [ ] Read Search Console on **2026-11-19** before adding volume.
-- [ ] Ordering guard: every page must ship an asset the original lacked (unique prose, data, images) or
-      792 pages repeat the same thin/duplicate-content risk as 873 template pages.
+- [x] Historical pilot: the 20-article and 20-exercise pilots were completed; 46 pages were built.
+      The measurement due 2026-11-19 was not verified in the available evidence. The library has since
+      shipped, so this is not a current pre-scale gate.
+- **Ongoing guard for future additions:** each new page must add something the original lacked
+  (unique prose, data or imagery). The 787-page library is already shipped; apply this gate before any
+  further content expansion rather than treating it as a pending pilot task.
 
-### Phase 7 — Scaling architecture (deferred, 2026-11-06)
+### Phase 7 — Remaining scaling architecture
 
-- **Audit and acceptance criteria:** `odd/tasks/architecture-scaling.md`; this phase starts after the
-  current content batch and does not change the page chrome.
+- **Audit and acceptance criteria:** `odd/tasks/architecture-scaling.md`. The content library, guides
+  hub and collection-derived navigation are already shipped; remaining architecture work is
+  independent of publishing that content and does not change the page chrome.
 - [ ] Generate one bilingual article manifest from the frontmatter `alternate` and consume it in
       `astro.config.mjs` and `scripts/check-i18n.mjs`; remove the manual `ROUTE_PAIRS` / `PAGES` /
-      `ROUTES` duplication. Keep the gate strict.
-- [ ] Generate or validate `src/data/guides-nav.ts` (counts, section hrefs, block hrefs) from the
-      published pages; replace the hardcoded 792 and `#` hrefs. Flip `GUIDES_ENABLED` only when
-      `/es/guias/` and the section hubs exist.
+      `ROUTES` duplication. Keep the gate strict. This remains useful route-manifest cleanup; it no
+      longer gates the live guide hub or library.
+- [x] Derive guide navigation counts and links from the article collection; the hub is live and
+      `GUIDES_ENABLED` has been removed. Evidence: `src/lib/guides-nav.ts` and
+      `odd/tasks/header-search-session.md`.
 - [ ] Optional: extract shared calculator chrome/styles for the 3 calculator pages; keep the math in
       `src/lib/calculators.ts`; do not build a universal page component.
 - [ ] Keep the composition: `BaseLayout` → Header/Footer; `ArticleLayout`/`LegalLayout` →
       `BaseLayout`; no page-level chrome. Header/Footer changes remain one-file changes.
-- **Trap:** scaling either archive before the template is right ships every defect 1,584 times; the
-  sequence is to ship one, fix the contract, build the hub, then scale.
+- **Trap:** a template defect multiplies across bulk content; the pilot and hub are historical
+  milestones, not pending delivery steps.
 
-### Phase 8 — Analytics: GA4 + Search Console + MCP
+### Phase 8 — Analytics policy and Search Console
 
 - [x] Search Console verified by DNS and sitemap submitted on 2026-10-30 (see *Owner actions*).
-- [ ] Create the GA4 property and a web data stream for `gymlab.dev`; obtain the `G-XXXXXXXXXX`
-      measurement ID. GA4 does not exist today: no `gtag`, no measurement ID, no analytics vendor.
-- [ ] Add the tag in the Astro layout, gated by an explicit consent banner: default state *denied*,
-      `gtag` never fires before an explicit choice, reject as prominent as accept, no pre-checked box,
-      and the privacy page explains what is collected and how to withdraw.
-- [ ] Confirm the tag with Realtime, then link Search Console to GA4 for query-level joins.
-- [ ] Install the GA4 and Search Console MCP servers and prove each with a real query against this
-      property, not a handshake. An MCP pointed at a property with no tag returns nothing, so this
-      step comes last.
+- **GA4 is blocked by policy:** `AGENTS.md` requires a fully static site with no data capture and
+  cookieless analytics only. Do not create a GA4 property, add a tag or consent flow, or connect an
+  analytics MCP unless the owner explicitly changes that policy.
+- **Search Console MCP remains separate from GA4:** a read-only integration may be considered
+  independently. Credentials and query status are unverified; connecting it requires appropriate
+  owner authorization. Current Search Console results remain unverified.
 
 ### Phase 9 — Calculators from the app
 
-- [ ] Copy the nine pure calculators (`oneRepMax`, `imc`, `tdee`, `macros`, `navy`, `bodyComposition`,
-      `water`, `plates`, `converter`) and `calculators.vectors.json` verbatim from
-      `ProyectoGymLab/odd/tasks/fase-146-calculadoras-compartidas.md`; do not reimplement any formula.
+- [ ] Reuse the existing bilingual 1RM, BMI and TDEE pages; add only the six remaining calculators
+      (`macros`, `navy`, `bodyComposition`, `water`, `plates`, `converter`). Copy those formulas and
+      `calculators.vectors.json` verbatim from `ProyectoGymLab/odd/tasks/fase-146-calculadoras-compartidas.md`;
+      do not reimplement any formula.
 - [ ] Add a parity test that runs the vectors against the local copy; a drifted formula fails here.
 - [ ] Build the content around the math: explanation, formula used, worked example, edge cases.
-- [ ] Ship one static page per calculator in both locales with the bilingual/canonical contract and
-      the existing calculator JSON-LD; close when `npm run build` and `npm run check:i18n` are green.
+- [ ] Add one static page per remaining calculator in both locales with the bilingual/canonical
+      contract and existing calculator JSON-LD; close when `npm run build` and `npm run check:i18n`
+      are green.
 
 ### Phase 10 — Coupling audit and themeability (2026-11-16)
 
@@ -230,15 +234,15 @@ change.
 ### Phase 11 — Related guides at the end of every article (2026-11-21)
 
 Owner question behind this phase: every article should end with a carousel of similar or interesting
-pages, without editing 1,002 files. Measured today: every article renders through `ArticleLayout.astro`,
-the frontmatter already carries `block`, `section` and 3-5 `tags`, the content has zero inline images
-and zero per-page CSS, and the route is a 24-line wrapper that already reads the collection. The
-relevance can be computed at build time and the section added once.
+pages. The library has 787 guides per locale (1,574 article files); every article renders through the
+shared `ArticleLayout.astro`, so the section can be added once without per-article edits. The
+frontmatter carries `block`, `section` and 3-5 `tags`, and relevance can be computed at build time.
 
 - [x] Build `src/components/RelatedGuides.astro`: `getCollection('articles')`, keep the same `lang`,
       exclude the current entry, score same `section` +3, same `block` +1, each shared tag +1, take six,
-      break ties by title. Fallback to the same block when the section has fewer than six. The
-      collection is cached by Astro, so build time does not grow per page.
+      break ties by title. If the section has fewer than six, fill from the same block; if that still
+      leaves fewer than six, fill from ranked same-locale results. The collection is cached by Astro,
+      so build time does not grow per page.
 - [x] Render a `<section>` with a heading ("Más de <section>", EN "More on <section>") and a horizontal
       scroller with `scroll-snap-type: x mandatory`; cards show the section label, the title and an
       arrow. No autoplay, no infinite loop, no framework.
@@ -257,7 +261,8 @@ relevance can be computed at build time and the section added once.
 - **Acceptance:** every article ends with six working links to same-locale pages, no content file is
   edited, `check:copy` / build / `check:i18n` stay green, and no page overflows horizontally.
 - **Evidence:** commit `e9701d7`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
-  37,391 i18n assertions). The optional editorial override remains deferred.
+  37,391 i18n assertions). Implemented and verified on the feature branch; pending delivery. The
+  optional editorial override remains deferred.
 - **Trap:** a carousel that hides the links behind an interaction, or a card grid that ships the full
   hero in a thumbnail slot. This phase adds internal linking and navigation, not a new image pipeline.
 
@@ -276,10 +281,9 @@ analytics, not a technical debt.
       app (IndexedDB, Health Connect, Sentry, PostHog). Add the identity and one website section: no
       cookies, no analytics, no forms; the only personal data is the email a reader sends; Cloudflare
       processes technical logs for security. Keep it true or do not publish it.
-- [ ] **Cookie policy and consent banner only when non-exempt cookies exist.** If Phase 8 adds GA4, then
-      and only then: a page with a real inventory (name, provider, purpose, expiry) and a banner where
-      reject is as easy as accept, default denied, nothing fires before the choice. Do not publish a
-      cookie policy for cookies the site does not set: an inaccurate inventory is worse than none.
+- [ ] **Cookie policy and consent banner only if the owner explicitly changes the analytics policy**
+      and approves non-exempt cookies. Do not publish an inaccurate inventory or add tracking under
+      the current no-data-capture, cookieless-analytics rule.
 - **Verified, nothing to do:** slugs are already translated per locale in all 787 pairs (the `/content/`
       path is the hero folder, not a route); hreflang is reciprocal with `x-default` pointing at the
       Spanish URL and `check:i18n` asserts it; `/` answers `302 → /es/` and every pair carries its
@@ -297,9 +301,6 @@ analytics, not a technical debt.
 
 - [ ] **Routine pages** from the app seed — **blocked by decision**: which routines to publish and the
       shape of the seed.
-- [ ] **Search Console reading at 4 weeks** — first useful read ~**2026-11-19**. Prioritise by real
-      impressions, not intuition. Verification is done; submitting the sitemap is the open step and
-      lives under *Search Console* in owner actions below.
 - [x] **Social card completed** (2026-10-29, `99f1ed2`): `twitter:image:alt`, `og:image:type` and
       `og:locale:alternate`, plus three gate assertions per landing.
 - **Deliberately not done, with reasons:**
@@ -326,24 +327,24 @@ analytics, not a technical debt.
 - [ ] **LCP**: re-check the hero `preload` and the five `woff2`. The 3.31 s baseline (12 of 28 samples
       above 2.5 s) was measured **with** `early_hints` on, so it is not a clean baseline either way.
       Needs a fresh reading after the revert.
-- [ ] **Zero external referrers**: nobody arrives from search or social. Crosses with T15.
-      **Unverifiable with the current token**: `clientRefererHost` returns `403` (see the blockers
-      table). Needs a wider analytics scope before this claim can be confirmed or denied.
+- [ ] **Verify external referrers from search/social.** The earlier zero-referrer claim is unverified;
+      `clientRefererHost` returned `403` with the available token. A wider analytics scope is needed
+      before the claim can be confirmed or denied.
 
 ### T17 — Layout, open items
 
-- [ ] **Site-wide horizontal overflow at 768-820 px.** Every page, including the landing (`/es/`),
-      scrolls ~51 px sideways at exactly 768 px and ~1 px at 820; 700 and 900 are clean. It predates
-      batches 33-35 and is not caused by the article tables. Find the element that keeps its width
-      when the article grid switches at 900 px.
+- [ ] **Last observed site-wide horizontal overflow at 768-820 px** (not reverified): pages including
+      the landing (`/es/`) scrolled ~51 px sideways at exactly 768 px and ~1 px at 820; 700 and 900
+      were clean. Reproduce before treating this historical measurement as current, then locate the
+      element that keeps its width when the article grid switches at 900 px.
 - [x] **Long rep strings in routine tables** (2026-11-17): the reps column was `nowrap` above the
       mobile breakpoint, so five-number strings clipped between 768 and 1280 px. The cells now wrap
       at every width; short strings look identical.
 
 ## Owner actions (not delegable)
 
-- [ ] **2FA on the Cloudflare account.** Verified still off on 2026-10-28. The account has a single
-      user holding Super Administrator - All Privileges, so one password is the whole domain.
+- [ ] **2FA on the Cloudflare account.** Last verified off on 2026-10-28; current state is unverified.
+      The account had a single user holding Super Administrator - All Privileges at that check.
 - [ ] **Automatic renewal at DonDominio** — the only open item left from T9.
 - [ ] **DNSSEC** — load the DS record at DonDominio.
 - [ ] **DMARC: `p=none` → `p=quarantine`.** The record exists and is valid, so mail is not being
@@ -356,56 +357,47 @@ analytics, not a technical debt.
 
 ### Search Console — get the site indexed
 
-**State:** the Domain property is **already verified by DNS**. The `google-site-verification=4FZDknwez…`
-TXT sits on the apex, so it covers `gymlab.dev`, `www.gymlab.dev` and `app.gymlab.dev`. What is *not*
-confirmed is the sitemap submission — and nothing gets indexed until Google crawls.
+**Historical baseline:** the Domain property was verified by DNS and
+`https://gymlab.dev/sitemap-index.xml` was submitted on 2026-10-30; at that time it reported *Correcto*
+for 12 URLs (6 pages × 2 locales), before the current 1,588-URL sitemap was built. That historical
+submission does not establish current sitemap, indexing, coverage or performance status.
 
-This is the bottleneck for every SEO change shipped on 2026-10-29: 12 URLs, the calculator schema and
-the landing graph are invisible until they are crawled.
-
-- [x] **Submit `https://gymlab.dev/sitemap-index.xml`** under *Sitemaps* — **done 2026-10-30**, status
-      *Correcto*. It publishes 12 URLs (6 pages × 2 locales) with `hreflang` alternates.
-      Gotcha that cost a round trip: the field takes a **full URL on a Domain property** and **a bare
-      path on a URL-prefix property**. Typing the wrong one for the selected property returns
-      "not a valid path".
-- [ ] **Request indexing** in *URL Inspection* for the four that matter most, one at a time (the daily
-      quota is small): `/es/`, `/en/`, `/es/calculadora-imc/`, `/es/calcular-calorias/`.
-- [ ] **Check coverage after 48–72 h**: 12 discovered, and the only exclusions should be the `noindex`
-      redirect stubs plus `app.gymlab.dev`.
-- [ ] **Confirm the enhancements appear**: `SoftwareApplication` on the landing and `BreadcrumbList` on
-      the calculators show up under *Enhancements* once crawled.
-- [ ] **First useful Performance read ~2026-11-19.** Anything optimised before that date is a guess.
+- [ ] **Current Search Console review (owner/external check):** inspect the current sitemap status and
+      indexing, coverage and performance data against the 1,588-URL sitemap. Record only live results;
+      current Search Console state is unverified. Decide from that evidence whether a submission update
+      or URL Inspection requests are needed. Do not assume discovered/indexed counts.
 
 ## Pending native review
 
-**Open transaction `review-bf1585fd7f8b1c1f` (2026-11-08/09).** Created for the batch 10 route
-registration only: base tree `1c601a15…b0643`, candidate `a0c88663…d2dde`, 6 files, 279 changed
-lines, risk `medium` (executable change in `astro.config.mjs`), one selected lens `review-reliability`,
-correction budget 140. The reviewer task was interrupted before it produced a capture, so the
-transaction is still in state `reviewing` with **no verdict and no receipt**. Nothing was mutated:
-no correction ran, no authority was burned. Resume with the bound
-`gentle-ai review status` for that lineage and repository context, or leave it open; delivery is
-under ordinary repository policy either way.
+**Historical snapshot from 2026-11-08/09; current authority state is unverified.** The notes below
+describe what was recorded then, not a live review status. Do not treat them as a runnable command or
+infer current lineage/status tokens. Any follow-up requires the owner/operator to establish authority
+through the current approved native workflow.
 
-Two facts worth keeping:
+The snapshot concerned transaction `review-bf1585fd7f8b1c1f`, created for batch 10 route registration:
+base tree `1c601a15…b0643`, candidate `a0c88663…d2dde`, 6 files, 279 changed lines, risk `medium`
+(executable change in `astro.config.mjs`), one selected lens `review-reliability`, correction budget
+140. At the time, the reviewer task had been interrupted before capture, with no verdict or receipt.
+No correction had run and no authority had been burned.
+
+Two historical learnings worth keeping:
 
 - The **whole batch** (base `6547621`, 36 files, 2,131 lines) was consented to and refused by the
-  native preflight with `lens_context_budget_exceeded`. That stop is terminal: no authority is
-  created, retrying the same candidate cannot succeed, and the fix is smaller candidates. The 20
-  article files are therefore **not** natively reviewed; they are covered by `check:copy`,
-  `check:i18n`, the internal-link resolution check and the TOC-anchor check.
-- The stale `review-bb1b28cdd5e6324c` record (2026-10-24) no longer exists in the authority store:
-  `review status` reports zero lineages. There is nothing to resolve there.
-
-A decline or an open transaction never disables RDD: `gentle-ai review mode status` reads `on`,
-decided by the global scope, with the clone-local scope unset.
+  native preflight with `lens_context_budget_exceeded`. The recorded preflight stop was terminal:
+  no authority was created, retrying the same candidate could not succeed, and the fix was smaller
+  candidates. At the time, the 20 article files were not natively reviewed; the recorded coverage
+  was `check:copy`, `check:i18n`, the internal-link resolution check and the TOC-anchor check.
+- At the time of the snapshot, the stale `review-bb1b28cdd5e6324c` record (2026-10-24) was absent
+  from the authority store, and the recorded review mode was on at global scope. Neither observation
+  establishes current native-review state.
 
 ## Pending in the app repo
 
-**Nothing.** On 2026-11-04 the owner authorized the pushes: `main` went `bdad47f7` → `7e575b8f`
-(58 commits, including the PWA auto-update merge) and then `7e575b8f` → `4e5f5c55` (F139.18 plus the
-`app.gymlab.dev` soft-404 fix). Local and `origin/main` are in sync, and the soft-404 fix is deployed
-as Worker version `383f72c2`.
+The authorized app code pushes and `app.gymlab.dev` soft-404 deployment were completed on 2026-11-04:
+`main` went `bdad47f7` → `7e575b8f` (58 commits, including the PWA auto-update merge), then
+`7e575b8f` → `4e5f5c55` (F139.18 plus the soft-404 fix), deployed as Worker version `383f72c2`.
+App repository status was last verified on 2026-11-04, not currently. The app beacon and Play Console
+declarations remain owner-gated open items above; the earlier code push does not close them.
 
 ## Deployed on 2026-10-29
 
@@ -597,14 +589,16 @@ custom ruleset back to its single original rule.
       **317/317**. Evidence in `odd/tasks/en-calculator-slugs.md`.
 - [ ] Grow the three calculator pages to 800+ words before building new ones.
 - [ ] Publish `llms.txt`.
-- [ ] 20-exercise pilot before the full 873-page catalogue (thin-content risk).
+- [x] 20-exercise pilot completed; its measurement was not verified in the available evidence.
+      See Phase 6 and the current Search Console review above before planning further scale.
 - [ ] Revisit the `/signup` 403 before F133 ships accounts.
 
 ### Strategic read
 
-The bottleneck is not security or performance: it is 12 indexable URLs against 873 exercises,
-68 routines and 9 calculators. The pSEO catalogue stays a product decision (see Backlog), but the
-sequence is now explicit: fix measurement, ship the 20-exercise pilot, measure, then scale.
+Current Search Console coverage is unverified. The 12-URL submission was only the 2026-10-30
+baseline, before the current 1,588-URL sitemap; it is not a current indexed/discovered count. The
+pSEO catalogue remains a product decision (see Backlog). Use the current Search Console review above
+to inform any further scaling rather than assuming indexation.
 
 ## Reading analytics
 
@@ -635,9 +629,11 @@ sequence is now explicit: fix measurement, ship the 20-exercise pilot, measure, 
 1. Read `AGENTS.md`, this file and `COMPLETED.md`; then `odd/tasks/` for the task at hand.
 2. Optional memory context: Engram project `webgymlab`.
 3. `npm install` if `node_modules` is missing → `npm run dev` to preview.
-4. **The content library is finished (787/792, fully deployed)** and the header/search shipped
-   (handoff: `odd/tasks/header-search-session.md`). Start from *Legal and compliance*, then Phase 1
-   (JSON-LD/OG), Phase 2's remaining `llms.txt` and the redirect map.
+4. The content library (787 bilingual pages), guides hub, header and search are deployed
+   (`odd/tasks/header-search-session.md`). The latest article schema, visible breadcrumb and
+   RelatedGuides commits are branch-only and pending delivery; do not describe them as live.
+   After delivering that work, next open planned items include the current Search Console review and
+   `llms.txt`. Owner-gated actions remain subject to owner authorization.
 5. Pick the first unchecked item above; follow repo conventions (work-unit commits, no AI attribution).
 6. Verify with `npm run build` **then** `npm run check:i18n`.
 
