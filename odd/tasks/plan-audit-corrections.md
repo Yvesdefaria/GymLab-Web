@@ -53,7 +53,7 @@ The plan mixes old pre-library instructions with current work. Some phases repea
 
 ## Progress
 
-- Current branch: `feat/article-structured-data`, latest commit `9ae8987`.
+- Task started on branch `feat/article-structured-data` at HEAD `51faeb1`; correction work-unit commit is `9ae8987`.
 - Recent article work is committed locally but not pushed or deployed.
 - Parent verified current `PLAN.md` sections and `AGENTS.md` analytics constraint; explorer mapped the full plan and cross-references.
 - Removed the obsolete Phase 0 instructions; marked the guide hub/navigation complete and retained the bilingual route-manifest cleanup as independent remaining work.
