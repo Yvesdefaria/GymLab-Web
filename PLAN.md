@@ -89,11 +89,16 @@ come from the app-side roadmap (2026-11-13).
 
 ### Phase 1 — Article contract
 
-- [ ] Add `Article` + `BreadcrumbList` JSON-LD to `ArticleLayout`: author = Organization GymLab,
-      real `datePublished`/`dateModified`. Articles currently ship **zero** structured data.
-- [ ] Set `og:type=article` and a 1200×630 per-article OG image; `og:type` stays `website` today.
-- [ ] Add `author` and dates to the content schema; extend the gate to assert the article graph.
-- [ ] Fix the voseo in the article CTA ("Llevá" → "Lleva") and align it with the neutral-Spanish rule.
+- [x] Add `Article` + `BreadcrumbList` JSON-LD to `ArticleLayout`: author = Organization GymLab,
+      `dateModified` from valid `updated`, and no `datePublished` because reliable first-publication
+      metadata is unavailable. The Organization author and `updated` field already exist, so the
+      content schema needs no expansion.
+- [ ] Set `og:type=article` and a 1200×630 per-article OG image; keep pending until Phase 5 produces
+      accurate per-article image derivatives.
+- [x] Extend `check:i18n` to assert each locale's article graph, source `updated`, Organization author,
+      and localized canonical breadcrumb.
+- [x] Fix the voseo in the article CTA ("Llevá" → "Lleva"); `ArticleLayout` currently uses neutral
+      Spanish copy.
 
 ### Phase 2 — Information architecture and discovery
 

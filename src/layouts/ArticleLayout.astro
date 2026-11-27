@@ -4,6 +4,8 @@
 // numbered index and long-form prose. Canonical and hreflang are passed
 // explicitly because the slug changes per locale.
 import BaseLayout from './BaseLayout.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { article, breadcrumbList, organization } from '../lib/schema';
 
 interface Heading {
   depth: number;
@@ -37,8 +39,13 @@ const data = entry.data as {
 const lang = data.lang;
 const slug = entry.id.split('/').slice(1).join('/');
 const path = `/${lang}/${slug}/`;
+const schemaPath = `/${slug}`;
 const esPath = lang === 'es' ? path : data.alternate;
 const enPath = lang === 'en' ? path : data.alternate;
+const guidesHub = {
+  es: { path: '/guias/', name: 'Guías' },
+  en: { path: '/guides/', name: 'Guides' },
+}[lang];
 
 const toc = headings.filter((heading) => heading.depth === 2);
 // The lead lives in the frontmatter as plain text; only bold survives as markup.
@@ -60,6 +67,14 @@ const copy = {
   canonicalPath={path}
   alternates={{ es: esPath, en: enPath }}
 >
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      article(lang, schemaPath, data.h1, data.description, data.updated),
+      breadcrumbList(lang, schemaPath, data.h1, guidesHub),
+    ]}
+  />
   <article class="article-page">
     <div class="frame">
       <header class="article-head">

@@ -101,7 +101,12 @@ export function webApplication(
   };
 }
 
-export function breadcrumbList(lang: Lang, path: string, name: string): SchemaNode {
+export function breadcrumbList(
+  lang: Lang,
+  path: string,
+  name: string,
+  parent?: { path: string; name: string },
+): SchemaNode {
   const url = pageUrl(lang, path);
 
   return {
@@ -109,7 +114,43 @@ export function breadcrumbList(lang: Lang, path: string, name: string): SchemaNo
     '@id': `${url}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'GymLab', item: pageUrl(lang) },
-      { '@type': 'ListItem', position: 2, name, item: url },
+      ...(parent
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: parent.name,
+              item: pageUrl(lang, parent.path),
+            },
+          ]
+        : []),
+      { '@type': 'ListItem', position: parent ? 3 : 2, name, item: url },
     ],
+  };
+}
+
+const isIsoDate = (value: string): boolean => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
+
+export function article(
+  lang: Lang,
+  path: string,
+  headline: string,
+  description: string,
+  updated: string,
+): SchemaNode {
+  const url = pageUrl(lang, path);
+
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline,
+    description,
+    dateModified: isIsoDate(updated) ? updated : undefined,
+    author: { '@id': ORGANIZATION_ID },
+    mainEntityOfPage: { '@id': url },
   };
 }

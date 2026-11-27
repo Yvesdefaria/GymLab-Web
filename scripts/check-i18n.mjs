@@ -3411,6 +3411,88 @@ for (const { path, term } of CALC_PAGES) {
   check(`calc ${path} has no dangling @id`, dangling.length === 0, dangling.join(', '));
 }
 
+// Every non-site route in ROUTES is a bilingual article. Compare dateModified
+// with the matching collection entry for each locale.
+const NON_ARTICLE_ROUTE_IDS = new Set([
+  'home',
+  'privacy',
+  'terms',
+  'oneRm',
+  'bmi',
+  'calories',
+  'guides',
+]);
+
+for (const [id, route] of Object.entries(ROUTES)) {
+  if (NON_ARTICLE_ROUTE_IDS.has(id)) continue;
+
+  for (const lang of ['es', 'en']) {
+    const path = `/${lang}${route[lang]}/`;
+    const sourcePath = join('src', 'content', 'articles', lang, `${route[lang].slice(1)}.md`);
+    const source = readFileSync(sourcePath, 'utf8');
+    const expectedUpdated = /^updated:\s*"([^"]+)"$/m.exec(source)?.[1];
+    const html = readFileSync(fileFor(path), 'utf8');
+    const canonical = `${ORIGIN}${path}`;
+    const blocks = [
+      ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    ].map((match) => match[1]);
+    let nodes = [];
+    let parseError = '';
+
+    try {
+      nodes = JSON.parse(blocks[0] ?? '{}')['@graph'] ?? [];
+    } catch (error) {
+      parseError = String(error);
+    }
+
+    const articles = nodes.filter((node) => node['@type'] === 'Article');
+    const organizations = nodes.filter((node) => node['@type'] === 'Organization');
+    const breadcrumbs = nodes.filter((node) => node['@type'] === 'BreadcrumbList');
+    const article = articles[0];
+    const organization = organizations[0];
+    const breadcrumb = breadcrumbs[0];
+    const breadcrumbItems = breadcrumb?.itemListElement ?? [];
+    const expectedHub = `${ORIGIN}/${lang}/${lang === 'en' ? 'guides' : 'guias'}/`;
+    const problems = [];
+
+    if (blocks.length !== 1 || !nodes.length) problems.push(parseError || `got ${blocks.length} graph blocks`);
+    if (articles.length !== 1) problems.push(`expected one Article, got ${articles.length}`);
+    if (organizations.length !== 1) problems.push(`expected one Organization, got ${organizations.length}`);
+    if (breadcrumbs.length !== 1) problems.push(`expected one BreadcrumbList, got ${breadcrumbs.length}`);
+    if (article) {
+      if (article.author?.['@id'] !== organization?.['@id']) problems.push('author does not reference Organization');
+      if (Object.hasOwn(article, 'datePublished')) problems.push('datePublished must be absent');
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(expectedUpdated ?? '') ||
+        article.dateModified !== expectedUpdated
+      ) {
+        problems.push(`dateModified ${article.dateModified} does not match updated ${expectedUpdated}`);
+      }
+      if (article.mainEntityOfPage?.['@id'] !== canonical) {
+        problems.push(
+          `mainEntityOfPage ${article.mainEntityOfPage?.['@id']} does not match ${canonical}`,
+        );
+      }
+    }
+    if (
+      breadcrumbItems.length !== 3 ||
+      breadcrumbItems[0]?.position !== 1 ||
+      breadcrumbItems[0]?.name !== 'GymLab' ||
+      breadcrumbItems[0]?.item !== `${ORIGIN}/${lang}/` ||
+      breadcrumbItems[1]?.position !== 2 ||
+      breadcrumbItems[1]?.name !== (lang === 'en' ? 'Guides' : 'Guías') ||
+      breadcrumbItems[1]?.item !== expectedHub ||
+      breadcrumbItems[2]?.position !== 3 ||
+      breadcrumbItems[2]?.name !== article?.headline ||
+      breadcrumbItems[2]?.item !== canonical
+    ) {
+      problems.push(`unexpected breadcrumb ${JSON.stringify(breadcrumbItems)}`);
+    }
+
+    check(`article ${path} structured data`, problems.length === 0, problems.join('; '));
+  }
+}
+
 // Orphan pages are invisible: the landing must link to every calculator, and the
 // calculators must link to each other, or the surface exists but nobody reaches it.
 const CALC_ROUTES = [
