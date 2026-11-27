@@ -3523,6 +3523,27 @@ for (const [id, route] of Object.entries(ROUTES)) {
     }
 
     check(`article ${path} visible breadcrumb`, visibleProblems.length === 0, visibleProblems.join('; '));
+
+    const relatedSection = /<section class="related-guides"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    const relatedPaths = [...relatedSection.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
+      .map((match) => match[1]);
+    check(`article ${path} has RelatedGuides`, relatedSection.length > 0);
+    check(`article ${path} has six related links`, relatedPaths.length === 6, `got ${relatedPaths.length}`);
+    check(
+      `article ${path} related links stay in ${lang}`,
+      relatedPaths.every((relatedPath) => relatedPath.startsWith(`/${lang}/`)),
+      relatedPaths.join(', '),
+    );
+    check(
+      `article ${path} related links exclude itself`,
+      relatedPaths.every((relatedPath) => relatedPath !== path),
+      relatedPaths.join(', '),
+    );
+    check(
+      `article ${path} related destinations are built`,
+      relatedPaths.every((relatedPath) => existsSync(fileFor(relatedPath))),
+      relatedPaths.filter((relatedPath) => !existsSync(fileFor(relatedPath))).join(', '),
+    );
   }
 }
 

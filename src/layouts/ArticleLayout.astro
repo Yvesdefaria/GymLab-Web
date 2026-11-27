@@ -4,8 +4,10 @@
 // numbered index and long-form prose. Canonical and hreflang are passed
 // explicitly because the slug changes per locale.
 import BaseLayout from './BaseLayout.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { article, breadcrumbList, organization } from '../lib/schema';
+import type { CollectionEntry } from 'astro:content';
 
 interface Heading {
   depth: number;
@@ -14,27 +16,12 @@ interface Heading {
 }
 
 interface Props {
-  entry: { id: string; data: Record<string, unknown> };
+  entry: CollectionEntry<'articles'>;
   headings: Heading[];
 }
 
 const { entry, headings } = Astro.props;
-const data = entry.data as {
-  lang: 'es' | 'en';
-  title: string;
-  description: string;
-  h1: string;
-  block: string;
-  section: string;
-  hero?: string;
-  heroAlt?: string;
-  heroCredit?: string;
-  lead: string;
-  tags: string[];
-  meta: string;
-  alternate: string;
-  updated: string;
-};
+const data = entry.data;
 
 const lang = data.lang;
 const slug = entry.id.split('/').slice(1).join('/');
@@ -147,6 +134,8 @@ const copy = {
           <slot />
         </div>
       </div>
+
+      <RelatedGuides entry={entry} />
 
       <aside class="article-end">
         <p>

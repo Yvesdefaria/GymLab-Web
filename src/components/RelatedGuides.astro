@@ -1,0 +1,261 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { lang, block, section, tags } = entry.data;
+const tagSet = new Set(tags);
+const ranked = (await getCollection('articles'))
+  .filter((candidate) => candidate.data.lang === lang && candidate.id !== entry.id)
+  .map((candidate) => ({
+    candidate,
+    score:
+      (candidate.data.section === section ? 3 : 0) +
+      (candidate.data.block === block ? 1 : 0) +
+      candidate.data.tags.filter((tag) => tagSet.has(tag)).length,
+  }))
+  .sort(
+    (a, b) =>
+      b.score - a.score ||
+      a.candidate.data.h1.localeCompare(b.candidate.data.h1, lang) ||
+      a.candidate.id.localeCompare(b.candidate.id),
+  );
+
+const selected = ranked
+  .filter(({ candidate }) => candidate.data.section === section)
+  .slice(0, 6);
+if (selected.length < 6) {
+  const selectedIds = new Set(selected.map(({ candidate }) => candidate.id));
+  selected.push(
+    ...ranked
+      .filter(
+        ({ candidate }) =>
+          candidate.data.block === block && !selectedIds.has(candidate.id),
+      )
+      .slice(0, 6 - selected.length),
+  );
+}
+if (selected.length < 6) {
+  const selectedIds = new Set(selected.map(({ candidate }) => candidate.id));
+  selected.push(
+    ...ranked
+      .filter(({ candidate }) => !selectedIds.has(candidate.id))
+      .slice(0, 6 - selected.length),
+  );
+}
+if (selected.length !== 6) {
+  throw new Error(`Expected six related guides for ${entry.id}, got ${selected.length}.`);
+}
+
+const heading = lang === 'es' ? `Más de ${section}` : `More on ${section}`;
+const scrollerLabel = lang === 'es' ? 'Guías relacionadas' : 'Related guides';
+const previousLabel = lang === 'es' ? 'Guías anteriores' : 'Previous guides';
+const nextLabel = lang === 'es' ? 'Guías siguientes' : 'Next guides';
+---
+
+<section class="related-guides" data-related-guides aria-labelledby="related-guides-heading">
+  <div class="related-guides__head">
+    <h2 id="related-guides-heading">{heading}</h2>
+    <div class="related-guides__controls">
+      <button
+        type="button"
+        data-related-previous
+        aria-label={previousLabel}
+        aria-controls="related-guides-scroller"
+        hidden
+      >←</button>
+      <button
+        type="button"
+        data-related-next
+        aria-label={nextLabel}
+        aria-controls="related-guides-scroller"
+        hidden
+      >→</button>
+    </div>
+  </div>
+  <div
+    id="related-guides-scroller"
+    class="related-guides__scroller"
+    data-related-scroller
+    role="region"
+    tabindex="0"
+    aria-label={scrollerLabel}
+  >
+    {
+      selected.map(({ candidate }) => (
+        <a class="related-guides__card" href={`/${candidate.id}/`}>
+          <span class="related-guides__section">{candidate.data.section}</span>
+          <span class="related-guides__title">{candidate.data.h1}</span>
+          <span class="related-guides__arrow" aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-related-guides]').forEach((section) => {
+    const scroller = section.querySelector<HTMLElement>('[data-related-scroller]');
+    const previous = section.querySelector<HTMLButtonElement>('[data-related-previous]');
+    const next = section.querySelector<HTMLButtonElement>('[data-related-next]');
+    if (!scroller || !previous || !next) return;
+
+    const update = () => {
+      const overflows = scroller.scrollWidth > scroller.clientWidth + 1;
+      previous.hidden = next.hidden = !overflows;
+      previous.disabled =
+        scroller.scrollLeft <= (Number.parseFloat(getComputedStyle(scroller).paddingLeft) || 0) + 1;
+      next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;
+    };
+    const scroll = (direction: number) => {
+      scroller.scrollBy({
+        left: direction * scroller.clientWidth * 0.8,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    };
+
+    previous.addEventListener('click', () => scroll(-1));
+    next.addEventListener('click', () => scroll(1));
+    scroller.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(scroller);
+    update();
+  });
+</script>
+
+<style>
+  .related-guides {
+    min-width: 0;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--floor-rule);
+    padding-top: 1.4rem;
+  }
+
+  .related-guides__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .related-guides__head h2 {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .related-guides__controls {
+    display: flex;
+    flex: none;
+    gap: 0.45rem;
+  }
+
+  .related-guides__controls button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--floor-rule-strong);
+    border-radius: 2px;
+    background: var(--color-bg-elevated);
+    color: var(--color-accent-soft);
+    cursor: pointer;
+    font-size: 1.25rem;
+  }
+
+  .related-guides__controls button[hidden] {
+    display: none;
+  }
+
+  .related-guides__controls button:disabled {
+    color: var(--color-muted);
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .related-guides__scroller {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 0.15rem 0.1rem 0.8rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--floor-rule-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  .related-guides__card {
+    position: relative;
+    display: flex;
+    flex: 0 0 min(78vw, 18rem);
+    min-width: 0;
+    min-height: 8.5rem;
+    flex-direction: column;
+    gap: 0.6rem;
+    border: 1px solid var(--floor-rule);
+    background: color-mix(in srgb, var(--color-bg-elevated) 74%, transparent);
+    padding: 1rem 2.6rem 1rem 1rem;
+    color: var(--color-fg);
+    scroll-snap-align: start;
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .related-guides__card:hover {
+    border-color: var(--floor-rule-strong);
+    background: var(--color-bg-elevated);
+  }
+
+  .related-guides__section {
+    color: var(--color-accent);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .related-guides__title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .related-guides__arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.95rem;
+    color: var(--color-accent);
+    font-size: 1rem;
+  }
+
+  .related-guides__scroller:focus-visible,
+  .related-guides__card:focus-visible,
+  .related-guides__controls button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .related-guides__card {
+      transition: none;
+    }
+  }
+</style>

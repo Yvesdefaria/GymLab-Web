@@ -1,0 +1,72 @@
+# Related guides
+
+## Objective
+
+Add six useful, same-locale guide recommendations at the end of every article without editing article content.
+
+## Problem and why
+
+Articles currently provide a route back to the guides hub but no links to related articles. Phase 11 specifies an automatic build-time component and defines the six-card experience selected by the owner.
+
+## Scope and constraints
+
+- Add `src/components/RelatedGuides.astro` and render it from `ArticleLayout`.
+- Use only articles in the current locale; exclude the current article.
+- Rank by same section (+3), same block (+1), and each shared tag (+1); break ties by title and take six.
+- If the section has fewer than six candidates, fill from the same block.
+- Render six text-first cards with a localized heading, section label, title, arrow, and horizontal scroll snapping.
+- Add accessible previous/next buttons only when the scroller overflows; respect `prefers-reduced-motion` and retain native keyboard scrolling.
+- Clamp titles to two lines and prevent page-level horizontal overflow at narrow widths.
+- Do not add article-file overrides, hero thumbnails, autoplay, infinite looping, a framework, or a new dependency.
+- Keep the Phase 2 sibling-link count aligned with the selected six-card Phase 11 design; do not render a separate 2–3 link list.
+- If a section and its block together have fewer than six articles, fill remaining cards from the ranked same-locale collection without duplicates.
+
+## Authorized scope
+
+- `src/components/`
+- `src/components/RelatedGuides.astro`
+- `src/layouts/ArticleLayout.astro`
+- `scripts/check-i18n.mjs`
+- `PLAN.md`
+- `odd/tasks/related-guides.md`
+
+## Route and trigger
+
+- Route: delegated direct, one bounded writer.
+- Trigger: the behavior spans a new component, the shared article layout, build-output assertions, and roadmap/task evidence.
+- TDD: add the generated-output assertions first, observe RED, then implement the component and integration.
+
+## Checklist
+
+- [x] **RG-1** — Implement the six-card related-guides component, localized layout integration, build gate, and documentation. Verification passed; task commit is deferred to the parent.
+
+## Acceptance criteria
+
+- Every built article has exactly six recommendations from its own locale, with no self-link and only built destinations.
+- Selection follows the section/block/tag scoring and same-block fallback.
+- The scroller and conditional controls meet Phase 11 keyboard, reduced-motion, and responsive requirements.
+- Visual QA covers one article per block at 360, 390, 768, and 1280 pixels, including an article title exactly 60 characters long.
+- No content files are edited; `npm run verify` passes.
+
+## Checks
+
+- TDD red: add checks to `scripts/check-i18n.mjs`, then run `cmd /c "npm run build && npm run check:i18n"` before production changes.
+- Task closure: `npm run verify` (`check:copy`, build, then `check:i18n`).
+- Runtime: local Playwright coverage for recommendation count, same-locale destinations, no self-link, overflow controls, keyboard scrolling, reduced motion, and required responsive widths.
+
+## Progress
+
+- Owner selected six cards from Phase 11; this supersedes Phase 2's older 2–3 link count.
+- Started on `feat/article-structured-data` after breadcrumb commits `d3bec34` and `f2c370f`.
+- Committed-only RDD assessment against branch point `188ace6`: `medium`, `under_budget` (386 changed lines). Keep `188ace6` as the review boundary.
+- TDD RED: `cmd /c "npm run build && npm run check:i18n"` built successfully, then failed as expected with 3,148 RelatedGuides/link assertions failing because the section was absent.
+- The English `By Muscle` block has only four articles total. Selection therefore prefers same-section results, fills from the same block, then uses remaining ranked same-locale articles to preserve exactly six links.
+- Runtime QA covered 28 route/viewport combinations across all observed locale/block values at 360, 390, 768, and 1280px, including an existing 60-character H1. It verified six built same-locale links, no self-link/page overflow, overflow-only controls, button endpoint states, keyboard scrolling, and reduced-motion behavior.
+- Screenshot review found no responsive overflow; Playwright screenshots are in the approved temp directory, not the repository.
+- The preview helper left its exact `astro preview` child listening after reporting shutdown; that process was stopped and port 4321 was confirmed clear.
+- Final `npm run verify` passed: 40,137/40,137 copy checks, 1,592 built pages, and 37,391/37,391 i18n checks.
+- No commit, push, deploy, or native review has been performed for RG-1; the parent will create the task commit after its review.
+
+## Next step
+
+Parent reviews the verified diff and creates the separate RG-1 task commit.
