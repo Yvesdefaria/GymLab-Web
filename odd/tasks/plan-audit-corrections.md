@@ -53,7 +53,7 @@ The plan mixes old pre-library instructions with current work. Some phases repea
 
 ## Progress
 
-- Current branch: `feat/article-structured-data`, HEAD `51faeb1`.
+- Current branch: `feat/article-structured-data`, latest commit `9ae8987`.
 - Recent article work is committed locally but not pushed or deployed.
 - Parent verified current `PLAN.md` sections and `AGENTS.md` analytics constraint; explorer mapped the full plan and cross-references.
 - Removed the obsolete Phase 0 instructions; marked the guide hub/navigation complete and retained the bilingual route-manifest cleanup as independent remaining work.
@@ -67,7 +67,9 @@ The plan mixes old pre-library instructions with current work. Some phases repea
 - Preserved Search Console MCP as a possible independent read-only integration; its credentials and query status remain unverified and need owner authorization. Updated Phase 11 to 787 guides per locale / 1,574 files and documented the section → block → ranked same-locale fallback order.
 - Reframed the Phase 6 ordering guard as an ongoing constraint for future additions rather than an incomplete pre-scale pilot step.
 - Read back the edited ranges in `PLAN.md`, this task file and `odd/tasks/article-hub-breadcrumb.md`; `git diff --check` passed. No build or external verification was run.
+- Documentation work-unit commit: `9ae8987` (`docs(plan): correct roadmap status and dependencies`).
+- Committed-only RDD assessment against `188ace6`: `medium`, `review_due=false`, `under_budget` (1,101 changed lines); keep the review boundary at `188ace6`.
 
 ## Next step
 
-Parent review, Engram mirroring and the separate documentation commit remain pending. No commit was created in this task.
+PAC-1 is corrected and committed. Current Search Console, redirect mappings, Cloudflare/owner actions and the legacy native-review state remain explicitly unverified; resolve them only through their owner-authorized checks.
