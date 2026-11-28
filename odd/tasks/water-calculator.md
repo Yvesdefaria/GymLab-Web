@@ -40,13 +40,14 @@ Ship the first Phase 9 page: a bilingual daily-water calculator using the app's 
 
 ## Route and trigger
 
-- Route: delegated direct, one bounded writer.
+- Route: delegated direct, one bounded writer was planned.
 - Trigger: a new bilingual page, route registry, navigation/search integration and gate coverage form one page unit.
+- Deviation: the writer launch was denied, so WATER-1 ran inline under the same scope.
 - TDD: add the route/gate entries first, observe the missing page fail, then implement.
 
 ## Checklist
 
-- [ ] **WATER-1** — Ship the bilingual water calculator page, route/nav/search integration and gate coverage.
+- [x] **WATER-1** — Ship the bilingual water calculator page, route/nav/search integration and gate coverage.
 
 ## Acceptance criteria
 
@@ -64,8 +65,20 @@ Ship the first Phase 9 page: a bilingual daily-water calculator using the app's 
 ## Progress
 
 - Slugs approved by owner on 2026-11-28. App functions copied read-only in commit `3a5e38f`.
-- No source changes yet.
+- WATER-1 shipped in commit `df6e192`. Red first: with the route and gate entries in place and no
+  page, `check:i18n` crashed on `ENOENT src/content/articles/es/calculadora-agua.md`. The first green
+  attempt left four failures — hreflang pair missing from the sitemap and no space after each
+  `<output>` — both fixed.
+- Closure evidence at `df6e192`: `npm run verify` → copy 40,137/40,137; design 34 Astro files;
+  calculators 63 vectors; build 1,594 pages; i18n 40,785/40,785.
+- Runtime (Playwright, headless Chromium, 360 and 1280, both locales): horizontal overflow 0; seed
+  80 kg / 60 min shows 3 L and 12 glasses; 60 kg / 30 min shows 2,1 L / 9 glasses in Spanish and
+  2.1 / 9 in English; weight 0 shows “—” with the localized note; returning to 80/60 recovers 3;
+  Tab from the weight lands on the minutes input; no console errors.
+- RDD: `gentle-ai review assess --base-ref 188ace6 --committed-only` → `medium`,
+  `review_due: false`, `under_budget`; no review started.
 
 ## Next step
 
-Implement WATER-1, verify both locales, and commit this page separately.
+Ship the five remaining pages with the approved slugs, one commit each: macros, navy,
+bodyComposition, plates, converter.

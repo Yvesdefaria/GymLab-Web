@@ -223,10 +223,10 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       wire `check:calculators` into `npm run verify`. Evidence: `src/data/calculators.vectors.json`.
 - [ ] Build the content around the math for the six remaining calculators (`macros`, `navy`,
       `bodyComposition`, `water`, `plates`, `converter`): explanation, formula, worked example, edge
-      cases and 4–6 FAQs.
+      cases and 4–6 FAQs. Water is done: `odd/tasks/water-calculator.md`, commit `df6e192`.
 - [ ] Add one static page per remaining calculator in both locales with the bilingual/canonical
       contract and existing calculator JSON-LD; close when `npm run build` and `npm run check:i18n`
-      are green.
+      are green. Water pair shipped: `/es/calculadora-agua/` + `/en/water-intake-calculator/`.
 
 ### Phase 10 — Coupling audit and themeability (2026-11-16)
 
