@@ -32,10 +32,12 @@
 - [Calculadora de 1RM](https://gymlab.dev/es/calculadora-1rm/): one-rep max estimate from a weight and rep count.
 - [Calculadora de calorías](https://gymlab.dev/es/calcular-calorias/): daily calorie needs (TDEE): maintenance, deficit and surplus.
 - [Calculadora de agua](https://gymlab.dev/es/calculadora-agua/): daily water from weight and exercise.
+- [Calculadora de macros](https://gymlab.dev/es/calculadora-macros/): calories and a protein, fat and carb split by goal.
 - [BMI calculator](https://gymlab.dev/en/bmi-calculator/): body mass index from height and weight.
 - [One-rep max calculator](https://gymlab.dev/en/one-rep-max-calculator/): one-rep max estimate from a weight and rep count.
 - [Calorie calculator](https://gymlab.dev/en/calorie-calculator/): daily calorie needs (TDEE): maintenance, deficit and surplus.
 - [Water intake calculator](https://gymlab.dev/en/water-intake-calculator/): daily water from weight and exercise.
+- [Macro calculator](https://gymlab.dev/en/macro-calculator/): calories and a protein, fat and carb split by goal.
 
 ## Legal
 

@@ -19,6 +19,7 @@ const CORE_ROUTE_PAIRS = [
   ['/calculadora-imc', '/bmi-calculator'],
   ['/calcular-calorias', '/calorie-calculator'],
   ['/calculadora-agua', '/water-intake-calculator'],
+  ['/calculadora-macros', '/macro-calculator'],
   ['/guias', '/guides'],
 ];
 

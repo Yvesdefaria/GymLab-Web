@@ -24,6 +24,8 @@ const PAGES = [
   ['en', '/en/calorie-calculator/'],
   ['es', '/es/calculadora-agua/'],
   ['en', '/en/water-intake-calculator/'],
+  ['es', '/es/calculadora-macros/'],
+  ['en', '/en/macro-calculator/'],
   ['es', '/es/guias/'],
   ['en', '/en/guides/'],
   ...ARTICLE_PAIRS.flatMap(([es, en]) => [
@@ -44,6 +46,7 @@ const ROUTES = {
   bmi: { es: '/calculadora-imc', en: '/bmi-calculator' },
   calories: { es: '/calcular-calorias', en: '/calorie-calculator' },
   water: { es: '/calculadora-agua', en: '/water-intake-calculator' },
+  macros: { es: '/calculadora-macros', en: '/macro-calculator' },
   guides: { es: '/guias', en: '/guides' },
   ...Object.fromEntries(
     ARTICLE_PAIRS.map(([es, en]) => [`article:${es.slice(1)}`, { es, en }]),
@@ -256,10 +259,12 @@ if (!existsSync(llmsFile)) {
     '/es/calculadora-1rm/',
     '/es/calcular-calorias/',
     '/es/calculadora-agua/',
+    '/es/calculadora-macros/',
     '/en/bmi-calculator/',
     '/en/one-rep-max-calculator/',
     '/en/calorie-calculator/',
     '/en/water-intake-calculator/',
+    '/en/macro-calculator/',
     '/es/privacidad/',
     '/es/terminos/',
     '/en/privacidad/',
@@ -471,6 +476,16 @@ const CALC_PAGES = [
     term: 'water',
     guide: '/en/hydration-for-training/',
   },
+  {
+    path: '/es/calculadora-macros/',
+    term: 'macros',
+    guide: '/es/combinar-proteinas-carbohidratos/',
+  },
+  {
+    path: '/en/macro-calculator/',
+    term: 'macros',
+    guide: '/en/protein-and-carbs-together/',
+  },
 ];
 
 for (const { path, term, guide } of CALC_PAGES) {
@@ -592,6 +607,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
   'bmi',
   'calories',
   'water',
+  'macros',
   'guides',
 ]);
 
@@ -732,6 +748,7 @@ const CALC_ROUTES = [
   { id: 'bmi', es: '/calculadora-imc', en: '/bmi-calculator' },
   { id: 'calories', es: '/calcular-calorias', en: '/calorie-calculator' },
   { id: 'water', es: '/calculadora-agua', en: '/water-intake-calculator' },
+  { id: 'macros', es: '/calculadora-macros', en: '/macro-calculator' },
 ];
 
 // The calculator pair only works both ways: each guide must open its calculator.

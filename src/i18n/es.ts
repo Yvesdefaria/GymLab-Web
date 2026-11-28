@@ -768,6 +768,163 @@ export const es = {
       cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
+    macros: {
+      meta: {
+        title: 'Calculadora de macros — GymLab',
+        description:
+          'Calcula tus macros: calorías, proteína, grasa y carbohidratos según tu objetivo. Usa Mifflin-St Jeor y 1,8–2,2 g de proteína por kilo. Gratis y sin cuenta.',
+      },
+      label: 'Calculadora',
+      title: 'Calculadora de macronutrientes',
+      sub: 'Cuántas calorías, proteína, grasa y carbohidratos te tocan según tu objetivo, sin cuenta y sin conexión.',
+      form: {
+        legend: 'Tus datos',
+        weight: 'Peso',
+        weightUnit: 'kg',
+        weightHint: 'El peso que marca la báscula, sin redondear.',
+        height: 'Altura',
+        heightUnit: 'cm',
+        heightHint: 'Altura sin calzado.',
+        age: 'Edad',
+        ageUnit: 'años',
+        ageHint: 'La edad cumplida.',
+        sex: 'Sexo',
+        sexHint: 'La ecuación usa el sexo biológico porque así está validada.',
+        sexOptions: {
+          male: 'Hombre',
+          female: 'Mujer',
+        },
+        activity: 'Actividad',
+        activityHint: 'La semana completa, no solo el gimnasio.',
+        activityOptions: {
+          sedentary: 'Sedentario (poco o nada de ejercicio)',
+          light: 'Ligero (1–3 días por semana)',
+          moderate: 'Moderado (3–5 días por semana)',
+          active: 'Activo (6–7 días por semana)',
+          veryActive: 'Muy activo (entrenamiento intenso diario)',
+        },
+        objective: 'Objetivo',
+        objectiveHint: 'Volumen suma un 10 %; definición resta un 20 % con un tope de 500 kcal.',
+        objectiveOptions: {
+          mantenimiento: 'Mantenimiento',
+          volumen: 'Volumen (superávit)',
+          definicion: 'Definición (déficit)',
+        },
+      },
+      result: {
+        legend: 'Tus macros',
+        calories: 'Calorías al día',
+        protein: 'Proteína',
+        fat: 'Grasa',
+        carbs: 'Carbohidratos',
+        unitKcal: 'kcal',
+        unitG: 'g',
+        invalid: 'Revisa peso, altura y edad: deben ser mayores que cero.',
+      },
+      definition: {
+        title: 'Qué calcula esta página',
+        body: [
+          'La calculadora estima el gasto diario con Mifflin-St Jeor y reparte esas calorías en tres bloques: proteína, grasa y carbohidratos. Primero calcula el gasto basal con peso, altura, edad y sexo, y lo multiplica por un factor de actividad de 1,2 a 1,9. Después aplica el objetivo: mantenimiento deja las calorías del gasto diario, volumen suma un 10 % y definición resta un 20 % con un tope de 500 kcal.',
+          'El reparto sigue una regla simple. La proteína se calcula por kilo de peso: 1,8 g en mantenimiento y volumen, 2,2 g en definición. La grasa se queda en 0,8 g por kilo. Los carbohidratos reciben las calorías que sobran, porque son el bloque más flexible. Cada gramo de proteína y de carbohidrato aporta 4 kcal; cada gramo de grasa, 9.',
+          'El resultado es un punto de partida, no un menú. Dos dietas con las mismas calorías y la misma proteína pueden repartir grasa y carbohidratos de forma distinta y funcionar igual. Lo que más mueve la aguja es el total de calorías y una proteína suficiente; el resto se ajusta al gusto, al horario y al entrenamiento.',
+        ],
+      },
+      guide: {
+        label: 'Combinar proteínas y carbohidratos',
+        text: 'explica cómo repartir ambos grupos en las comidas y por qué el orden importa menos que el total del día.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'El primer paso es el gasto diario. Mifflin-St Jeor usa el peso en kilos, la altura en centímetros, la edad en años y el sexo: 10 × peso + 6,25 × altura − 5 × edad, más 5 si es hombre o menos 161 si es mujer. Para 80 kg, 180 cm y 30 años sale un basal de 1780 kcal; con actividad moderada (× 1,55) el gasto diario son 2759 kcal.',
+          'El segundo paso es el reparto. La proteína y la grasa se calculan por kilo de peso y los carbohidratos reciben el resto: (calorías − proteína × 4 − grasa × 9) / 4. La calculadora redondea los gramos al entero más cercano, así que la suma de los tres bloques puede diferir del total en una o dos kcal.',
+        ],
+        expression:
+          'Calorías = TDEE × objetivo · Proteína = peso × 1,8–2,2 g · Grasa = peso × 0,8 g · Carbohidratos = (calorías − proteína × 4 − grasa × 9) / 4',
+        variables: [
+          'peso: peso corporal en kilos. La proteína y la grasa se calculan por kilo.',
+          'altura, edad y sexo: alimentan la ecuación de Mifflin-St Jeor.',
+          'actividad: multiplica el basal entre 1,2 (sedentario) y 1,9 (muy activo).',
+          'objetivo: mantenimiento deja el TDEE intacto; volumen lo multiplica por 1,1; definición resta el 20 % con un tope de 500 kcal.',
+          '1,8–2,2 g/kg: proteína según objetivo, con 2,2 g en definición.',
+          '0,8 g/kg: grasa orientativa; el resto de las calorías va a carbohidratos.',
+          'Comprobación: 80 kg, 180 cm, 30 años, hombre, actividad moderada y mantenimiento dan 2759 kcal, 144 g de proteína, 64 g de grasa y 402 g de carbohidratos.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'Usemos el ejemplo que aparece al abrir la página: 80 kg, 180 cm, 30 años, hombre, actividad moderada y mantenimiento. El gasto diario son 2759 kcal. La proteína es 80 × 1,8 = 144 g, la grasa 80 × 0,8 = 64 g, y los carbohidratos (2759 − 576 − 576) / 4 = 402 g.',
+          'Con el mismo perfil en definición, el 20 % de 2759 son 552 kcal, pero el tope lo deja en 500: el objetivo baja a 2259 kcal. La proteína sube a 2,2 g por kilo, 176 g, y la grasa sigue en 64. Los carbohidratos caen a (2259 − 704 − 576) / 4 = 245 g.',
+          'En volumen, el 10 % lleva las calorías a 3035. La proteína vuelve a 144 g y la grasa a 64; los carbohidratos suben a (3035 − 576 − 576) / 4 = 471 g. Un último caso: 60 kg, 165 cm, 35 años, mujer, actividad ligera y definición dan 1781 kcal de gasto, 1425 kcal de objetivo, 132 g de proteína, 48 g de grasa y 116 g de carbohidratos.',
+        ],
+      },
+      comparison: {
+        title: 'Mantenimiento, déficit y superávit',
+        intro:
+          'Los tres objetivos parten del mismo gasto diario del ejemplo, 2759 kcal. Cambian las calorías y la proteína; la grasa se queda igual porque se calcula por kilo.',
+        head: ['Objetivo', 'Calorías', 'Proteína', 'Cuándo ayuda', 'Dónde falla'],
+        rows: [
+          [
+            'Mantenimiento',
+            '2759 kcal',
+            '144 g',
+            'Cuando el peso y el rendimiento ya están donde quieres.',
+            'No se adapta: si cambias de rutina, la cifra se queda vieja.',
+          ],
+          [
+            'Definición',
+            '2259 kcal',
+            '176 g',
+            'Para perder grasa despacio manteniendo fuerza.',
+            'El tope de 500 kcal puede ser poco en gastos altos y mucho en los bajos.',
+          ],
+          [
+            'Volumen',
+            '3035 kcal',
+            '144 g',
+            'Para subir peso con margen de entrenamiento.',
+            'Un 10 % de superávit se acumula rápido si el gasto real es menor.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿La proteína se calcula sobre el peso total o sobre la masa magra?',
+            a: 'Sobre el peso total, que es lo que hace la calculadora. En personas con mucha grasa corporal eso sobreestima la proteína necesaria; en ese caso conviene calcular sobre un peso objetivo razonable. La diferencia no es peligrosa, pero puede hacer la dieta más cara y menos cómoda.',
+          },
+          {
+            q: '¿Puedo cambiar el reparto si prefiero más grasa o más carbohidratos?',
+            a: 'Sí. Mantén la proteína y la grasa mínima y mueve el resto. Un gramo de grasa aporta 9 kcal y uno de carbohidrato 4, así que cambiar 20 g de grasa por 45 g de carbohidratos deja las calorías casi iguales. El reparto importa menos que el total y la proteína.',
+          },
+          {
+            q: '¿Por qué la definición usa más proteína que el volumen?',
+            a: 'Porque en déficit el cuerpo tiene menos energía y pierde músculo con más facilidad. La evidencia sitúa la proteína en 2,2 g por kilo como margen razonable para conservar masa. En volumen, 1,8 g por kilo suele bastar y deja más calorías para carbohidratos.',
+          },
+          {
+            q: '¿Qué pasa si los carbohidratos salen negativos?',
+            a: 'La calculadora los deja en cero. Ocurre cuando la proteína y la grasa ya superan las calorías del objetivo, algo posible en déficits muy bajos con pesos altos. En ese caso sube las calorías, baja la grasa a 0,6 g por kilo o replantea el objetivo con ayuda profesional.',
+          },
+          {
+            q: '¿Tengo que sumar las calorías del entrenamiento?',
+            a: 'No. El nivel de actividad ya incluye el entrenamiento de la semana. Sumar además las kcal de cada sesión cuenta el mismo trabajo dos veces y suele llevar a comer de más. Si cambias la frecuencia o la duración, ajusta el nivel de actividad.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Cuándo no sirve',
+        items: [
+          'No elige alimentos ni horarios: reparte calorías, no arma un menú.',
+          'La proteína por kilo de peso total sobreestima en personas con mucha grasa corporal.',
+          'No sustituye una valoración en embarazo, lactancia, enfermedad renal o trastornos de la conducta alimentaria.',
+          'El gasto diario es una estimación poblacional: la cifra real puede diferir en cientos de kcal.',
+        ],
+      },
+      cta: 'Abrir la app',
+      back: 'Volver al inicio',
+    },
   },
 
   calculators: {
@@ -792,6 +949,10 @@ export const es = {
       {
         title: 'Calculadora de agua',
         text: 'Hidratación diaria según peso y ejercicio.',
+      },
+      {
+        title: 'Calculadora de macros',
+        text: 'Calorías y reparto de proteína, grasa y carbohidratos.',
       },
     ],
   },

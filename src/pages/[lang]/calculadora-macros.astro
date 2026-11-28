@@ -1,0 +1,379 @@
+---
+// Macronutrient calculator, rendered once per locale. The same numbers render on
+// the server and the bundled script recomputes them on input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '../../i18n';
+import {
+  calcMacros,
+  type MacroObjetivo,
+  type NivelActividad,
+  type Sexo,
+} from '../../lib/app-calculators/index.ts';
+import { breadcrumbList, organization, webApplication, webSite } from '../../lib/schema';
+import '../../styles/calculator.css';
+
+export function getStaticPaths() {
+  // The English page lives at its own slug in `src/pages/en/`.
+  return [{ params: { lang: 'es' } }];
+}
+
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+const c = t.calc.macros;
+
+const GUIDE_SLUG = { es: 'combinar-proteinas-carbohidratos', en: 'protein-and-carbs-together' };
+
+// Seed values, so the page answers something before the visitor types.
+const SEED_WEIGHT = 80;
+const SEED_HEIGHT = 180;
+const SEED_AGE = 30;
+const SEED_SEX: Sexo = 'hombre';
+const SEED_ACTIVITY: NivelActividad = 'moderado';
+const SEED_OBJECTIVE: MacroObjetivo = 'mantenimiento';
+
+// The select values are the app's enums; the labels are the dictionary copy.
+const ACTIVITY_OPTIONS: { value: NivelActividad; label: string }[] = [
+  { value: 'sedentario', label: c.form.activityOptions.sedentary },
+  { value: 'ligero', label: c.form.activityOptions.light },
+  { value: 'moderado', label: c.form.activityOptions.moderate },
+  { value: 'intenso', label: c.form.activityOptions.active },
+  { value: 'muy_intenso', label: c.form.activityOptions.veryActive },
+];
+
+const OBJECTIVE_OPTIONS: { value: MacroObjetivo; label: string }[] = [
+  { value: 'mantenimiento', label: c.form.objectiveOptions.mantenimiento },
+  { value: 'definicion', label: c.form.objectiveOptions.definicion },
+  { value: 'volumen', label: c.form.objectiveOptions.volumen },
+];
+
+const seed = calcMacros(
+  SEED_WEIGHT,
+  SEED_HEIGHT,
+  SEED_AGE,
+  SEED_SEX,
+  SEED_ACTIVITY,
+  SEED_OBJECTIVE,
+);
+const fmt = (value: number): string => value.toLocaleString(lang, { maximumFractionDigits: 1 });
+---
+
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      webSite(lang),
+      webApplication(lang, calcPath(lang, 'macros'), c.title, c.meta.description),
+      breadcrumbList(lang, calcPath(lang, 'macros'), c.title),
+    ]}
+  />
+  <section class="floor-section calc-page" aria-labelledby="calc-title">
+    <div class="frame">
+      <header class="section-frame">
+        <div class="section-frame__rule">
+          <span class="section-frame__label">{c.label}</span>
+          <span class="section-frame__meta">{lang === 'en' ? 'Macros' : 'Macros'}</span>
+        </div>
+        <h1 id="calc-title">{c.title}</h1>
+        <p class="calc-page__sub">{c.sub}</p>
+      </header>
+
+      <div class="calc-page__grid">
+        <form class="calc-form" id="macros-form" novalidate>
+          <fieldset>
+            <legend>{c.form.legend}</legend>
+
+            <label for="macros-weight">{c.form.weight}</label>
+            <div class="calc-form__field">
+              <input
+                id="macros-weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WEIGHT}
+                aria-describedby="macros-weight-hint"
+              />
+              <span class="calc-form__unit">{c.form.weightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="macros-weight-hint">{c.form.weightHint}</p>
+
+            <label for="macros-height">{c.form.height}</label>
+            <div class="calc-form__field">
+              <input
+                id="macros-height"
+                name="height"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                value={SEED_HEIGHT}
+                aria-describedby="macros-height-hint"
+              />
+              <span class="calc-form__unit">{c.form.heightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="macros-height-hint">{c.form.heightHint}</p>
+
+            <label for="macros-age">{c.form.age}</label>
+            <div class="calc-form__field">
+              <input
+                id="macros-age"
+                name="age"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                value={SEED_AGE}
+                aria-describedby="macros-age-hint"
+              />
+              <span class="calc-form__unit">{c.form.ageUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="macros-age-hint">{c.form.ageHint}</p>
+
+            <label for="macros-sex">{c.form.sex}</label>
+            <div class="calc-form__field">
+              <select id="macros-sex" name="sex" aria-describedby="macros-sex-hint">
+                <option value="hombre" selected={SEED_SEX === 'hombre'}>{c.form.sexOptions.male}</option>
+                <option value="mujer" selected={SEED_SEX === 'mujer'}>{c.form.sexOptions.female}</option>
+              </select>
+            </div>
+            <p class="calc-form__hint" id="macros-sex-hint">{c.form.sexHint}</p>
+
+            <label for="macros-activity">{c.form.activity}</label>
+            <div class="calc-form__field">
+              <select id="macros-activity" name="activity" aria-describedby="macros-activity-hint">
+                {ACTIVITY_OPTIONS.map((option) => (
+                  <option value={option.value} selected={SEED_ACTIVITY === option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <p class="calc-form__hint" id="macros-activity-hint">{c.form.activityHint}</p>
+
+            <label for="macros-objective">{c.form.objective}</label>
+            <div class="calc-form__field">
+              <select id="macros-objective" name="objective" aria-describedby="macros-objective-hint">
+                {OBJECTIVE_OPTIONS.map((option) => (
+                  <option value={option.value} selected={SEED_OBJECTIVE === option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <p class="calc-form__hint" id="macros-objective-hint">{c.form.objectiveHint}</p>
+          </fieldset>
+        </form>
+
+        <aside class="calc-result" aria-labelledby="macros-result-title">
+          <h2 id="macros-result-title">{c.result.legend}</h2>
+
+          <dl class="calc-result__list" aria-live="polite">
+            <div class="calc-result__row calc-result__row--lead">
+              <dt>{c.result.calories}</dt>
+              <dd>
+                <output id="macros-calories">{fmt(seed.calorias)}</output>
+                {' '}{c.result.unitKcal}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.protein}</dt>
+              <dd>
+                <output id="macros-protein">{seed.proteina}</output>
+                {' '}{c.result.unitG}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.fat}</dt>
+              <dd>
+                <output id="macros-fat">{seed.grasas}</output>
+                {' '}{c.result.unitG}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.carbs}</dt>
+              <dd>
+                <output id="macros-carbs">{seed.carbohidratos}</output>
+                {' '}{c.result.unitG}
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            class="calc-result__note"
+            id="macros-note"
+            role="status"
+            data-invalid={c.result.invalid}
+            hidden
+          ></p>
+        </aside>
+      </div>
+
+      <div class="calc-page__prose">
+        <section aria-labelledby="macros-definition" data-calc-section="definition">
+          <h2 id="macros-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
+        </section>
+
+        <section aria-labelledby="macros-formula" data-calc-section="formula">
+          <h2 id="macros-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="macros-example" data-calc-section="example">
+          <h2 id="macros-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="macros-comparison" data-calc-section="comparison">
+          <h2 id="macros-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="macros-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="macros-faq" data-calc-section="faqs">
+          <h2 id="macros-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="macros-limits" data-calc-section="limits">
+          <h2 id="macros-limits">{c.limits.title}</h2>
+          <ul>
+            {c.limits.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="calc-page__actions">
+        <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
+        <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
+      </div>
+
+      <nav class="calc-page__related" aria-label={t.calculators.label}>
+        {
+          CALC_ROUTE_IDS.map((id, index) =>
+            id === 'macros' ? null : (
+              <a href={localePath(lang, calcPath(lang, id))}>{t.calculators.items[index].title}</a>
+            ),
+          )
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calcMacros } from '../../lib/app-calculators/macros.ts';
+
+  const weightInput = document.querySelector('#macros-weight');
+  const heightInput = document.querySelector('#macros-height');
+  const ageInput = document.querySelector('#macros-age');
+  const sexSelect = document.querySelector('#macros-sex');
+  const activitySelect = document.querySelector('#macros-activity');
+  const objectiveSelect = document.querySelector('#macros-objective');
+  const caloriesOut = document.querySelector('#macros-calories');
+  const proteinOut = document.querySelector('#macros-protein');
+  const fatOut = document.querySelector('#macros-fat');
+  const carbsOut = document.querySelector('#macros-carbs');
+  const note = document.querySelector('#macros-note');
+  const form = document.querySelector('#macros-form');
+
+  const locale = document.documentElement.lang || 'es';
+  const fmt = (value) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
+  const invalid = note?.getAttribute('data-invalid') ?? '';
+
+  const clear = () => {
+    for (const node of [caloriesOut, proteinOut, fatOut, carbsOut]) {
+      if (node) node.textContent = '—';
+    }
+    if (note) {
+      note.textContent = invalid;
+      note.hidden = false;
+    }
+  };
+
+  const update = () => {
+    if (!weightInput || !heightInput || !ageInput || !sexSelect || !activitySelect) return;
+    if (!caloriesOut || !proteinOut || !fatOut || !carbsOut || !note) return;
+    if (!objectiveSelect) return;
+
+    const weight = Number(weightInput.value);
+    const height = Number(heightInput.value);
+    const age = Number(ageInput.value);
+
+    if (
+      !Number.isFinite(weight) ||
+      !Number.isFinite(height) ||
+      !Number.isFinite(age) ||
+      weight <= 0 ||
+      height <= 0 ||
+      age <= 0
+    ) {
+      clear();
+      return;
+    }
+
+    const macros = calcMacros(
+      weight,
+      height,
+      age,
+      sexSelect.value,
+      activitySelect.value,
+      objectiveSelect.value,
+    );
+    caloriesOut.textContent = fmt(macros.calorias);
+    proteinOut.textContent = String(macros.proteina);
+    fatOut.textContent = String(macros.grasas);
+    carbsOut.textContent = String(macros.carbohidratos);
+    note.textContent = '';
+    note.hidden = true;
+  };
+
+  for (const input of [weightInput, heightInput, ageInput]) {
+    input?.addEventListener('input', update);
+  }
+  for (const select of [sexSelect, activitySelect, objectiveSelect]) {
+    select?.addEventListener('change', update);
+  }
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>
