@@ -1,0 +1,99 @@
+# Design coupling inventory and colour gate
+
+## Objective
+
+Start Phase 10 by documenting the content-to-layout coupling and moving every literal colour out of Astro components into the `@theme` tokens, with a gate that rejects new literal colours.
+
+## Problem and why
+
+The design tokens are the palette source of truth, but components still carry literal hex values. Without a gate, a redesign cannot be one file and the coupling creeps back. The phase also needs a written inventory of what a redesign may change without touching content.
+
+## Coupling inventory
+
+- **Content → ArticleLayout:** frontmatter fields (`title`, `description`, `h1`, `block`, `section`, `hero`, `heroAlt`, `heroCredit`, `lead`, `tags`, `meta`, `alternate`, `updated`), the H2 table of contents, three-column routine tables, `text-table`, blockquote notes, hero aspect rules and the article-end CTA.
+- **Tokens → CSS:** `@theme` in `src/styles/global.css` (colours, fonts); `--floor-*` layout variables in the same file.
+- **Brand → app:** `gymlab-app/src/index.css` `@theme` is the source the web palette was ported from; it can drift and must be checked manually when the app palette changes.
+- **Route registry:** core routes remain in `src/i18n/index.ts`; article pairs now come from `src/data/article-pairs.json` and `scripts/generate-article-pairs.mjs`.
+- **Gates → structure:** `check:copy` owns frontmatter/hero/copy rules; `check:i18n` owns routes, metadata, JSON-LD, search index and the new calculator depth checks; `check:routes` owns the article-pair manifest.
+- **Boundary:** a palette or typography swap must not require content edits. A structural article change (new frontmatter field, different table shape, new hero ratio) does require a content migration and a contract update.
+
+## Scope and constraints
+
+- Add the missing colour tokens to `@theme`: panel background, pure white, and the five flag colours.
+- Replace the literal hex values in `Header.astro`, `Search.astro` and `ArticleLayout.astro` with the tokens. Keep the `BaseLayout` `theme-color` meta as the one explicit exception.
+- Add `scripts/check-design.mjs` and `npm run check:design`; include it in `npm run verify` before the build.
+- The gate scans `.astro` files for hex colours and fails with file:line, allowing only `src/styles/global.css` tokens and the `BaseLayout` meta exception.
+- Do not extract `ArticleLayout` styles or tokenize geometry in this subtask; that is the next Phase 10 unit.
+- Do not change visual output, layout, copy or content.
+- No new dependency.
+
+## Authorized scope
+
+- `src/styles/global.css`
+- `src/components/Header.astro`
+- `src/components/Search.astro`
+- `src/layouts/ArticleLayout.astro`
+- `scripts/check-design.mjs`
+- `package.json`
+- `PLAN.md`
+- `odd/tasks/design-coupling.md`
+
+## Route and trigger
+
+- Route: delegated direct, one bounded writer.
+- Trigger: the inventory, token additions, three component edits and a new build gate form one coherent design-system unit.
+- TDD: add `check:design`, observe RED on the current literal colours, then tokenize.
+
+## Checklist
+
+- [x] **DC-1** — Document the coupling inventory, tokenize every literal colour except the meta exception, and enforce the gate.
+
+## Acceptance criteria
+
+- `check:design` fails on a literal hex colour in an Astro component and passes on the tokenized tree.
+- No visual change: the same computed colours render in the header, search panel and article.
+- The exception is limited to `BaseLayout.astro`'s `theme-color` meta.
+- `npm run verify` passes.
+
+## Checks
+
+- TDD red: add the gate and run it before tokenization.
+- Task closure: `npm run verify` (`check:copy`, `check:routes`, `check:design`, build, `check:i18n`).
+- Runtime: compare computed fill/background of the flags, panel and article highlight before/after at 1280; no visual change.
+
+## Progress
+
+- Started after `72d3b7b` (route manifest) and `ec76f76` (overflow recheck).
+- Latest committed-only RDD assessment for the slice from `188ace6`: medium, under budget.
+- `scripts/check-design.mjs` scans `src/**/*.astro` for `#rgb`/`#rrggbb`/`#rgba`/`#rrggbbaa` and fails
+  with `file:line`; `BaseLayout.astro`'s `name="theme-color" content="#121214"` is the only allowance.
+  `@theme` gained `--color-bg-panel`, `--color-white` and the four flag colours; the eight literals in
+  `Header.astro`, the one in `Search.astro` and the two in `ArticleLayout.astro` now use tokens. Flag
+  colours are inline `style="fill/stroke: var(...)"` so no browser has to parse `var()` in an SVG
+  presentation attribute.
+- RED (before tokenization): `npm run check:design` exited 1 and listed 11 literals —
+  `Header.astro` 83 `#c60b1e`, 84 `#ffc400`, 91 `#012169`, 92 `#ffffff`, 96 `#c8102e`, 99 `#ffffff`,
+  100 `#c8102e`, 212 `#17171a`; `Search.astro` 431 `#17171a`; `ArticleLayout.astro` 477 `#ffffff`,
+  480 `#ffffff`. The `BaseLayout` meta was correctly exempt.
+- Runtime baseline before edits (build 1,592 pages; Playwright on `astro preview` at 1280 and 360,
+  `/es/` + `/es/press-banca-barra/`, 0 console errors at both widths): ES flag fills
+  `rgb(198, 11, 30)` / `rgb(255, 196, 0)`; EN flag fill `rgb(1, 33, 105)`; EN path strokes
+  `none, rgb(255, 255, 255), rgb(200, 16, 46), rgb(255, 255, 255), rgb(200, 16, 46)`; Explorar panel
+  `rgb(23, 23, 26)`; search results panel `rgb(23, 23, 26)`; article table
+  `linear-gradient(color(srgb 0.175529 0.175529 0.168), rgb(36, 36, 34))` and shadow
+  `rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset`; `theme-color` meta `#121214`.
+- GREEN: `npm run check:design` exited 0 — "no literal hex colours in 32 Astro files". After the
+  rebuild (1,592 pages) the same probes at 1280 and 360 returned identical flag fills and strokes,
+  both panels `rgb(23, 23, 26)`, the same table gradient, `#121214` meta and 0 console errors. The
+  article shadow now serializes as `color(srgb 1 1 1 / 0.04)` instead of `rgba(255, 255, 255, 0.04)`;
+  a canvas pixel sample returns `255,255,255,10` for both, so the rendered colour is unchanged.
+- Preview lifecycle: only the listener owning port 4321 was stopped; 0 listeners remained afterwards
+  in both runs.
+- `npm run verify` exited 0: `check:copy` 40,137/40,137, `check:routes` manifest current (787 pairs),
+  `check:design` 32 Astro files, build 1,592 pages, `check:i18n` 40,684/40,684.
+- Branch-only: nothing here is deployed; it stays pending delivery on `feat/article-structured-data`.
+
+## Next step
+
+Parent inspects and commits this unit. The next Phase 10 unit is the `ArticleLayout` CSS extraction
+and the article geometry tokenization; both stay pending.

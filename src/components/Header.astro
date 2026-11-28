@@ -80,24 +80,24 @@ const pages = [
             >
               {item.code === 'es' ? (
                 <svg class="lang-switch__flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
-                  <rect width="60" height="40" fill="#c60b1e" />
-                  <rect y="10" width="60" height="20" fill="#ffc400" />
+                  <rect width="60" height="40" style="fill: var(--color-flag-es-red)" />
+                  <rect y="10" width="60" height="20" style="fill: var(--color-flag-es-yellow)" />
                 </svg>
               ) : (
                 <svg class="lang-switch__flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
                   <clipPath id="lang-uk-counterchange">
                     <path d="M30 15h30v15zv15H30zh-30V15zv-15h30z" />
                   </clipPath>
-                  <rect width="60" height="30" fill="#012169" />
-                  <path d="M0 0l60 30m0-30L0 30" stroke="#ffffff" stroke-width="6" />
+                  <rect width="60" height="30" style="fill: var(--color-flag-en-blue)" />
+                  <path d="M0 0l60 30m0-30L0 30" style="stroke: var(--color-white)" stroke-width="6" />
                   <path
                     d="M0 0l60 30m0-30L0 30"
                     clip-path="url(#lang-uk-counterchange)"
-                    stroke="#c8102e"
+                    style="stroke: var(--color-flag-en-red)"
                     stroke-width="4"
                   />
-                  <path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10" />
-                  <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6" />
+                  <path d="M30 0v30M0 15h60" style="stroke: var(--color-white)" stroke-width="10" />
+                  <path d="M30 0v30M0 15h60" style="stroke: var(--color-flag-en-red)" stroke-width="6" />
                 </svg>
               )}
               <span class="lang-switch__code">{item.label}</span>
@@ -209,7 +209,7 @@ const pages = [
     overflow-y: auto;
     border: 1px solid var(--color-border);
     border-radius: 12px;
-    background: #17171a;
+    background: var(--color-bg-panel);
     box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.85);
   }
 

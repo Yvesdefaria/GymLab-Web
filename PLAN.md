@@ -208,6 +208,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 9 — Calculators from the app
 
+- **Blocked by the app-side Fase 146:** `ProyectoGymLab/gymlab-app` records **0/4** and
+  `calculators.vectors.json` is absent. The web plan requires copying those vectors verbatim, so do
+  not reimplement formulas or invent vectors; resume after the app-side S2/S3 ship.
 - [ ] Reuse the existing bilingual 1RM, BMI and TDEE pages; add only the six remaining calculators
       (`macros`, `navy`, `bodyComposition`, `water`, `plates`, `converter`). Copy those formulas and
       `calculators.vectors.json` verbatim from `ProyectoGymLab/odd/tasks/fase-146-calculadoras-compartidas.md`;
@@ -226,21 +229,27 @@ article CSS rules live in `ArticleLayout.astro`, and the only class used inside 
 `text-table`. The coupling is real but concentrated, and this phase makes it explicit and cheap to
 change.
 
-- [ ] **Inventory the coupling points and write them into `odd/tasks/design-coupling.md`:** content →
+- [x] **Inventory the coupling points and write them into `odd/tasks/design-coupling.md`:** content →
       layout (frontmatter fields, `lead`, H2 index, three-column tables, `text-table`, blockquote
       notes, hero 16:9), `@theme` tokens → CSS, brand tokens → `gymlab-app/src/index.css` (ported
       verbatim, so they can drift), route manifest duplication (`ROUTE_PAIRS` / `PAGES` / `ROUTES`,
       already scoped by Phase 7), and gates → structure (`check-copy`, `check-i18n`).
-- [ ] Move the eight literal hex colours in `Header.astro` into `@theme`. Acceptance: no literal
-      colour outside `global.css`.
+- [x] Move the eight literal hex colours in `Header.astro` into `@theme`. Acceptance: no literal
+      colour outside `global.css`. Done in DC-1 together with `Search.astro` (panel background) and
+      `ArticleLayout.astro` (two `#ffffff` mixes): 11 literals across the three files, now
+      `--color-bg-panel`, `--color-white` and the four `--color-flag-*` tokens. The `BaseLayout`
+      `theme-color` meta is the one documented exception.
 - [ ] Extract the `<style>` block of `ArticleLayout.astro` (86 rules) to `src/styles/article.css` so
       the chrome and the theme can be replaced independently of the component.
 - [ ] Tokenize the article geometry that is hardcoded today: 58/21/21 routine-table grid, 44rem body,
       240px sticky index, the 390px overrides. Acceptance: a table redesign is a token change.
 - [ ] Document the content → layout contract as a boundary: what a redesign may change without
       touching content, and what requires a content migration.
-- [ ] Add a gate that fails on a literal colour or a page-level `<style>` outside the allowed files,
-      so the coupling cannot creep back between redesigns.
+- [x] Add a gate that fails on a literal colour outside `@theme`: `scripts/check-design.mjs`, wired as
+      `npm run check:design` inside `npm run verify` before the build. It scans `src/**/*.astro` for
+      hex colours and fails with `file:line`; only the `BaseLayout` `theme-color` meta is allowed.
+- [ ] Extend the design gate to page-level `<style>` blocks outside the allowed files, so the coupling
+      cannot creep back between redesigns.
 - [ ] Fold the three calculator pages onto the shared chrome scoped in Phase 7; do not build a
       universal page component.
 - **Acceptance for the phase:** a palette swap is one file, a typography swap is one file, and an
@@ -248,6 +257,8 @@ change.
   block) from the tokens alone.
 - **Trap:** this phase is not a redesign and ships no visual change. Its only product is that the next
   redesign is cheap; mixing it with a visual refresh hides regressions in both.
+- **Status:** DC-1 (inventory, colour tokens, literal-colour gate) is implemented and verified on
+  `feat/article-structured-data`; it is branch-only and pending delivery.
 
 ### Phase 11 — Related guides at the end of every article (2026-11-21)
 

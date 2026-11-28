@@ -10,7 +10,8 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:copy": "node scripts/check-copy.mjs",
     "check:routes": "node scripts/generate-article-pairs.mjs --check",
-    "verify": "npm run check:copy && npm run check:routes && npm run build && npm run check:i18n",
+    "check:design": "node scripts/check-design.mjs",
+    "verify": "npm run check:copy && npm run check:routes && npm run check:design && npm run build && npm run check:i18n",
     "astro": "astro"
   },
   "dependencies": {

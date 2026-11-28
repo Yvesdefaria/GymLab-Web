@@ -78,6 +78,14 @@
   --color-muted: #a39b8c;
   --color-on-gold: #121214;
 
+  /* Non-brand fills: the floating panels and the language flags. */
+  --color-bg-panel: #17171a;
+  --color-white: #ffffff;
+  --color-flag-es-red: #c60b1e;
+  --color-flag-es-yellow: #ffc400;
+  --color-flag-en-blue: #012169;
+  --color-flag-en-red: #c8102e;
+
   --font-display: "Oswald", sans-serif;
   --font-body: "Barlow", system-ui, sans-serif;
 }
