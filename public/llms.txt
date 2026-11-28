@@ -1,0 +1,52 @@
+# GymLab
+
+> Public bilingual site for GymLab, a local-first training app. It publishes 787 Spanish guides and 787 English guides (1,574 article files), three calculators and the legal pages. No account is required, and the site itself sets no cookies and captures no data.
+
+## App
+
+- [GymLab app](https://app.gymlab.dev): the working web app; it is the product, not a preview.
+
+## Spanish guides
+
+- [Guías](https://gymlab.dev/es/guias/): library index, 787 guides in Spanish.
+- [Entrenamiento](https://gymlab.dev/es/guias/#entrenamiento): training principles, muscle groups and recovery.
+- [Por músculo](https://gymlab.dev/es/guias/#por-musculo): articles and routines grouped by muscle.
+- [Rutinas](https://gymlab.dev/es/guias/#rutinas): volume, definition, strength, full-body and beginner routines.
+- [Ejercicios](https://gymlab.dev/es/guias/#ejercicios): exercise technique by muscle and movement.
+- [Nutrición](https://gymlab.dev/es/guias/#nutricion): applied nutrition, foods, diets and supplements.
+- [Mujer fitness](https://gymlab.dev/es/guias/#mujer-fitness): training and wellbeing for women.
+
+## English guides
+
+- [Guides](https://gymlab.dev/en/guides/): library index, 787 guides in English.
+- [Training](https://gymlab.dev/en/guides/#entrenamiento): training principles, muscle groups and recovery.
+- [By muscle](https://gymlab.dev/en/guides/#por-musculo): articles and routines grouped by muscle.
+- [Routines](https://gymlab.dev/en/guides/#rutinas): volume, definition, strength, full-body and beginner routines.
+- [Exercises](https://gymlab.dev/en/guides/#ejercicios): exercise technique by muscle and movement.
+- [Nutrition](https://gymlab.dev/en/guides/#nutricion): applied nutrition, foods, diets and supplements.
+- [Women’s fitness](https://gymlab.dev/en/guides/#mujer-fitness): training and wellbeing for women.
+
+## Calculators
+
+- [Calculadora de IMC](https://gymlab.dev/es/calculadora-imc/): body mass index from height and weight.
+- [Calculadora de 1RM](https://gymlab.dev/es/calculadora-1rm/): one-rep max estimate from a weight and rep count.
+- [Calculadora de calorías](https://gymlab.dev/es/calcular-calorias/): daily calorie needs (TDEE): maintenance, deficit and surplus.
+- [BMI calculator](https://gymlab.dev/en/bmi-calculator/): body mass index from height and weight.
+- [One-rep max calculator](https://gymlab.dev/en/one-rep-max-calculator/): one-rep max estimate from a weight and rep count.
+- [Calorie calculator](https://gymlab.dev/en/calorie-calculator/): daily calorie needs (TDEE): maintenance, deficit and surplus.
+
+## Legal
+
+- [Privacidad](https://gymlab.dev/es/privacidad/): privacy policy in Spanish.
+- [Términos](https://gymlab.dev/es/terminos/): terms and conditions in Spanish.
+- [Privacy](https://gymlab.dev/en/privacidad/): privacy policy in English.
+- [Terms](https://gymlab.dev/en/terminos/): terms and conditions in English.
+
+## Search indexes
+
+- [search/es.json](https://gymlab.dev/search/es.json): build-time JSON index of Spanish guides, sections and pages.
+- [search/en.json](https://gymlab.dev/search/en.json): build-time JSON index of English guides, sections and pages.
+
+## Contact
+
+- [gymlab@gymlab.dev](mailto:gymlab@gymlab.dev): email contact for privacy and data questions.

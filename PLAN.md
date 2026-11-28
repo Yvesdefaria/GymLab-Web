@@ -43,8 +43,9 @@ Last updated: 2026-11-27.
   `odd/tasks/guides-page-contract.md` (the page contract and copy gate).
 - **No content rows are pending.** The article schema, breadcrumb and RelatedGuides changes are
   implemented on the feature branch and still need delivery. Remaining planned work includes
-  per-article OG images, Phase 2's `llms.txt` and confirmed legacy-URL migration, Phase 3 CTA, Phase 5
-  image pipeline, current Search Console review, and the remaining Phase 7 route-manifest cleanup.
+  per-article OG images, confirmed legacy-URL migration, Phase 3 CTA, Phase 5 image pipeline, current
+  Search Console review, and the remaining Phase 7 route-manifest cleanup. `llms.txt` is implemented
+  on the feature branch and only needs delivery.
 - **Follow-up:** ten hero pairs score 6 or less: the pre-existing exact duplicate
   (`remo-polea-sentado` with `superserie-de-espalda-para-terminar-tu-rutina`), and nine near pairs at
   3-6 (`aperturas-mancuernas-banco-inclinado` vs `press-inclinado-barra` at 3;
@@ -113,7 +114,11 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       and verified on the feature branch; pending delivery. Evidence: commit `e9701d7`;
       `npm run verify` passed (40,137 copy assertions, 1,592 pages, 37,391 i18n assertions).
       Do not add a separate 2–3 link list. Per-section hubs remain optional.
-- [ ] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
+- [x] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
+      Implemented on the feature branch; pending delivery, with no commit yet. `public/llms.txt` is a
+      curated static file at the site root, and `check:i18n` asserts the H1, the required hub,
+      calculator and legal URLs, and that every listed site URL resolves in `dist/`. Evidence:
+      `npm run verify` passed (40,137 copy checks, 1,592 pages, 37,443 i18n checks).
 - [ ] Plan a follow-up legacy-URL migration using the archive manifest as the source: validate a
       sample before release, then map confirmed old slugs to their current routes with `301`s.
       URL mapping gaps remain for an owner/content decision; do not infer or invent mappings.
@@ -588,7 +593,8 @@ custom ruleset back to its single original rule.
 - [x] Localise the EN calculator slugs and 301 the current ones. **Shipped 2026-11-05**; gate
       **317/317**. Evidence in `odd/tasks/en-calculator-slugs.md`.
 - [ ] Grow the three calculator pages to 800+ words before building new ones.
-- [ ] Publish `llms.txt`.
+- [x] Publish `llms.txt`. Implemented on the feature branch; pending delivery, with no commit yet.
+      The build gate asserts the file plus every site URL it lists.
 - [x] 20-exercise pilot completed; its measurement was not verified in the available evidence.
       See Phase 6 and the current Search Console review above before planning further scale.
 - [ ] Revisit the `/signup` 403 before F133 ships accounts.
@@ -632,8 +638,9 @@ to inform any further scaling rather than assuming indexation.
 4. The content library (787 bilingual pages), guides hub, header and search are deployed
    (`odd/tasks/header-search-session.md`). The latest article schema, visible breadcrumb and
    RelatedGuides commits are branch-only and pending delivery; do not describe them as live.
-   After delivering that work, next open planned items include the current Search Console review and
-   `llms.txt`. Owner-gated actions remain subject to owner authorization.
+   `llms.txt` is also branch-only and pending delivery. After delivering that work, next open planned
+   items include the current Search Console review and the remaining Phase 2 legacy-URL migration.
+   Owner-gated actions remain subject to owner authorization.
 5. Pick the first unchecked item above; follow repo conventions (work-unit commits, no AI attribution).
 6. Verify with `npm run build` **then** `npm run check:i18n`.
 

@@ -3203,6 +3203,62 @@ if (existsSync(sitemapFile)) {
   }
 }
 
+// llms.txt is the machine-facing map of the public site. Every absolute site URL
+// in it must open a built file, or the crawler learns a 404 from the file that
+// exists to prevent them.
+const llmsFile = join(DIST, 'llms.txt');
+if (!existsSync(llmsFile)) {
+  check('llms.txt exists', false);
+} else {
+  check('llms.txt exists', true);
+  const llms = readFileSync(llmsFile, 'utf8');
+  check(
+    'llms.txt has one exact "# GymLab" H1',
+    llms.startsWith('# GymLab\n') && (llms.match(/^# /gm) ?? []).length === 1,
+  );
+
+  for (const path of [
+    '/es/guias/',
+    '/en/guides/',
+    '/es/calculadora-imc/',
+    '/es/calculadora-1rm/',
+    '/es/calcular-calorias/',
+    '/en/bmi-calculator/',
+    '/en/one-rep-max-calculator/',
+    '/en/calorie-calculator/',
+    '/es/privacidad/',
+    '/es/terminos/',
+    '/en/privacidad/',
+    '/en/terminos/',
+  ]) {
+    check(`llms.txt links ${path}`, llms.includes(`](${ORIGIN}${path})`));
+  }
+
+  for (const hub of ['/es/guias/', '/en/guides/']) {
+    for (const block of [
+      'entrenamiento',
+      'por-musculo',
+      'rutinas',
+      'ejercicios',
+      'nutricion',
+      'mujer-fitness',
+    ]) {
+      check(
+        `llms.txt links ${hub}#${block}`,
+        llms.includes(`](${ORIGIN}${hub}#${block})`),
+      );
+    }
+  }
+
+  for (const [url] of llms.matchAll(/https:\/\/gymlab\.dev\/[^\s)"'<>]*/g)) {
+    const path = url.slice(ORIGIN.length).replace(/[?#].*$/, '');
+    const page = fileFor(path);
+    // `fileFor` maps directories to index.html; the search indexes are files.
+    const built = existsSync(page) ? page : join(DIST, path.replace(/^\/|\/$/g, ''));
+    check(`llms.txt ${url} resolves`, existsSync(built), `no built file for ${path}`);
+  }
+}
+
 // Landing SEO contract: the meta description, the visible FAQ and the JSON-LD
 // graphs must describe the same page. Only the landing carries structured data.
 const LANDINGS = [
