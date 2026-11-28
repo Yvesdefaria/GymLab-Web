@@ -351,10 +351,11 @@ analytics, not a technical debt.
 
 ### T17 — Layout, open items
 
-- [ ] **Last observed site-wide horizontal overflow at 768-820 px** (not reverified): pages including
-      the landing (`/es/`) scrolled ~51 px sideways at exactly 768 px and ~1 px at 820; 700 and 900
-      were clean. Reproduce before treating this historical measurement as current, then locate the
-      element that keeps its width when the article grid switches at 900 px.
+- [x] **Rechecked site-wide horizontal overflow at 768-820 px** (2026-11-28): not reproducible in the
+      current build. Chromium reported `documentElement.scrollWidth === clientWidth` (768/768 and
+      820/820) on `/es/`, `/en/`, `/es/dominadas/` and `/es/guias/`; the only wide elements were the
+      clipped hero beam and the RelatedGuides cards inside their own scroller. Keep a real-device watch
+      item; no code change was made.
 - [x] **Long rep strings in routine tables** (2026-11-17): the reps column was `nowrap` above the
       mobile breakpoint, so five-number strings clipped between 768 and 1280 px. The cells now wrap
       at every width; short strings look identical.
