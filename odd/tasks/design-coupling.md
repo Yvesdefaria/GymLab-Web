@@ -161,8 +161,58 @@ chrome can be replaced independently of the component, without changing the rend
   `check:design` 32 Astro files, build 1,592 pages, `check:i18n` 40,684/40,684.
 - Branch-only: nothing here is deployed; it stays pending delivery on `feat/article-structured-data`.
 
+## DC-3 — Article geometry tokens
+
+### Objective
+
+Move the hardcoded article geometry into named tokens so a table or body-width redesign is a token
+change, not a selector hunt.
+
+### Scope and constraints
+
+- Add tokens in `global.css` `:root`: body max width 44rem, index width 240px, sticky offset 6rem,
+  routine-table columns 58/21/21, text-table columns 24/32/44.
+- Replace those literals in `src/styles/article.css` with `var(--article-*)`.
+- Keep the `max-width: 640px` overrides but express them as token overrides on `.article-body`
+  (`52/18/30` routine, `30/30/40` text) instead of repeated literal widths.
+- Extend `check-design.mjs` to fail if `article.css` still contains `44rem`, `240px`, or the listed
+  literal table widths, or if the expected `var(--article-*)` tokens are absent.
+- Do not change any computed geometry, copy, colour or layout.
+- No new dependency.
+
+### Authorized scope
+
+- `src/styles/global.css`
+- `src/styles/article.css`
+- `scripts/check-design.mjs`
+- `PLAN.md`
+- `odd/tasks/design-coupling.md`
+
+### Checks
+
+- TDD red: add the geometry assertions first and confirm they fail on the current literals.
+- Closure: `npm run verify`.
+- Runtime: compare one ES and one EN article at 360/390/768/1280; measure body width, index width,
+  sticky offset and both table column widths before/after; no visual change.
+
+### Progress
+
+- RED: `npm run check:design` failed with 29 geometry problems — missing `--article-*` tokens, missing
+  `var(--article-*)` uses, and the literal `44rem`, `240px`, 58/21/21, 24/32/44 and mobile widths
+  still present.
+- GREEN: after adding the `:root` tokens and replacing the literals, `npm run check:design` passed.
+  The 640px breakpoint now overrides the token values on `.article-body`; the width declarations
+  themselves stay single-source.
+- `npm run verify` passed: `check:copy` 40,137/40,137, `check:routes` 787 pairs, `check:design` 32
+  Astro files, build 1,592 pages, `check:i18n` 40,684/40,684.
+- Runtime (Playwright, `astro preview`, `/es/press-banca-barra/` and `/en/barbell-bench-press/` at
+  360/390/768/1280): body max-width stays 704px; the index column is 240px with `top: 96px` at 1280
+  and hidden below 900; the text table measures 30/30/40% at 360/390 and 24/32/44% at 768/1280;
+  `overflow: 0` at every width. The preview listener was stopped and port 4321 is clear.
+- Branch-only: nothing here is deployed; it stays pending delivery.
+
 ## Next step
 
 DC-1 and DC-2 are implemented and verified on `feat/article-structured-data`; both are branch-only
-and pending delivery. Geometry tokenization, the content → layout contract and the calculator chrome
-are the remaining Phase 10 units.
+and pending delivery. DC-3 (geometry tokens) is the next Phase 10 unit; the content → layout contract
+and calculator chrome remain pending.

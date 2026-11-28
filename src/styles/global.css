@@ -404,6 +404,17 @@
   --floor-rule-strong: color-mix(in srgb, var(--color-accent) 34%, transparent);
   --floor-section: clamp(4.5rem, 8vw, 8rem);
   --floor-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Article geometry: the table redesign is a token change. */
+  --article-body-max: 44rem;
+  --article-index-width: 240px;
+  --article-sticky-top: 6rem;
+  --article-col-1: 58%;
+  --article-col-2: 21%;
+  --article-col-3: 21%;
+  --article-text-col-1: 24%;
+  --article-text-col-2: 32%;
+  --article-text-col-3: 44%;
 }
 
 @layer base {

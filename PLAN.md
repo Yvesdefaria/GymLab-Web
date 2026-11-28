@@ -243,8 +243,11 @@ change.
       the chrome and the theme can be replaced independently of the component. Done in DC-2: 553 style
       lines moved, 61 Astro `:global(...)` wrappers stripped, and the gate now rejects a `<style>` block
       in the layout, a missing import or file, and any remaining `:global(` in the CSS.
-- [ ] Tokenize the article geometry that is hardcoded today: 58/21/21 routine-table grid, 44rem body,
-      240px sticky index, the 390px overrides. Acceptance: a table redesign is a token change.
+- [x] Tokenize the article geometry that is hardcoded today: 58/21/21 routine-table grid, 44rem body,
+      240px sticky index, the 390px overrides. Done in DC-3 with `--article-body-max`,
+      `--article-index-width`, `--article-sticky-top`, `--article-col-*` and `--article-text-col-*`;
+      `check:design` rejects the old literals. Runtime: body 704px, index 240px/sticky 96px, text-table
+      24/32/44% at 1280 and 30/30/40% at 360. `npm run verify` passed 40,684/40,684 i18n checks.
 - [ ] Document the content → layout contract as a boundary: what a redesign may change without
       touching content, and what requires a content migration.
 - [x] Add a gate that fails on a literal colour outside `@theme`: `scripts/check-design.mjs`, wired as

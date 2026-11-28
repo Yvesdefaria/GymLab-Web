@@ -44,6 +44,40 @@ if (articleCss.includes(':global(')) {
   failures.push(`src/${ARTICLE_CSS} still has Astro :global(...) wrappers`);
 }
 
+// Article geometry lives in tokens too: a table or body-width redesign must be
+// a token edit, not a selector hunt.
+const articleTokens = [
+  '--article-body-max',
+  '--article-index-width',
+  '--article-sticky-top',
+  '--article-col-1',
+  '--article-col-2',
+  '--article-col-3',
+  '--article-text-col-1',
+  '--article-text-col-2',
+  '--article-text-col-3',
+];
+const globalCss = readFileSync(new URL('styles/global.css', SRC), 'utf8');
+for (const token of articleTokens) {
+  if (!globalCss.includes(`${token}:`)) {
+    failures.push(`src/styles/global.css is missing ${token}`);
+  }
+  if (!articleCss.includes(`var(${token})`)) {
+    failures.push(`src/${ARTICLE_CSS} does not use var(${token})`);
+  }
+}
+for (const literal of ['44rem', '240px']) {
+  if (articleCss.includes(literal)) {
+    failures.push(`src/${ARTICLE_CSS} still has the literal ${literal}`);
+  }
+}
+for (const width of ['58%', '21%', '24%', '32%', '44%', '30%', '40%', '52%', '18%']) {
+  const declaration = new RegExp(`width:\\s*${width.replace('%', '\\%')}\\s*;`);
+  if (declaration.test(articleCss)) {
+    failures.push(`src/${ARTICLE_CSS} still has a literal table width ${width}`);
+  }
+}
+
 if (failures.length > 0) {
   console.error(`check:design failed — ${failures.length} problem(s):`);
   for (const failure of failures) console.error(`  ${failure}`);

@@ -202,7 +202,7 @@ h1 {
 
 .article-body {
   min-width: 0;
-  max-width: 44rem;
+  max-width: var(--article-body-max);
   counter-reset: section;
 }
 
@@ -327,17 +327,17 @@ h1 {
    land on the same x across all eleven tables. */
 .article-body th:nth-child(1),
 .article-body td:nth-child(1) {
-  width: 58%;
+  width: var(--article-col-1);
 }
 
 .article-body th:nth-child(2),
 .article-body td:nth-child(2) {
-  width: 21%;
+  width: var(--article-col-2);
 }
 
 .article-body th:nth-child(3),
 .article-body td:nth-child(3) {
-  width: 21%;
+  width: var(--article-col-3);
 }
 
 .article-body thead th {
@@ -422,17 +422,17 @@ h1 {
 
 .article-body table.text-table th:nth-child(1),
 .article-body table.text-table td:nth-child(1) {
-  width: 24%;
+  width: var(--article-text-col-1);
 }
 
 .article-body table.text-table th:nth-child(2),
 .article-body table.text-table td:nth-child(2) {
-  width: 32%;
+  width: var(--article-text-col-2);
 }
 
 .article-body table.text-table th:nth-child(3),
 .article-body table.text-table td:nth-child(3) {
-  width: 44%;
+  width: var(--article-text-col-3);
 }
 
 .article-body table.text-table tbody td:first-child {
@@ -452,19 +452,13 @@ h1 {
 /* On a 390px screen a 24% first column is 84px: the display face breaks words
    like "chasquido" mid-syllable. Give it the room instead. */
 @media (max-width: 640px) {
-  .article-body table.text-table th:nth-child(1),
-  .article-body table.text-table td:nth-child(1) {
-    width: 30%;
-  }
-
-  .article-body table.text-table th:nth-child(2),
-  .article-body table.text-table td:nth-child(2) {
-    width: 30%;
-  }
-
-  .article-body table.text-table th:nth-child(3),
-  .article-body table.text-table td:nth-child(3) {
-    width: 40%;
+  .article-body {
+    --article-col-1: 52%;
+    --article-col-2: 18%;
+    --article-col-3: 30%;
+    --article-text-col-1: 30%;
+    --article-text-col-2: 30%;
+    --article-text-col-3: 40%;
   }
 
   .article-body table.text-table tbody td:first-child {
@@ -474,21 +468,6 @@ h1 {
 
   /* The 58/21/21 geometry does not survive a 390px phone: "Repeticiones"
      alone overflows its 73px column and the page scrolls sideways. */
-  .article-body table:not(.text-table) th:nth-child(1),
-  .article-body table:not(.text-table) td:nth-child(1) {
-    width: 52%;
-  }
-
-  .article-body table:not(.text-table) th:nth-child(2),
-  .article-body table:not(.text-table) td:nth-child(2) {
-    width: 18%;
-  }
-
-  .article-body table:not(.text-table) th:nth-child(3),
-  .article-body table:not(.text-table) td:nth-child(3) {
-    width: 30%;
-  }
-
   .article-body table:not(.text-table) thead th {
     padding: 0.6rem 0.5rem;
   }
@@ -538,7 +517,7 @@ h1 {
 
 @media (min-width: 900px) {
   .article-grid {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: var(--article-index-width) minmax(0, 1fr);
     gap: clamp(2.5rem, 5vw, 4rem);
   }
 
@@ -546,6 +525,6 @@ h1 {
     display: block;
     align-self: start;
     position: sticky;
-    top: 6rem;
+    top: var(--article-sticky-top);
   }
 }
