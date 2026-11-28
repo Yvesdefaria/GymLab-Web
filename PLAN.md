@@ -239,8 +239,10 @@ change.
       `ArticleLayout.astro` (two `#ffffff` mixes): 11 literals across the three files, now
       `--color-bg-panel`, `--color-white` and the four `--color-flag-*` tokens. The `BaseLayout`
       `theme-color` meta is the one documented exception.
-- [ ] Extract the `<style>` block of `ArticleLayout.astro` (86 rules) to `src/styles/article.css` so
-      the chrome and the theme can be replaced independently of the component.
+- [x] Extract the `<style>` block of `ArticleLayout.astro` (86 rules) to `src/styles/article.css` so
+      the chrome and the theme can be replaced independently of the component. Done in DC-2: 553 style
+      lines moved, 61 Astro `:global(...)` wrappers stripped, and the gate now rejects a `<style>` block
+      in the layout, a missing import or file, and any remaining `:global(` in the CSS.
 - [ ] Tokenize the article geometry that is hardcoded today: 58/21/21 routine-table grid, 44rem body,
       240px sticky index, the 390px overrides. Acceptance: a table redesign is a token change.
 - [ ] Document the content → layout contract as a boundary: what a redesign may change without
@@ -257,8 +259,10 @@ change.
   block) from the tokens alone.
 - **Trap:** this phase is not a redesign and ships no visual change. Its only product is that the next
   redesign is cheap; mixing it with a visual refresh hides regressions in both.
-- **Status:** DC-1 (inventory, colour tokens, literal-colour gate) is implemented and verified on
-  `feat/article-structured-data`; it is branch-only and pending delivery.
+- **Status:** DC-1 (inventory, colour tokens, literal-colour gate) and DC-2 (article CSS extraction)
+  are implemented and verified on `feat/article-structured-data`; they are branch-only and pending
+  delivery. Geometry tokenization, the content → layout contract and the calculator chrome remain
+  pending.
 
 ### Phase 11 — Related guides at the end of every article (2026-11-21)
 

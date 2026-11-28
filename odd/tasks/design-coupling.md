@@ -47,6 +47,7 @@ The design tokens are the palette source of truth, but components still carry li
 ## Checklist
 
 - [x] **DC-1** — Document the coupling inventory, tokenize every literal colour except the meta exception, and enforce the gate.
+- [x] **DC-2** — Move the article chrome to `src/styles/article.css`, strip the `:global(...)` wrappers and extend the design gate.
 
 ## Acceptance criteria
 
@@ -93,7 +94,75 @@ The design tokens are the palette source of truth, but components still carry li
   `check:design` 32 Astro files, build 1,592 pages, `check:i18n` 40,684/40,684.
 - Branch-only: nothing here is deployed; it stays pending delivery on `feat/article-structured-data`.
 
+## DC-2 — Article CSS extraction
+
+### Objective
+
+Move the article styles out of `ArticleLayout.astro` into `src/styles/article.css` so the article
+chrome can be replaced independently of the component, without changing the rendered page.
+
+### Scope and constraints
+
+- Copy the `<style>` block from `ArticleLayout.astro` to `src/styles/article.css` and import that
+  file from the layout. Remove the component `<style>` block.
+- Remove every Astro `:global(...)` wrapper; the extracted file is global CSS and the inner selectors
+  must apply directly. Handle nested parentheses (for example `:global(th:nth-child(1))`).
+- Do not change layout, spacing, colours, copy, content or selectors' visual effect.
+- Extend `scripts/check-design.mjs` so it fails if `ArticleLayout.astro` still has a `<style>` block,
+  if `src/styles/article.css` is missing/not imported, or if any `:global(` remains in the extracted
+  file.
+- `BaseLayout`'s `theme-color` meta remains the only colour exception.
+- No new dependency; geometry tokenization stays pending.
+
+### Authorized scope
+
+- `src/layouts/ArticleLayout.astro`
+- `src/styles/article.css`
+- `scripts/check-design.mjs`
+- `PLAN.md`
+- `odd/tasks/design-coupling.md`
+
+### Checks
+
+- TDD red: extend `check:design` first and confirm it fails on the current `<style>` block.
+- Closure: `npm run verify`.
+- Runtime: compare one Spanish and one English article at 360 and 1280 before/after: breadcrumb,
+  TOC, headings, paragraphs, tables, `text-table`, blockquote, related guides, CTA and focus rings.
+  No visual change and no horizontal overflow.
+
+### Progress
+
+- RED (before extraction): `npm run check:design` exited 1 with 3 problems — `ArticleLayout.astro` still
+  has a `<style>` block, does not import `../styles/article.css`, and `src/styles/article.css` is
+  missing. No hex-colour failures.
+- Extraction: 553 style lines removed from `ArticleLayout.astro`; `src/styles/article.css` holds 552
+  lines and 80 rule blocks, media queries included. The one-shot extractor removed all 61 `:global(`
+  wrappers with a balanced-parenthesis scan, so nested arguments such as
+  `:global(th:nth-child(1))` became `th:nth-child(1)`. The result is byte-identical to the HEAD
+  `<style>` block with the wrappers stripped and the two-space component indent removed.
+  `import '../styles/article.css';` sits after the `BaseLayout.astro` import, and the built page
+  loads `BaseLayout.Bw4ttKLA.css` before the article bundle, so `article.css` still overrides
+  `global.css` where selectors have equal specificity.
+- GREEN: `npm run check:design` exited 0 — "no literal hex colours in 32 Astro files". The build emits
+  1,592 pages; the article `h1` keeps `letter-spacing: 0.005em` over the global `0.02em` display rule,
+  as the scoped selector did before.
+- Runtime: Playwright + `astro preview` on `/es/press-banca-barra/`, `/en/barbell-bench-press/` (the
+  real EN alternate) and `/en/bench-press-strength/` at 360 and 1280. 41 probes per page/width
+  (breadcrumb, TOC and counters, h1/h2/h3, lead, chips, hero, paragraphs, inline links, routine table,
+  `text-table`, blockquote, related guides, CTA, app trust) compared computed styles and bounding
+  boxes: 0 differences. The only JSON change is the hashed CSS filename. All six full-page
+  screenshots are pixel-identical (0 differing pixels). Focus rings on the first article link, an
+  inline body link and the CTA stay `2px solid rgb(217, 179, 132)` offset `3px` at both widths;
+  0 console errors; horizontal overflow false with `scrollWidth == clientWidth` (360/360 and
+  1280/1280); one `h1` per page.
+- Preview lifecycle: only the listener owning port 4321 was stopped; 0 listeners remained afterwards
+  in both runs.
+- `npm run verify` exited 0: `check:copy` 40,137/40,137, `check:routes` manifest current (787 pairs),
+  `check:design` 32 Astro files, build 1,592 pages, `check:i18n` 40,684/40,684.
+- Branch-only: nothing here is deployed; it stays pending delivery on `feat/article-structured-data`.
+
 ## Next step
 
-Parent inspects and commits this unit. The next Phase 10 unit is the `ArticleLayout` CSS extraction
-and the article geometry tokenization; both stay pending.
+DC-1 and DC-2 are implemented and verified on `feat/article-structured-data`; both are branch-only
+and pending delivery. Geometry tokenization, the content → layout contract and the calculator chrome
+are the remaining Phase 10 units.
