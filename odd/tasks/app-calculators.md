@@ -35,7 +35,7 @@ The app-side Fase 146 is still **0/4** and does not ship `calculators.vectors.js
 
 ## Checklist
 
-- [ ] **AC-1** — Copy the nine pure calculators read-only, add the web vectors, and enforce the parity/regression gate.
+- [x] **AC-1** — Copy the nine pure calculators read-only, add the web vectors, and enforce the parity/regression gate. Commit `3a5e38f`.
 
 ## Acceptance criteria
 
@@ -54,7 +54,9 @@ The app-side Fase 146 is still **0/4** and does not ship `calculators.vectors.js
 - App files read at HEAD `d32e7497`; no app file was written.
 - Nine files copied; imports adjusted to local `.ts` specifiers; minimal types/prs added.
 - 63 vectors across 9 calculators; `node scripts/check-calculators.mjs` passed.
-- No commit yet.
+- `npm run verify` passed with `check:calculators` in the chain: 40,137 copy checks, 787 route pairs,
+  32 Astro files, 63 calculator vectors, 1,592 pages, 40,684 i18n checks.
+- Work-unit commit `3a5e38f` (`feat(calculators): copy app formulas and vectors`).
 
 ## Next step
 

@@ -211,15 +211,19 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 9 — Calculators from the app
 
-- **Blocked by the app-side Fase 146:** `ProyectoGymLab/gymlab-app` records **0/4** and
-  `calculators.vectors.json` is absent. The web plan requires copying those vectors verbatim, so do
-  not reimplement formulas or invent vectors; resume after the app-side S2/S3 ship.
-- [ ] Reuse the existing bilingual 1RM, BMI and TDEE pages; add only the six remaining calculators
-      (`macros`, `navy`, `bodyComposition`, `water`, `plates`, `converter`). Copy those formulas and
-      `calculators.vectors.json` verbatim from `ProyectoGymLab/odd/tasks/fase-146-calculadoras-compartidas.md`;
-      do not reimplement any formula.
-- [ ] Add a parity test that runs the vectors against the local copy; a drifted formula fails here.
-- [ ] Build the content around the math: explanation, formula used, worked example, edge cases.
+- **App source is read-only:** the owner authorized reading `ProyectoGymLab/gymlab-app` but not
+  modifying it. The app-side Fase 146 is still 0/4 and has no `calculators.vectors.json`, so the nine
+  pure functions were copied verbatim into `src/lib/app-calculators/` and the vectors were authored
+  in the web. This deviates from “copy the app vectors verbatim” only because those vectors do not
+  exist; no formula was reimplemented. Evidence: commit `3a5e38f`; app HEAD `d32e7497`.
+- [x] Copy the nine pure calculators (`oneRepMax`, `imc`, `tdee`, `macros`, `navy`, `bodyComposition`,
+      `water`, `plates`, `converter`) read-only and keep the existing bilingual 1RM, BMI and TDEE
+      pages. Evidence: `odd/tasks/app-calculators.md`.
+- [x] Add `scripts/check-calculators.mjs` with 63 web-owned vectors across the nine calculators and
+      wire `check:calculators` into `npm run verify`. Evidence: `src/data/calculators.vectors.json`.
+- [ ] Build the content around the math for the six remaining calculators (`macros`, `navy`,
+      `bodyComposition`, `water`, `plates`, `converter`): explanation, formula, worked example, edge
+      cases and 4–6 FAQs.
 - [ ] Add one static page per remaining calculator in both locales with the bilingual/canonical
       contract and existing calculator JSON-LD; close when `npm run build` and `npm run check:i18n`
       are green.
