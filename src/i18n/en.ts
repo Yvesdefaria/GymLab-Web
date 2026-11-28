@@ -273,11 +273,89 @@ export const en: Dict = {
         invalid: 'Check the numbers: weight and reps must be greater than zero.',
         unreachable: 'At 37 reps or more the Brzycki formula is not valid.',
       },
-      explain: {
-        title: 'How it is worked out',
+      definition: {
+        title: 'What 1RM means',
         body: [
-          'Your one rep max is the heaviest weight you can lift once with good form. Testing it directly is risky, so it is estimated from a submaximal set.',
-          'Epley uses weight × (1 + reps / 30). Brzycki uses weight × 36 / (37 − reps) and is usually more accurate between 3 and 10 reps, which is the range the app relies on for its records.',
+          'Your one rep max, or 1RM, is the heaviest weight you can lift once with good form. It answers one narrow question: how strong you are in a given lift on a given day. Your bench press max says nothing about your squat, and a max on a machine does not carry over to the free-weight version.',
+          'It is mostly a programming tool. If your estimated bench press max is 93.5 kg, a set at 80% is about 75 kg and a set at 70% is about 65 kg. That ratio lets you pick a load without testing a true max every week. The estimate comes from a submaximal set you have already completed, so it adds no risk to the session.',
+        ],
+      },
+      guide: {
+        label: 'How to calculate and use your one rep max',
+        text: 'covers the rep ranges that work, how to spread the percentages across a programme and when a real max test is worth it.',
+      },
+      formula: {
+        title: 'The two formulas and their variables',
+        body: [
+          'The calculator runs two classic estimates on the same pair of numbers and shows both, so you can see how far apart they land. Epley is the simpler one; Brzycki is the formula behind the app records.',
+        ],
+        expression:
+          'Epley: 1RM = weight × (1 + reps / 30) · Brzycki: 1RM = weight × 36 / (37 − reps)',
+        variables: [
+          'weight: the load in kilos for a set you completed with good form, not the weight of a failed attempt.',
+          'reps: the full reps in that set. Between 1 and 10 gives the best estimate.',
+          '1RM: the result in kilos. Epley rounds to the nearest half kilo and Brzycki to one decimal place.',
+          'The difference shown in the result is Brzycki minus Epley, in kilos.',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'Take the example on the page: 80 kg lifted for 5 reps.',
+          'Epley: 5 / 30 = 0.1667, so 1 + 0.1667 = 1.1667. Then 80 × 1.1667 = 93.33, which rounds to 93.5 kg.',
+          'Brzycki: 37 − 5 = 32, so 36 / 32 = 1.125. Then 80 × 1.125 = 90 kg exactly.',
+          'The difference is 90 − 93.5 = −3.5 kg: at five reps, Brzycki sits 3.5 kg below Epley. The page shows 93.5, 90 and −3.5 as soon as it loads. From there, 80% of 93.5 kg is 74.8 kg, which in practice you round to the nearest plate.',
+        ],
+      },
+      comparison: {
+        title: 'Epley, Brzycki or a direct test',
+        intro:
+          'All three routes end in a number in kilos. They differ in cost, risk and how close they get to the weight you could actually lift once.',
+        head: ['Method', 'What it measures', 'When it helps', 'Where it misleads'],
+        rows: [
+          [
+            'Epley',
+            'Estimated 1RM from weight × (1 + reps / 30).',
+            'A quick estimate from a set of 3 to 10 reps; it lands slightly higher than Brzycki.',
+            'It drifts above 10 reps, and the result is rounded to the nearest half kilo.',
+          ],
+          [
+            'Brzycki',
+            'Estimated 1RM from weight × 36 / (37 − reps).',
+            'The 3-to-10 range the app records rely on; it is often a little conservative.',
+            'It stops working at 37 reps, and very light sets understate the max.',
+          ],
+          [
+            'Direct test',
+            'The heaviest weight actually lifted once.',
+            'The true number, useful in competition with judges and spotters.',
+            'It is fatiguing, needs a full warm-up and good technique, and a bad day gives a false max.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'What is the point of a 1RM if I do not compete?',
+            a: 'It sets the load for every other set. With a max you can work at 70, 80 or 90% and know what to put on the bar. It also gives you a strength-to-bodyweight ratio you can compare with yourself months later.',
+          },
+          {
+            q: 'How many reps should I use?',
+            a: 'Three to five is the sweet spot: heavy enough to resemble a max, light enough to finish with good form. Up to 10 reps the estimate still holds. Above 10, fatigue and endurance matter more than strength and both formulas drift.',
+          },
+          {
+            q: 'Why do Epley and Brzycki disagree?',
+            a: 'The curves differ. At 100 kg for 10 reps, Epley gives 133.5 kg and Brzycki 133.3 kg, almost identical. Below 10 reps Epley runs a little higher; from 11 reps upwards the order flips. Neither is the exact truth: they are two estimates with different errors.',
+          },
+          {
+            q: 'What if Brzycki returns 0?',
+            a: 'The formula stops making sense at 37 reps and the calculator returns 0. Estimate again from a heavier set of 5 to 8 reps. If you do not have that load, use Epley alone and treat the result as a rough reference.',
+          },
+          {
+            q: 'How often should I update it?',
+            a: 'Every 4 to 8 weeks, or when the same weight gives you two more reps. Retest with the same exercise, a similar warm-up and full rest. A change of 2 or 3 kilos is within daily noise.',
+          },
         ],
       },
       limits: {
@@ -286,6 +364,7 @@ export const en: Dict = {
           'Above 10 reps both formulas drift away from reality and the estimate stops being reliable.',
           'The Brzycki formula loses meaning as it approaches 37 reps; from there the result is 0.',
           'An estimate is not a substitute for a supervised in-person test.',
+          'The number changes with the exercise, the machine, the range of motion and the day\'s fatigue; treat it as a programming reference, not an official record.',
         ],
       },
       cta: 'Open the app',
@@ -323,11 +402,89 @@ export const en: Dict = {
           obese: 'Obesity',
         },
       },
-      explain: {
-        title: 'How it is worked out',
+      definition: {
+        title: 'What BMI measures',
         body: [
-          'BMI relates your weight to your height: kilos divided by height in metres squared. It is a population screening tool, not a diagnosis.',
-          'The WHO sets four ranges: below 18.5 underweight; 18.5 to 24.9 healthy weight; 25 to 29.9 overweight; and 30 or above obesity.',
+          'Body mass index (BMI) is a number that relates your weight to your height. It answers one question: whether your weight is low, healthy, high or very high for your height. It needs two measurements anyone can take at home, and it compares you with the WHO ranges. It does not describe your body composition.',
+          'For an adult the four ranges are: below 18.5 underweight; 18.5 to 24.9 healthy weight; 25 to 29.9 overweight; and 30 or above obesity. The boundaries matter. A BMI of 18.5 counts as healthy weight and 25.0 already counts as overweight.',
+          'The formula is old: Adolphe Quetelet proposed it in the 19th century to describe populations, and the WHO adopted the bands for adult screening. That origin explains why it needs only weight and height.',
+        ],
+      },
+      guide: {
+        label: 'How to lose fat rather than just weight',
+        text: 'explains how to read BMI alongside your waist and body fat when the number does not match what you see.',
+      },
+      formula: {
+        title: 'The formula and its variables',
+        body: [
+          'BMI divides your weight in kilos by your height in metres squared. Height goes in as centimetres because that is how you measure it at home, and the calculator converts it before doing the maths.',
+        ],
+        expression: 'BMI = weight (kg) / height (m)²',
+        variables: [
+          'weight: what the scales say, in kilos, unrounded.',
+          'height: in centimetres. Divide by 100 to get metres.',
+          'height²: your height in metres multiplied by itself, in square metres.',
+          'BMI: the result in kg/m², rounded to one decimal place.',
+          'Unit check: 80 kg and 1.80 m give 80 / 3.24 = 24.7 kg/m².',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'Take the example on the page: 80 kg and 180 cm.',
+          'First, height in metres: 180 / 100 = 1.80 m. Then the square: 1.80 × 1.80 = 3.24 m². Now weight divided by that area: 80 / 3.24 = 24.69, which rounds to 24.7.',
+          'Against the WHO ranges, 24.7 is healthy weight because it stays below 25. The same weight at 170 cm gives 80 / 2.89 = 27.7, which is overweight. Ten centimetres move the category without a single kilo changing.',
+        ],
+      },
+      comparison: {
+        title: 'BMI against other measures',
+        intro:
+          'BMI is a cheap first question. When the number does not match what you see, these three measures work together: one says how much weight you carry for your height, another says where the fat sits and the third says how much you have.',
+        head: ['Method', 'What it measures', 'When it helps', 'Where it misleads'],
+        rows: [
+          [
+            'BMI',
+            'Weight relative to height, in kg/m².',
+            'Fast screening in adults and tracking a trend on the same scales.',
+            'It does not separate muscle from fat or show where fat sits; a muscular person can land in overweight.',
+          ],
+          [
+            'Waist-to-height ratio',
+            'Waist circumference divided by height, in the same unit.',
+            'Adds abdominal fat, which BMI cannot locate; a tape measure is enough.',
+            'It depends on where the tape sits and on posture; very wide or very narrow waists lose accuracy.',
+          ],
+          [
+            'Body fat percentage',
+            'The share of your weight that is fat, according to the method used.',
+            'Describes composition and tracks change during a cut.',
+            'Every method has an error: callipers depend on technique, bioimpedance on water and time of day, and DEXA is the expensive reference.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'Does BMI work if I lift weights?',
+            a: 'It is a useful starting point, but it cannot settle the question. A man of 80 kg and 180 cm with plenty of muscle comes out at 24.7 and may be in his best shape. Another man of the same height with less muscle can repeat that number with more fat. Add waist and body fat before drawing conclusions.',
+          },
+          {
+            q: 'What weight should I be for my height?',
+            a: 'BMI gives a band, not a single weight. At 180 cm the healthy range runs from 59.9 kg (18.5 × 3.24) to 80.7 kg (24.9 × 3.24). Any weight inside that band produces a BMI between 18.5 and 24.9, and the exact number does not separate fat from muscle.',
+          },
+          {
+            q: 'Why is it not used under 18?',
+            a: 'Because the body changes composition while it grows. Children and teenagers use BMI percentiles by age and sex; adult ranges do not apply as they stand.',
+          },
+          {
+            q: 'How often should I measure it?',
+            a: 'Once a week or once a month, always under the same conditions: in the morning, after the bathroom, on the same scales and without heavy clothing. Weight moves a kilo or more across a day with food and water, and that noise says nothing about progress.',
+          },
+          {
+            q: 'Is a high BMI a diagnosis?',
+            a: 'No. It is a signal to look further. A health professional checks waist, blood pressure, blood tests and habits; the calculator only puts the first number in order.',
+          },
         ],
       },
       limits: {
@@ -336,6 +493,7 @@ export const en: Dict = {
           'It does not separate muscle from fat: someone carrying a lot of muscle can come out as obese with a low body fat percentage.',
           'It is not intended for under-18s, pregnancy, or people with amputations.',
           'If you train seriously, body fat percentage says far more than BMI.',
+          'It does not show where fat sits: two people with the same BMI can have very different waists.',
         ],
       },
       cta: 'Open the app',
@@ -386,11 +544,93 @@ export const en: Dict = {
         unit: 'kcal',
         invalid: 'Check the numbers: weight, height and age must be greater than zero.',
       },
-      explain: {
-        title: 'How it is worked out',
+      definition: {
+        title: 'What TDEE means',
         body: [
-          'Mifflin-St Jeor estimates your basal metabolism from weight, height, age and sex. It is more accurate than Harris-Benedict, and it is the one the app uses.',
-          'Daily expenditure multiplies that metabolism by your activity level. The deficit applies 20% capped at 500 kcal; the surplus adds 15%.',
+          'Total daily energy expenditure (TDEE) is the energy you use across a full day. It includes your basal metabolism, the cost of digesting food, spontaneous movement and training. It answers how many calories you need to maintain your weight, and the deficit and surplus follow from that number.',
+          'The calculator estimates basal metabolic rate (BMR) first: what you would burn lying down all day. It then multiplies that by an activity factor. The result is rounded to whole kcal, and the deficit and surplus are calculated from it.',
+        ],
+      },
+      guide: {
+        label: 'How much energy your body needs',
+        text: 'walks through daily expenditure in more detail and explains where each calorie comes from and how to correct the estimate with the scales.',
+      },
+      formula: {
+        title: 'The equation, the factors and the variables',
+        body: [
+          'The Mifflin-St Jeor equation uses weight, height, age and sex to estimate basal metabolism. The calculator uses this version, with separate coefficients for men and women.',
+        ],
+        expression:
+          'Men: BMR = 10 × weight + 6.25 × height − 5 × age + 5 · Women: BMR = 10 × weight + 6.25 × height − 5 × age − 161',
+        variables: [
+          'weight: in kilos.',
+          'height: in centimetres.',
+          'age: in completed years.',
+          'BMR: in kcal per day.',
+          'TDEE = BMR × activity factor. Factors: 1.2 sedentary; 1.375 light; 1.55 moderate; 1.725 active; 1.9 very active.',
+          'Deficit = TDEE − min(20% of TDEE, 500 kcal). Surplus = TDEE × 1.15.',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'Take the example on the page: 80 kg, 180 cm, 30 years, male and moderately active.',
+          'Basal metabolism: 10 × 80 = 800; 6.25 × 180 = 1125; 5 × 30 = 150. The sum is 800 + 1125 − 150 + 5 = 1780 kcal.',
+          'Daily expenditure: 1780 × 1.55 = 2759 kcal. That is maintenance.',
+          'Deficit: 20% of 2759 is 551.8, which rounds to 552; the 500 kcal cap takes over, so the subtraction is 2759 − 500 = 2259 kcal.',
+          'Surplus: 2759 × 1.15 = 3172.85, which rounds to 3173 kcal.',
+          'The sex term is the only difference between the two equations. With the same numbers and the female term, basal metabolism is 1614 kcal and maintenance is 2502 kcal, 257 kcal lower.',
+        ],
+      },
+      comparison: {
+        title: 'Mifflin-St Jeor, Harris-Benedict and the multiplier',
+        intro:
+          'The three pieces work together: an equation estimates metabolism, a multiplier turns it into daily expenditure and the scales correct the pair. None of the three measures your body directly.',
+        head: ['Method', 'What it measures', 'When it helps', 'Where it misleads'],
+        rows: [
+          [
+            'Mifflin-St Jeor',
+            'Basal metabolism from weight, height, age and sex.',
+            'A starting point for adults; it is the equation the app uses.',
+            'It ignores body composition, so it usually comes up short for very muscular people.',
+          ],
+          [
+            'Harris-Benedict (revised)',
+            'The same idea with coefficients updated in 1984.',
+            'Comparing with older calculations or tools that still use it.',
+            'It tends to overestimate expenditure in the current population and usually sits above Mifflin.',
+          ],
+          [
+            'Activity multiplier',
+            'Turns BMR into TDEE with a factor from 1.2 to 1.9.',
+            'Makes a normal week into one manageable number.',
+            'It is a population average, not your expenditure: two people with the same job and the same gym can differ by hundreds of kcal.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'What is the difference between basal metabolism and daily expenditure?',
+            a: 'Basal is what you burn at complete rest, lying down. Daily expenditure adds digestion, spontaneous movement and training. In the page example, basal is 1780 kcal and daily expenditure is 2759: the difference is 979 kcal of activity.',
+          },
+          {
+            q: 'Why does my result not match what I eat?',
+            a: 'Because it is a population estimate. Daily movement, training efficiency and portion-counting errors all shift it. Use the number as a starting point for two or three weeks and correct it with the weight trend.',
+          },
+          {
+            q: 'How big a deficit can I hold?',
+            a: 'The calculator applies 20% with a 500 kcal cap, which is a moderate pace. A smaller deficit is slower and easier to keep; a larger one needs professional supervision. If weight drops very fast or training falls apart, the deficit is too big.',
+          },
+          {
+            q: 'Which activity level should I pick?',
+            a: 'The one that matches your full week, including work and walking. If you are torn between two, pick the lower one and adjust with the scales: adding 150 kcal is easier than discovering the deficit was fiction.',
+          },
+          {
+            q: 'Does age change the result much?',
+            a: 'Each year takes 5 kcal off basal metabolism. Ten years is 50 kcal a day at the same weight and height, small next to the multiplier error. Movement and muscle mass matter more than age.',
+          },
         ],
       },
       limits: {
@@ -399,6 +639,7 @@ export const en: Dict = {
           'It is a population estimate: your real expenditure can drift, and you correct it with what the scales say over two or three weeks.',
           'The deficit is capped at 500 kcal so it does not eat into muscle.',
           'It is not a substitute for professional dietary advice.',
+          'It does not account for pregnancy, medication or illness; in those cases the estimate is not enough.',
         ],
       },
       cta: 'Open the app',

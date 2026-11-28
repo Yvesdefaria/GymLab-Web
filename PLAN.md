@@ -4,7 +4,7 @@ Handoff document to continue this project in a new session. Canonical project ru
 `AGENTS.md`. Closed work and the measurement baselines are archived in `COMPLETED.md`; task-by-task
 evidence lives in `odd/tasks/*.md` and in Engram (project `webgymlab`).
 
-Last updated: 2026-11-27.
+Last updated: 2026-11-28.
 
 ## Where we are
 
@@ -141,12 +141,15 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 4 — Copy and content quality
 
-- [ ] Grow the 3 calculators to 800+ words: definition, formula, worked example, comparison table,
-      4–6 FAQs. They are 203–241 words today and are the only link-earning assets.
+- [x] Grow the 3 calculators to 800+ words: definition, formula, worked example, comparison table,
+      4–6 FAQs. Implemented on `feat/article-structured-data`; pending delivery. The six pages now run
+      821–924 prose words and `check:i18n` enforces the floor. Evidence: `odd/tasks/calculator-depth.md`.
 - [x] Normalise the article to `tú` (it mixes 8 vosotros forms with 17 tú forms), fix the three
       broken sentences, the orphan footnote asterisks and "el sitio indicado". **Done for the 46
       pages; `check:copy` enforces it.**
 - [ ] Add one link from each calculator to its matching guide and one from the guide to each calculator.
+      The calculator→guide half ships in the same branch-only change; the reverse guide→calculator half
+      is still pending.
 
 ### Phase 5 — Images
 
@@ -597,7 +600,8 @@ custom ruleset back to its single original rule.
       Detections is injected there and an enforcing `script-src 'self'` would block it.
 - [x] Localise the EN calculator slugs and 301 the current ones. **Shipped 2026-11-05**; gate
       **317/317**. Evidence in `odd/tasks/en-calculator-slugs.md`.
-- [ ] Grow the three calculator pages to 800+ words before building new ones.
+- [x] Grow the three calculator pages to 800+ words before building new ones. Implemented on the
+      feature branch; pending delivery. Evidence: `odd/tasks/calculator-depth.md`.
 - [x] Publish `llms.txt`. Implemented on the feature branch; pending delivery, with no commit yet.
       The build gate asserts the file plus every site URL it lists.
 - [x] 20-exercise pilot completed; its measurement was not verified in the available evidence.

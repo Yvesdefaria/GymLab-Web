@@ -272,11 +272,89 @@ export const es = {
         invalid: 'Revisa los datos: el peso y las repeticiones deben ser mayores que cero.',
         unreachable: 'Con 37 repeticiones o más, la fórmula de Brzycki no es válida.',
       },
-      explain: {
-        title: 'Cómo se calcula',
+      definition: {
+        title: 'Qué es el 1RM',
         body: [
-          'El 1RM es el peso máximo que puedes levantar una sola vez con buena técnica. Probarlo directamente es arriesgado, así que se estima a partir de una serie submáxima.',
-          'Epley usa peso × (1 + repeticiones / 30). Brzycki usa peso × 36 / (37 − repeticiones) y suele ser más precisa entre 3 y 10 repeticiones, que es el rango en el que se apoya el registro de récords de la app.',
+          'La repetición máxima, o 1RM, es el peso más alto que puedes levantar una sola vez con buena técnica. Responde a una pregunta concreta: cuánta fuerza tienes en un ejercicio y un día determinados. El 1RM de press de banca no dice nada del de sentadilla, y el de una máquina no se traslada tal cual a la barra libre.',
+          'Se usa sobre todo para programar cargas. Si tu 1RM estimado en press de banca son 93,5 kg, una serie al 80 % ronda los 75 kg y una al 70 % ronda los 65 kg. Esa proporción te deja elegir el peso sin probar un máximo real cada semana. El cálculo parte de una serie submáxima que ya has completado, así que no añade riesgo a la sesión.',
+        ],
+      },
+      guide: {
+        label: 'Cómo calcular y usar tu repetición máxima',
+        text: 'explica los rangos de repeticiones que funcionan, cómo repartir los porcentajes en una rutina y cuándo conviene probar el máximo de verdad.',
+      },
+      formula: {
+        title: 'Las dos fórmulas y sus variables',
+        body: [
+          'La calculadora aplica dos estimaciones clásicas sobre el mismo par de datos y muestra las dos para que veas cuánto se separan. Epley es la más simple; Brzycki es la que usa el registro de récords de la app.',
+        ],
+        expression:
+          'Epley: 1RM = peso × (1 + repeticiones / 30) · Brzycki: 1RM = peso × 36 / (37 − repeticiones)',
+        variables: [
+          'peso: la carga en kilos de una serie completada con buena técnica, no el peso de un intento fallido.',
+          'repeticiones: las repeticiones completas de esa serie. Entre 1 y 10 dan la mejor estimación.',
+          '1RM: el resultado en kilos. Epley se redondea al medio kilo más cercano y Brzycki a una décima.',
+          'La diferencia del resultado es Brzycki menos Epley, en kilos.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'Tomemos el ejemplo que aparece al abrir la página: 80 kg levantados durante 5 repeticiones.',
+          'Epley: 5 / 30 = 0,1667, así que 1 + 0,1667 = 1,1667. Después, 80 × 1,1667 = 93,33, que se redondea a 93,5 kg.',
+          'Brzycki: 37 − 5 = 32, así que 36 / 32 = 1,125. Después, 80 × 1,125 = 90 kg exactos.',
+          'La diferencia es 90 − 93,5 = −3,5 kg: con cinco repeticiones, Brzycki queda 3,5 kg por debajo de Epley. La página muestra 93,5, 90 y −3,5 nada más cargar. A partir de ahí, el 80 % de 93,5 kg son 74,8 kg, que en la práctica se redondean a la placa más cercana.',
+        ],
+      },
+      comparison: {
+        title: 'Epley, Brzycki o probar el máximo',
+        intro:
+          'Las tres vías terminan en un número en kilos. Se diferencian en el coste, el riesgo y la distancia hasta el peso que podrías levantar una vez.',
+        head: ['Método', 'Qué mide', 'Cuándo ayuda', 'Dónde engaña'],
+        rows: [
+          [
+            'Epley',
+            '1RM estimado con peso × (1 + repeticiones / 30).',
+            'Estimación rápida con una serie de 3 a 10 repeticiones; tiende a quedar algo por encima.',
+            'Se aleja por encima de 10 repeticiones y el resultado se redondea al medio kilo.',
+          ],
+          [
+            'Brzycki',
+            '1RM estimado con peso × 36 / (37 − repeticiones).',
+            'El rango de 3 a 10 repeticiones que usa el registro de la app; suele ser algo conservadora.',
+            'Deja de existir a las 37 repeticiones, y con series muy ligeras subestima el máximo.',
+          ],
+          [
+            'Prueba directa',
+            'El peso máximo levantado una vez de verdad.',
+            'Es el número real; útil en competición, con jueces y personas de apoyo.',
+            'Cansa mucho, exige un calentamiento completo y buena técnica, y un mal día da un máximo falso.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿Para qué sirve el 1RM si no compito?',
+            a: 'Marca la carga de todas las demás series. Con el máximo puedes trabajar al 70, 80 o 90 % y saber qué poner en la barra. También te da una fuerza relativa: divide el 1RM entre tu peso corporal y compara ese cociente contigo mismo meses después.',
+          },
+          {
+            q: '¿Cuántas repeticiones conviene usar?',
+            a: 'Entre 3 y 5 está el rango más fiable: la serie pesa lo suficiente para parecerse al máximo y lo suficiente para completarla con técnica. Hasta 10 repeticiones la estimación sigue siendo útil. Por encima de 10, el cansancio y la resistencia pesan más que la fuerza y las dos fórmulas se separan de la realidad.',
+          },
+          {
+            q: '¿Por qué Epley y Brzycki dan números distintos?',
+            a: 'Porque las curvas no son iguales. Con 100 kg y 10 repeticiones, Epley da 133,5 kg y Brzycki 133,3 kg, casi lo mismo. Por debajo de 10 repeticiones Epley queda algo por encima; a partir de 11 ocurre lo contrario. Ninguna es la verdad exacta: son dos estimaciones con errores distintos.',
+          },
+          {
+            q: '¿Qué hago si Brzycki devuelve 0?',
+            a: 'La fórmula pierde sentido a partir de 37 repeticiones y la calculadora devuelve 0. Repite la estimación con una serie más pesada de 5 a 8 repeticiones. Si no tienes esa carga, usa solo Epley y toma el resultado como una referencia aproximada.',
+          },
+          {
+            q: '¿Cada cuánto conviene actualizar el 1RM?',
+            a: 'Cada 4 u 8 semanas, o cuando una serie con el mismo peso te salga con dos repeticiones más. Repite con el mismo ejercicio, un calentamiento parecido y descanso completo. Un cambio de 2 o 3 kilos entra dentro del ruido diario.',
+          },
         ],
       },
       limits: {
@@ -285,6 +363,7 @@ export const es = {
           'Por encima de 10 repeticiones las dos fórmulas se separan de la realidad y la estimación deja de ser fiable.',
           'La fórmula de Brzycki pierde sentido al acercarse a 37 repeticiones; a partir de ahí el resultado es 0.',
           'Una estimación no sustituye una prueba presencial con supervisión.',
+          'El número cambia con el ejercicio, la máquina, el recorrido y la fatiga del día; úsalo como referencia de programación, no como marca oficial.',
         ],
       },
       cta: 'Abrir la app',
@@ -322,11 +401,89 @@ export const es = {
           obese: 'Obesidad',
         },
       },
-      explain: {
-        title: 'Cómo se calcula',
+      definition: {
+        title: 'Qué mide el IMC',
         body: [
-          'El IMC relaciona tu peso con tu altura: los kilos divididos por la altura en metros al cuadrado. Es un cribado poblacional, no un diagnóstico.',
-          'La OMS marca cuatro rangos: por debajo de 18,5 bajo peso; de 18,5 a 24,9 peso normal; de 25 a 29,9 sobrepeso; y 30 o más obesidad.',
+          'El índice de masa corporal (IMC) es una cifra que relaciona el peso con la altura. Responde a una pregunta concreta: si tu peso es bajo, normal, alto o muy alto para tu estatura. Se calcula con dos datos que cualquiera puede medir en casa y se compara con los rangos de la OMS. No describe la composición corporal.',
+          'Para un adulto, los cuatro rangos son: por debajo de 18,5 bajo peso; de 18,5 a 24,9 peso normal; de 25 a 29,9 sobrepeso; y 30 o más obesidad. Los límites importan. Un 18,5 entra en peso normal y un 25,0 ya es sobrepeso.',
+          'La fórmula es antigua: Adolphe Quetelet la propuso en el siglo XIX para describir poblaciones, y la OMS adoptó los rangos para el cribado de adultos. Ese origen explica por qué solo necesita peso y altura.',
+        ],
+      },
+      guide: {
+        label: 'Cómo perder grasa y no solo peso',
+        text: 'explica cómo leer el IMC junto a la cintura y el porcentaje de grasa cuando el número no cuadra con lo que ves.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'El IMC divide el peso en kilos entre la altura en metros elevada al cuadrado. La altura se introduce en centímetros porque es como se mide en casa, y la calculadora la convierte antes de operar.',
+        ],
+        expression: 'IMC = peso (kg) / altura (m)²',
+        variables: [
+          'peso: el peso en kilos que marca la báscula, sin redondear.',
+          'altura: la altura en centímetros. Se divide entre 100 para pasarla a metros.',
+          'altura²: la altura en metros multiplicada por sí misma, en metros cuadrados.',
+          'IMC: el resultado en kg/m², redondeado a una décima.',
+          'Comprobación de unidades: 80 kg y 1,80 m dan 80 / 3,24 = 24,7 kg/m².',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'Tomemos el ejemplo que aparece al abrir la página: 80 kg y 180 cm.',
+          'Primero, la altura en metros: 180 / 100 = 1,80 m. Después, el cuadrado: 1,80 × 1,80 = 3,24 m². Ahora el peso entre esa superficie: 80 / 3,24 = 24,69. Redondeado a una décima, 24,7.',
+          'Con los rangos de la OMS, 24,7 es peso normal porque se queda por debajo de 25. El mismo peso con 170 cm daría 80 / 2,89 = 27,7, ya en sobrepeso. Diez centímetros mueven la categoría sin que cambie ni un kilo.',
+        ],
+      },
+      comparison: {
+        title: 'IMC frente a otras medidas',
+        intro:
+          'El IMC es una primera pregunta barata y rápida. Cuando el número no cuadra con lo que ves, estas tres medidas se complementan: una dice cuánto peso llevas para tu altura, otra dónde está la grasa y otra cuánta tienes.',
+        head: ['Método', 'Qué mide', 'Cuándo ayuda', 'Dónde engaña'],
+        rows: [
+          [
+            'IMC',
+            'Peso en relación con la altura, en kg/m².',
+            'Cribado rápido en adultos y seguimiento de una tendencia con la misma báscula.',
+            'No separa músculo de grasa ni dice dónde se acumula; una persona muy musculosa puede salir en sobrepeso.',
+          ],
+          [
+            'Índice cintura-altura',
+            'Perímetro de la cintura dividido por la altura, en la misma unidad.',
+            'Añade la grasa abdominal, que el IMC no localiza; basta una cinta métrica.',
+            'Depende de dónde se coloque la cinta y de la postura; en cinturas muy anchas o muy estrechas pierde precisión.',
+          ],
+          [
+            'Porcentaje de grasa corporal',
+            'Proporción del peso que corresponde a grasa, según el método usado.',
+            'Describe la composición y permite seguir el cambio durante una definición.',
+            'Cada método tiene su error: los pliegues dependen de la técnica, la bioimpedancia del agua y la hora, y la DEXA es la referencia más cara.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿El IMC sirve si entreno con pesas?',
+            a: 'Sirve como punto de partida, pero no como veredicto. Un hombre de 80 kg y 180 cm con bastante músculo sale en 24,7 y puede estar en su mejor forma. Otro con la misma altura y menos músculo puede repetir ese número con más grasa. Antes de sacar conclusiones, suma la cintura y el porcentaje de grasa.',
+          },
+          {
+            q: '¿Qué peso me corresponde con mi altura?',
+            a: 'El IMC no da un peso único: da una banda. Con 180 cm, el rango normal va de 59,9 kg (18,5 × 3,24) a 80,7 kg (24,9 × 3,24). Cualquier peso dentro de esa franja produce un IMC entre 18,5 y 24,9, y el número exacto no distingue grasa de músculo.',
+          },
+          {
+            q: '¿Por qué no se usa en menores de 18 años?',
+            a: 'Porque el cuerpo cambia de composición mientras crece. En niños y adolescentes se usan percentiles de IMC por edad y sexo; los rangos de adulto no se aplican tal cual.',
+          },
+          {
+            q: '¿Cada cuánto conviene medirlo?',
+            a: 'Una vez por semana o por mes, siempre en las mismas condiciones: por la mañana, después de ir al baño, con la misma báscula y sin ropa de abrigo. El peso cambia un kilo o más a lo largo del día por agua y comida, y ese ruido no dice nada del progreso.',
+          },
+          {
+            q: '¿Un IMC alto es un diagnóstico?',
+            a: 'No. Es una señal para mirar más allá. El profesional sanitario valora la cintura, la tensión, una analítica y los hábitos; la calculadora solo ordena el primer dato.',
+          },
         ],
       },
       limits: {
@@ -335,6 +492,7 @@ export const es = {
           'No distingue músculo de grasa: alguien con mucha masa muscular puede salir «obesidad» con un porcentaje de grasa bajo.',
           'No está pensado para menores de 18 años, embarazo ni personas con amputaciones.',
           'Si entrenas en serio, el porcentaje de grasa dice mucho más que el IMC.',
+          'No dice dónde se acumula la grasa: dos personas con el mismo IMC pueden tener cinturas muy distintas.',
         ],
       },
       cta: 'Abrir la app',
@@ -385,11 +543,93 @@ export const es = {
         unit: 'kcal',
         invalid: 'Revisa los datos: peso, altura y edad deben ser mayores que cero.',
       },
-      explain: {
-        title: 'Cómo se calcula',
+      definition: {
+        title: 'Qué es el gasto energético diario',
         body: [
-          'Mifflin-St Jeor estima tu metabolismo basal a partir del peso, la altura, la edad y el sexo. Es más precisa que Harris-Benedict, y es la que usa la app.',
-          'El gasto diario multiplica ese metabolismo por tu nivel de actividad. El déficit aplica un 20 % con un tope de 500 kcal; el superávit suma un 15 %.',
+          'El gasto energético diario total (TDEE, por sus siglas en inglés) es la energía que usas en un día completo. Incluye el metabolismo basal, el coste de digerir la comida, el movimiento espontáneo y el entrenamiento. Responde a la pregunta de cuántas calorías necesitas para mantener el peso, y de ahí salen el déficit y el superávit.',
+          'La calculadora estima primero el metabolismo basal (BMR): lo que gastarías tumbado todo el día. Después lo multiplica por un factor de actividad. El resultado se redondea a kcal enteras, y el déficit y el superávit se calculan sobre ese número.',
+        ],
+      },
+      guide: {
+        label: 'Cuánta energía necesita tu cuerpo',
+        text: 'recorre el gasto diario con más detalle y explica de dónde sale cada caloría y cómo ajustar la estimación con la báscula.',
+      },
+      formula: {
+        title: 'La ecuación, los factores y las variables',
+        body: [
+          'La ecuación de Mifflin-St Jeor usa el peso, la altura, la edad y el sexo para estimar el metabolismo basal. La calculadora aplica esta misma versión, con coeficientes separados para hombre y mujer.',
+        ],
+        expression:
+          'Hombre: BMR = 10 × peso + 6,25 × altura − 5 × edad + 5 · Mujer: BMR = 10 × peso + 6,25 × altura − 5 × edad − 161',
+        variables: [
+          'peso: en kilos.',
+          'altura: en centímetros.',
+          'edad: en años cumplidos.',
+          'BMR: en kcal por día.',
+          'TDEE = BMR × factor de actividad. Factores: 1,2 sedentario; 1,375 ligero; 1,55 moderado; 1,725 activo; 1,9 muy activo.',
+          'Déficit = TDEE − min(20 % del TDEE, 500 kcal). Superávit = TDEE × 1,15.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'Tomemos el ejemplo que aparece al abrir la página: 80 kg, 180 cm, 30 años, hombre y actividad moderada.',
+          'Metabolismo basal: 10 × 80 = 800; 6,25 × 180 = 1125; 5 × 30 = 150. La suma es 800 + 1125 − 150 + 5 = 1780 kcal.',
+          'Gasto diario: 1780 × 1,55 = 2759 kcal. Ese es el mantenimiento.',
+          'Déficit: el 20 % de 2759 son 551,8, que se redondean a 552; el tope de 500 manda, así que la resta es 2759 − 500 = 2259 kcal.',
+          'Superávit: 2759 × 1,15 = 3172,85, redondeado a 3173 kcal.',
+          'El término del sexo es la única diferencia entre las dos ecuaciones. Con los mismos datos y el término femenino, el metabolismo basal baja a 1614 kcal y el mantenimiento a 2502 kcal, 257 kcal menos.',
+        ],
+      },
+      comparison: {
+        title: 'Mifflin-St Jeor, Harris-Benedict y el multiplicador',
+        intro:
+          'Las tres piezas se usan juntas: una ecuación estima el metabolismo, un multiplicador lo convierte en gasto diario y la báscula corrige el conjunto. Ninguna de las tres mide tu cuerpo directamente.',
+        head: ['Método', 'Qué mide', 'Cuándo ayuda', 'Dónde engaña'],
+        rows: [
+          [
+            'Mifflin-St Jeor',
+            'Metabolismo basal a partir de peso, altura, edad y sexo.',
+            'Punto de partida para adultos; es la ecuación que usa la app.',
+            'No mira la composición corporal; en personas muy musculares suele quedarse corta.',
+          ],
+          [
+            'Harris-Benedict (revisada)',
+            'Lo mismo, con los coeficientes actualizados en 1984.',
+            'Comparar con cálculos antiguos o con herramientas que aún la usan.',
+            'Tiende a sobreestimar el gasto en la población actual y suele quedar por encima de Mifflin.',
+          ],
+          [
+            'Multiplicador de actividad',
+            'Convierte el BMR en TDEE con un factor de 1,2 a 1,9.',
+            'Traduce una semana normal en un número manejable.',
+            'Es una media de población, no tu gasto: dos personas con el mismo trabajo y el mismo gimnasio pueden diferir en cientos de kcal.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿Qué diferencia hay entre metabolismo basal y gasto diario?',
+            a: 'El basal es lo que gastas en reposo absoluto, tumbado y sin moverte. El gasto diario añade la digestión, el movimiento espontáneo y el entrenamiento. En el ejemplo de la página, el basal son 1780 kcal y el gasto diario 2759: la diferencia son 979 kcal de actividad.',
+          },
+          {
+            q: '¿Por qué mi resultado no coincide con lo que como?',
+            a: 'Porque es una estimación poblacional. Cambian el movimiento diario, la eficiencia al entrenar y el error al contar raciones. Usa el número como punto de partida durante dos o tres semanas y corrígelo con la tendencia del peso.',
+          },
+          {
+            q: '¿Cuánto déficit puedo sostener?',
+            a: 'La calculadora aplica un 20 % con un tope de 500 kcal, que es un ritmo moderado. Un déficit menor es más lento y más fácil de mantener; uno mayor exige seguimiento profesional. Si el peso baja muy rápido o el entrenamiento se desploma, el déficit es demasiado grande.',
+          },
+          {
+            q: '¿Qué nivel de actividad elijo?',
+            a: 'El que refleje tu semana completa, incluido el trabajo y los desplazamientos. Si dudas entre dos, elige el menor y ajusta con la báscula: es más fácil subir 150 kcal que descubrir que el déficit era falso.',
+          },
+          {
+            q: '¿La edad cambia mucho el resultado?',
+            a: 'Cada año resta 5 kcal al metabolismo basal. Diez años son 50 kcal al día con el mismo peso y la misma altura, una diferencia pequeña frente al error del multiplicador. El movimiento y la masa muscular pesan más que la edad.',
+          },
         ],
       },
       limits: {
@@ -398,6 +638,7 @@ export const es = {
           'Es una estimación poblacional: tu gasto real puede desviarse y se corrige con lo que marque la báscula en dos o tres semanas.',
           'El déficit se corta en 500 kcal para no comprometer el músculo.',
           'No sustituye una valoración dietética profesional.',
+          'No tiene en cuenta embarazo, medicación ni enfermedades; en esos casos la estimación no basta.',
         ],
       },
       cta: 'Abrir la app',

@@ -3433,15 +3433,27 @@ for (const landing of LANDINGS) {
 // and a live CTA. Each entry names the term its own copy has to match; the BMI
 // descriptions spell the concept out, so the term follows the copy, not the slug.
 const CALC_PAGES = [
-  { path: '/es/calculadora-1rm/', term: '1rm' },
-  { path: '/en/one-rep-max-calculator/', term: 'one rep max' },
-  { path: '/es/calculadora-imc/', term: 'índice de masa corporal' },
-  { path: '/en/bmi-calculator/', term: 'body mass index' },
-  { path: '/es/calcular-calorias/', term: 'calorías' },
-  { path: '/en/calorie-calculator/', term: 'calories' },
+  { path: '/es/calculadora-1rm/', term: '1rm', guide: '/es/repeticion-maxima/' },
+  {
+    path: '/en/one-rep-max-calculator/',
+    term: 'one rep max',
+    guide: '/en/calculate-one-rep-max/',
+  },
+  {
+    path: '/es/calculadora-imc/',
+    term: 'índice de masa corporal',
+    guide: '/es/quieres-perder-grasa-no-solo-perder-peso/',
+  },
+  { path: '/en/bmi-calculator/', term: 'body mass index', guide: '/en/lose-fat-not-weight/' },
+  {
+    path: '/es/calcular-calorias/',
+    term: 'calorías',
+    guide: '/es/cuanta-energia-calorias-necesita-nuestro-cuerpo/',
+  },
+  { path: '/en/calorie-calculator/', term: 'calories', guide: '/en/daily-energy-needs/' },
 ];
 
-for (const { path, term } of CALC_PAGES) {
+for (const { path, term, guide } of CALC_PAGES) {
   const file = fileFor(path);
   if (!existsSync(file)) {
     check(`calc ${path} exists`, false);
@@ -3463,6 +3475,31 @@ for (const { path, term } of CALC_PAGES) {
   check(`calc ${path} description mentions "${term}"`, metaDescription.toLowerCase().includes(term));
   check(`calc ${path} has exactly one h1`, (html.match(/<h1[\s>]/g) ?? []).length === 1);
   check(`calc ${path} links to the app`, html.includes('https://app.gymlab.dev'));
+
+  // Depth contract: the calculator answers the reader's follow-up questions, not
+  // only the formula. The prose block carries the definition, the formula with its
+  // variables, a worked example, a comparison table, 4–6 FAQs and the limits, and
+  // links the guide that explains the same metric in this locale.
+  const prose =
+    /<div class="calc-page__prose"[^>]*>([\s\S]*?)<div class="calc-page__actions"/.exec(html)?.[1] ??
+    '';
+  const proseWords = prose
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(?:[a-z]+|#\d+);/gi, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  check(`calc ${path} prose has 800+ words`, proseWords >= 800, `got ${proseWords}`);
+  for (const section of ['definition', 'formula', 'example', 'comparison', 'faqs', 'limits']) {
+    check(
+      `calc ${path} prose has the ${section} section`,
+      prose.includes(`data-calc-section="${section}"`),
+    );
+  }
+  check(`calc ${path} prose has a comparison table`, /<table\b/.test(prose));
+  const faqCount = (prose.match(/<details\b[^>]*\bdata-calc-faq\b/g) ?? []).length;
+  check(`calc ${path} prose has 4–6 FAQs`, faqCount >= 4 && faqCount <= 6, `got ${faqCount}`);
+  check(`calc ${path} prose links its guide`, prose.includes(`href="${guide}"`), `expected ${guide}`);
   // A unit or label placed on its own line after <output> loses its space: the
   // built page renders "90kg" instead of "90 kg".
   check(

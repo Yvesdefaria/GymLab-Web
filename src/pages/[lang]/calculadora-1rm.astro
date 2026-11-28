@@ -17,6 +17,9 @@ const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 const c = t.calc.oneRepMax;
 
+// The guide keeps its own slug per locale; `localePath` adds the prefix once.
+const GUIDE_SLUG = { es: 'repeticion-maxima', en: 'calculate-one-rep-max' };
+
 // Seed values, so the page answers something before the visitor types.
 const SEED_WEIGHT = 80;
 const SEED_REPS = 5;
@@ -115,12 +118,70 @@ const fmt = (value: number): string => value.toLocaleString(lang, { maximumFract
       </div>
 
       <div class="calc-page__prose">
-        <section aria-labelledby="onerm-explain">
-          <h2 id="onerm-explain">{c.explain.title}</h2>
-          {c.explain.body.map((paragraph) => <p>{paragraph}</p>)}
+        <section aria-labelledby="onerm-definition" data-calc-section="definition">
+          <h2 id="onerm-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
         </section>
 
-        <section aria-labelledby="onerm-limits">
+        <section aria-labelledby="onerm-formula" data-calc-section="formula">
+          <h2 id="onerm-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="onerm-example" data-calc-section="example">
+          <h2 id="onerm-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="onerm-comparison" data-calc-section="comparison">
+          <h2 id="onerm-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="onerm-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="onerm-faq" data-calc-section="faqs">
+          <h2 id="onerm-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="onerm-limits" data-calc-section="limits">
           <h2 id="onerm-limits">{c.limits.title}</h2>
           <ul>
             {c.limits.items.map((item) => <li>{item}</li>)}
@@ -311,6 +372,70 @@ const fmt = (value: number): string => value.toLocaleString(lang, { maximumFract
     margin-top: 0.5rem;
   }
 
+  /* Grid items default to min-content width; without this the wide table widens the page. */
+  .calc-page__prose > section {
+    min-width: 0;
+  }
+
+  .calc-page__guide a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .calc-page__expression {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 2px solid var(--color-accent);
+    background: color-mix(in srgb, var(--color-bg-elevated) 70%, transparent);
+    font-family: var(--font-display);
+    overflow-wrap: anywhere;
+  }
+
+  /* The table scrolls inside its own box so a 360 px screen never scrolls the page. */
+  .calc-page__table {
+    margin-top: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+  }
+
+  .calc-page__table table {
+    width: 100%;
+    min-width: 44rem;
+    border-collapse: collapse;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    text-align: left;
+  }
+
+  .calc-page__table th,
+  .calc-page__table td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .calc-page__table thead th {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .calc-page__table tbody th {
+    color: var(--color-fg);
+    font-weight: 600;
+  }
+
+  .calc-page__table tbody tr:last-child th,
+  .calc-page__table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .calc-page__table:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
   .calc-page__actions {
     display: flex;
     flex-wrap: wrap;
@@ -343,6 +468,11 @@ const fmt = (value: number): string => value.toLocaleString(lang, { maximumFract
 
     .calc-page__prose {
       grid-template-columns: 1fr 1fr;
+    }
+
+    /* The comparison table needs the full column so it does not scroll on desktop. */
+    .calc-page__prose > section[data-calc-section='comparison'] {
+      grid-column: 1 / -1;
     }
   }
 </style>
