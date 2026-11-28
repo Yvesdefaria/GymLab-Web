@@ -211,8 +211,45 @@ change, not a selector hunt.
   `overflow: 0` at every width. The preview listener was stopped and port 4321 is clear.
 - Branch-only: nothing here is deployed; it stays pending delivery.
 
+## DC-4 — Content → layout contract
+
+### Contract
+
+A redesign may change these without touching article content:
+
+- colours, typography and motion through `@theme` / `:root` tokens;
+- article body width, index width, table column widths, paddings, gaps and responsive breakpoints;
+- hero presentation (crop, aspect box, responsive sources) when the source image remains representative;
+- breadcrumb, related guides, CTA and trust-line chrome;
+- section order, heading scale and table borders.
+
+A content migration is required when:
+
+- a frontmatter field is added, removed or made mandatory (`heroSource`, `heroLicense`, `heroAuthor`,
+  `related`, dates, etc.);
+- the routine table changes from three columns to another shape;
+- `text-table` stops meaning “balanced text table” or new markup classes enter content;
+- the hero aspect changes beyond what the stored crop supports;
+- a slug, `alternate` pair or canonical path changes;
+- the H2 index contract changes (every H2 is indexed and numbered).
+
+### Gates
+
+- `check:copy` owns frontmatter, hero files/credits, neutral Spanish and the copy rules.
+- `check:i18n` owns routes, canonical/hreflang, JSON-LD, search, calculator depth and article graphs.
+- `check:design` owns literal colours, the article stylesheet boundary and the geometry tokens.
+- `check:routes` owns the generated bilingual article-pair manifest.
+
+### Token proof
+
+- At 1280, injecting `:root { --color-accent: rgb(255, 0, 0); --font-display: Georgia, serif; }`
+  changed the h1 font from `Oswald, sans-serif` to `Georgia, serif` and the article label from
+  `rgb(217, 179, 132)` to `rgb(255, 0, 0)` on `/es/press-banca-barra/`, `/es/rutinas-espalda/` and
+  `/es/agua-hidratacion-deporte/`. No content or component file was edited; overflow stayed 0 at 1280.
+  This is the three-page, token-only proof for palette and typography.
+
 ## Next step
 
-DC-1 and DC-2 are implemented and verified on `feat/article-structured-data`; both are branch-only
-and pending delivery. DC-3 (geometry tokens) is the next Phase 10 unit; the content → layout contract
-and calculator chrome remain pending.
+DC-1, DC-2 and DC-3 are implemented and verified on `feat/article-structured-data`; all are
+branch-only and pending delivery. The content → layout contract is written above; the calculator
+chrome fold remains optional/deferred.

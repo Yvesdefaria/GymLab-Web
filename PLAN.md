@@ -248,8 +248,9 @@ change.
       `--article-index-width`, `--article-sticky-top`, `--article-col-*` and `--article-text-col-*`;
       `check:design` rejects the old literals. Runtime: body 704px, index 240px/sticky 96px, text-table
       24/32/44% at 1280 and 30/30/40% at 360. `npm run verify` passed 40,684/40,684 i18n checks.
-- [ ] Document the content → layout contract as a boundary: what a redesign may change without
-      touching content, and what requires a content migration.
+- [x] Document the content → layout contract as a boundary: `odd/tasks/design-coupling.md` now lists
+      what a redesign may change without touching content (tokens, geometry, chrome) and what requires
+      a content migration (frontmatter, table shape, `text-table`, hero ratios, slugs, H2 index).
 - [x] Add a gate that fails on a literal colour outside `@theme`: `scripts/check-design.mjs`, wired as
       `npm run check:design` inside `npm run verify` before the build. It scans `src/**/*.astro` for
       hex colours and fails with `file:line`; only the `BaseLayout` `theme-color` meta is allowed.
@@ -258,14 +259,15 @@ change.
 - [ ] Fold the three calculator pages onto the shared chrome scoped in Phase 7; do not build a
       universal page component.
 - **Acceptance for the phase:** a palette swap is one file, a typography swap is one file, and an
-  article redesign is `ArticleLayout` plus `article.css`. Prove it by restyling three pages (one per
-  block) from the tokens alone.
+  article redesign is `ArticleLayout` plus `article.css`. **Proved:** at 1280, a temporary `:root`
+  override changed the h1 font and accent colour on three pages (one per block) without editing
+  content or components; article chrome now lives in `ArticleLayout` + `article.css`.
 - **Trap:** this phase is not a redesign and ships no visual change. Its only product is that the next
   redesign is cheap; mixing it with a visual refresh hides regressions in both.
-- **Status:** DC-1 (inventory, colour tokens, literal-colour gate) and DC-2 (article CSS extraction)
-  are implemented and verified on `feat/article-structured-data`; they are branch-only and pending
-  delivery. Geometry tokenization, the content → layout contract and the calculator chrome remain
-  pending.
+- **Status:** DC-1 (inventory, colour tokens, literal-colour gate), DC-2 (article CSS extraction),
+  DC-3 (geometry tokens) and DC-4 (content → layout contract) are implemented and verified on
+  `feat/article-structured-data`; they are branch-only and pending delivery. The broader
+  page-level-style gate and the calculator chrome fold remain deferred.
 
 ### Phase 11 — Related guides at the end of every article (2026-11-21)
 
