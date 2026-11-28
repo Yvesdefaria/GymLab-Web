@@ -41,11 +41,11 @@ Last updated: 2026-11-28.
 - Docs: `odd/tasks/content-library-session.md` (the handoff), `odd/tasks/content-pages.md` (the closed
   checklist), `odd/tasks/content-library-batch-79.md` (the last batch) and
   `odd/tasks/guides-page-contract.md` (the page contract and copy gate).
-- **No content rows are pending.** The article schema, breadcrumb and RelatedGuides changes are
-  implemented on the feature branch and still need delivery. Remaining planned work includes
-  per-article OG images, confirmed legacy-URL migration, Phase 3 CTA, Phase 5 image pipeline, current
-  Search Console review, and the remaining Phase 7 route-manifest cleanup. `llms.txt` is implemented
-  on the feature branch and only needs delivery.
+- **No content rows are pending.** The article schema, breadcrumb, RelatedGuides and route-manifest
+  changes are implemented on the feature branch and still need delivery. Remaining planned work
+  includes per-article OG images, confirmed legacy-URL migration, Phase 3 CTA, Phase 5 image pipeline
+  and the current Search Console review. `llms.txt` is implemented on the feature branch and only
+  needs delivery.
 - **Follow-up:** ten hero pairs score 6 or less: the pre-existing exact duplicate
   (`remo-polea-sentado` with `superserie-de-espalda-para-terminar-tu-rutina`), and nine near pairs at
   3-6 (`aperturas-mancuernas-banco-inclinado` vs `press-inclinado-barra` at 3;
@@ -154,17 +154,18 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 5 — Images
 
-- [ ] Build the image pipeline before the next new content/image surface and per-article OG derivatives:
-      move heroes to `src/assets`, render `<Picture>` with AVIF/WebP at 480/768/1200 px, quality ~80,
-      budget ≤150 KB at 1200 px. Existing hero images are not retroactively optimized by this task.
-- [ ] Make `heroSource`, `heroLicense` and `heroAuthor` **required** frontmatter for new image entries.
-      The existing library is legacy and is not retrofitted here: 787 published bilingual guides use
-      787 unique hero paths. Retain the current image constraints for future entries.
+- [ ] **Deferred until a new content/image surface is authorized:** build the image pipeline for that
+      surface and per-article OG derivatives: move those heroes to `src/assets`, render `<Picture>` with
+      AVIF/WebP at 480/768/1200 px, quality ~80, budget ≤150 KB at 1200 px. The 787 published heroes are
+      legacy and are not retrofitted by this task.
+- [ ] **Deferred with the same new-image surface:** make `heroSource`, `heroLicense` and `heroAuthor`
+      **required** frontmatter for new entries. The existing 787 bilingual guides keep their legacy
+      hero paths and credits; no content migration is authorized here.
 - [x] Add `/content/*` to `public/_headers`; heroes carry no cache rule today. Implemented branch-only
       with a seven-day public cache and a build-output assertion. Evidence: `npm run verify` passed
       40,684/40,684 i18n checks.
-- [ ] Keep every image vendored: the CSP is `img-src 'self'`, so hotlinked sources break when the CSP
-      leaves report-only.
+- [x] Keep every image vendored: every article hero is checked as a local `public/content/` file by
+      `check:copy`; no hotlinked hero is accepted. The CSP remains `img-src 'self'`.
 
 ### Phase 6 — Scale and measurement
 
@@ -180,10 +181,11 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 - **Audit and acceptance criteria:** `odd/tasks/architecture-scaling.md`. The content library, guides
   hub and collection-derived navigation are already shipped; remaining architecture work is
   independent of publishing that content and does not change the page chrome.
-- [ ] Generate one bilingual article manifest from the frontmatter `alternate` and consume it in
-      `astro.config.mjs` and `scripts/check-i18n.mjs`; remove the manual `ROUTE_PAIRS` / `PAGES` /
-      `ROUTES` duplication. Keep the gate strict. This remains useful route-manifest cleanup; it no
-      longer gates the live guide hub or library.
+- [x] Generate one bilingual article manifest from the frontmatter `alternate` and consume it in
+      `astro.config.mjs` and `scripts/check-i18n.mjs`; removed the manual `ROUTE_PAIRS` / `PAGES` /
+      `ROUTES` duplication. Branch-only and pending delivery. Evidence: `src/data/article-pairs.json`
+      holds 787 pairs; `npm run verify` passed 40,684/40,684 i18n checks with 1,592 pages and 1,588
+      sitemap URLs, and `check:routes` rejects a missing or stale manifest.
 - [x] Derive guide navigation counts and links from the article collection; the hub is live and
       `GUIDES_ENABLED` has been removed. Evidence: `src/lib/guides-nav.ts` and
       `odd/tasks/header-search-session.md`.
