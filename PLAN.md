@@ -160,7 +160,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 - [ ] Make `heroSource`, `heroLicense` and `heroAuthor` **required** frontmatter for new image entries.
       The existing library is legacy and is not retrofitted here: 787 published bilingual guides use
       787 unique hero paths. Retain the current image constraints for future entries.
-- [ ] Add `/content/*` to `public/_headers`; heroes carry no cache rule today.
+- [x] Add `/content/*` to `public/_headers`; heroes carry no cache rule today. Implemented branch-only
+      with a seven-day public cache and a build-output assertion. Evidence: `npm run verify` passed
+      40,684/40,684 i18n checks.
 - [ ] Keep every image vendored: the CSP is `img-src 'self'`, so hotlinked sources break when the CSP
       leaves report-only.
 

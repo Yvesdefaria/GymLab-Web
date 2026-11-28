@@ -3182,6 +3182,12 @@ for (const rule of [
   check(`_redirects "${rule}"`, redirects.includes(rule));
 }
 
+const headers = readFileSync(join(DIST, '_headers'), 'utf8');
+check(
+  '_headers caches /content/*',
+  /^\/content\/\*\r?\n\s+Cache-Control: public, max-age=604800$/m.test(headers),
+);
+
 const sitemapFile = join(DIST, 'sitemap-0.xml');
 if (!existsSync(sitemapFile)) {
   check('sitemap-0.xml exists', false);
