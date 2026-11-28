@@ -10,6 +10,9 @@ export const es = {
     ogImageAlt: 'GymLab — Deja de entrenar de memoria',
   },
 
+  // Shared by every app call to action; the store waitlist keeps its own copy.
+  appTrust: 'Sin cuenta · Gratis · Tus datos en tu teléfono',
+
   header: {
     brandLabel: 'GymLab — inicio',
     navLabel: 'Secciones',
@@ -20,7 +23,7 @@ export const es = {
       faq: 'FAQ',
     },
     contact: 'Contacto',
-    cta: 'Prueba la app',
+    cta: 'Abrir la app',
     ctaShort: 'La app',
     language: {
       label: 'Idioma',
@@ -33,10 +36,14 @@ export const es = {
     titleLine1: 'Deja de entrenar',
     titleLine2: 'de memoria',
     sub: 'GymLab organiza tu rutina, registra cada serie mientras entrenas y te muestra tu progreso en gráficos. Funciona sin conexión, incluso donde no hay señal.',
-    primaryCta: 'Prueba la app',
+    primaryCta: 'Probar en el navegador',
     secondaryCta: 'Ver funciones',
     statusLabel: 'Disponibilidad',
-    status: ['Próximamente en Google Play', 'Próximamente en App Store'],
+    status: [
+      'Disponible ahora en el navegador',
+      'Próximamente en Google Play',
+      'Próximamente en App Store',
+    ],
     railLabel: 'Estaciones del entrenamiento',
     railHeading: 'Estaciones',
     stations: [
@@ -200,7 +207,7 @@ export const es = {
       },
       {
         q: '¿Cuándo y en qué tiendas sale?',
-        a: 'Estamos preparando el lanzamiento para Google Play y App Store. Si quieres enterarte el día uno, escríbenos a gymlab@gymlab.dev.',
+        a: 'La app web ya funciona en app.gymlab.dev y no necesita instalación. Estamos preparando el lanzamiento en Google Play y App Store; si quieres enterarte el día uno, escríbenos a gymlab@gymlab.dev.',
       },
       {
         q: '¿GymLab es gratis?',
@@ -216,9 +223,9 @@ export const es = {
   closing: {
     anchor: 'cierre',
     title: 'Deja de entrenar de memoria',
-    text: 'Si quieres enterarte el día uno, escríbenos a gymlab@gymlab.dev.',
-    cta: 'Avísame cuando salga',
-    mailtoSubject: 'GymLab: avísame cuando salga',
+    text: 'La app web ya funciona en el navegador. Google Play y App Store todavía están en preparación; si quieres enterarte el día que llegue a las tiendas, escríbenos a gymlab@gymlab.dev.',
+    cta: 'Avísame cuando llegue a las tiendas',
+    mailtoSubject: 'GymLab: avísame cuando llegue a las tiendas',
     stamp: 'Próximamente',
     mark: 'GYMLAB',
   },
@@ -280,7 +287,7 @@ export const es = {
           'Una estimación no sustituye una prueba presencial con supervisión.',
         ],
       },
-      cta: 'Prueba la app',
+      cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
 
@@ -330,7 +337,7 @@ export const es = {
           'Si entrenas en serio, el porcentaje de grasa dice mucho más que el IMC.',
         ],
       },
-      cta: 'Prueba la app',
+      cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
 
@@ -393,7 +400,7 @@ export const es = {
           'No sustituye una valoración dietética profesional.',
         ],
       },
-      cta: 'Prueba la app',
+      cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
   },

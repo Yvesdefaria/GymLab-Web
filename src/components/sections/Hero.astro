@@ -55,6 +55,7 @@ const t = useTranslations(lang);
           {t.hero.primaryCta}
         </a>
         <a href={`#${t.features.anchor}`} class="btn btn--ghost">{t.hero.secondaryCta}</a>
+        <p class="app-trust">{t.appTrust}</p>
       </div>
 
       <ul class="floor-hero__status" aria-label={t.hero.statusLabel}>
@@ -64,6 +65,10 @@ const t = useTranslations(lang);
           ))
         }
       </ul>
+
+      <a class="text-link floor-hero__waitlist" href={`#${t.closing.anchor}`}>
+        {t.closing.cta}
+      </a>
     </div>
 
     <aside class="station-rail" aria-label={t.hero.railLabel}>
@@ -87,3 +92,17 @@ const t = useTranslations(lang);
     </aside>
   </div>
 </section>
+
+<style>
+  .floor-hero__actions .app-trust {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .floor-hero__waitlist {
+    display: inline-block;
+    margin-top: 0.85rem;
+  }
+</style>

@@ -3058,12 +3058,36 @@ const routeId = (path) => {
 const SPANISH_SENTINELS = [
   'Última actualización',
   'Deja de entrenar',
-  'Avísame cuando salga',
+  'Avísame cuando llegue a las tiendas',
   'Funciones',
   'Capturas',
   'Responsable del tratamiento',
   'Términos y Condiciones',
 ];
+
+// CTA offer contract shared by the landing, the articles and the calculators.
+// The browser app is the offer that works today; the stores keep a waitlist.
+const APP_CTA = { es: 'Abrir la app', en: 'Open the app' };
+const APP_TRUST = {
+  es: 'Sin cuenta · Gratis · Tus datos en tu teléfono',
+  en: 'No account · Free · Your data stays on your phone',
+};
+const LANDING_OFFER = {
+  es: {
+    primary: 'Probar en el navegador',
+    webStatus: 'Disponible ahora en el navegador',
+    storeStatus: 'Próximamente en Google Play',
+    waitlist: 'Avísame cuando llegue a las tiendas',
+    waitlistTarget: '#cierre',
+  },
+  en: {
+    primary: 'Try it in the browser',
+    webStatus: 'Available now in the browser',
+    storeStatus: 'Coming soon to Google Play',
+    waitlist: 'Let me know when it reaches the stores',
+    waitlistTarget: '#closing',
+  },
+};
 
 const failures = [];
 const checks = [];
@@ -3284,6 +3308,35 @@ for (const landing of LANDINGS) {
     continue;
   }
   const html = readFileSync(file, 'utf8');
+  const lang = path.startsWith('/en/') ? 'en' : 'es';
+  const offer = LANDING_OFFER[lang];
+
+  // The hero sells the browser app that works today; the stores keep a separate
+  // waitlist. The trust line rides with the app CTA, never with the waitlist.
+  const actionsStart = html.indexOf('<div class="floor-hero__actions"');
+  const actionsEnd = html.indexOf('</div>', actionsStart);
+  const heroActions = actionsStart === -1 ? '' : html.slice(actionsStart, actionsEnd);
+  const primary = /<a\b[^>]*href="https:\/\/app\.gymlab\.dev"[^>]*>([\s\S]*?)<\/a>/
+    .exec(heroActions)?.[1]
+    ?.replace(/\s+/g, ' ')
+    .trim();
+  check(`cta ${path} hero primary text`, primary === offer.primary, `got ${primary}`);
+  check(`cta ${path} hero trust line`, heroActions.includes(APP_TRUST[lang]));
+
+  const statusList = /<ul class="floor-hero__status"[^>]*>([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
+  check(`cta ${path} status says the web app is available`, statusList.includes(offer.webStatus));
+  check(`cta ${path} status says the stores are upcoming`, statusList.includes(offer.storeStatus));
+
+  const waitlistArea = html.slice(
+    html.indexOf('</ul>', html.indexOf('<ul class="floor-hero__status"')),
+    html.indexOf('<aside class="station-rail"'),
+  );
+  check(`cta ${path} store waitlist text`, waitlistArea.includes(offer.waitlist));
+  check(
+    `cta ${path} store waitlist target`,
+    waitlistArea.includes(`href="${offer.waitlistTarget}"`),
+    `expected href="${offer.waitlistTarget}"`,
+  );
 
   // Description: 150-160 characters and carrying the primary keyword.
   const metaDescription = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '';
@@ -3395,7 +3448,12 @@ for (const { path, term } of CALC_PAGES) {
     continue;
   }
   const html = readFileSync(file, 'utf8');
+  const lang = path.startsWith('/en/') ? 'en' : 'es';
   const metaDescription = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '';
+
+  const actionGroup = /<div class="calc-page__actions"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? '';
+  check(`calc ${path} action says "${APP_CTA[lang]}"`, actionGroup.includes(APP_CTA[lang]));
+  check(`calc ${path} action carries the trust line`, actionGroup.includes(APP_TRUST[lang]));
 
   check(
     `calc ${path} description length`,
@@ -3488,6 +3546,12 @@ for (const [id, route] of Object.entries(ROUTES)) {
     const source = readFileSync(sourcePath, 'utf8');
     const expectedUpdated = /^updated:\s*"([^"]+)"$/m.exec(source)?.[1];
     const html = readFileSync(fileFor(path), 'utf8');
+    const articleEnd = /<aside class="article-end"[^>]*>([\s\S]*?)<\/aside>/.exec(html)?.[0] ?? '';
+    check(
+      `article ${path} end CTA`,
+      articleEnd.includes('href="https://app.gymlab.dev"') && articleEnd.includes(APP_CTA[lang]),
+    );
+    check(`article ${path} end trust line`, articleEnd.includes(APP_TRUST[lang]));
     const canonical = `${ORIGIN}${path}`;
     const blocks = [
       ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
@@ -3696,6 +3760,17 @@ for (const landing of LANDINGS) {
   check(`header ${landing.path} has the Explorar trigger`, header.includes('data-explore-trigger'));
   check(`header ${landing.path} has the search bar`, header.includes('data-search="bar"'));
   check(`header ${landing.path} has no landing anchors`, !header.includes(`href="/${lang}/#`));
+
+  const shortCta = { es: 'La app', en: 'Open app' }[lang];
+  const longLabel = /<span class="site-header__cta-long"[^>]*>([^<]*)<\/span>/.exec(header)?.[1]?.trim();
+  const shortLabel = /<span class="site-header__cta-short"[^>]*>([^<]*)<\/span>/.exec(header)?.[1]?.trim();
+  check(
+    `header ${landing.path} app CTA`,
+    header.includes('href="https://app.gymlab.dev"') &&
+      longLabel === APP_CTA[lang] &&
+      shortLabel === shortCta,
+    `got "${longLabel}" / "${shortLabel}"`,
+  );
 }
 
 const failed = checks.filter((c) => !c.ok);

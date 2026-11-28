@@ -184,6 +184,7 @@ const fmt = (value: number): string => value.toLocaleString(lang, { maximumFract
       <div class="calc-page__actions">
         <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
         <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
       </div>
 
       <nav class="calc-page__related" aria-label={t.calculators.label}>
@@ -373,6 +374,13 @@ const fmt = (value: number): string => value.toLocaleString(lang, { maximumFract
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .calc-page__actions .app-trust {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.82rem;
   }
 
   .calc-page__related {

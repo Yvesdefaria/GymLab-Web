@@ -12,6 +12,8 @@ export const en: Dict = {
     ogImageAlt: 'GymLab — Stop training from memory',
   },
 
+  appTrust: 'No account · Free · Your data stays on your phone',
+
   header: {
     brandLabel: 'GymLab — home',
     navLabel: 'Sections',
@@ -22,7 +24,7 @@ export const en: Dict = {
       faq: 'FAQ',
     },
     contact: 'Contact',
-    cta: 'Try the app',
+    cta: 'Open the app',
     ctaShort: 'Open app',
     language: {
       label: 'Language',
@@ -35,10 +37,14 @@ export const en: Dict = {
     titleLine1: 'Stop training',
     titleLine2: 'from memory',
     sub: 'GymLab organises your routine, logs every set as you train and shows your progress in graphs. It works offline, even where there’s no signal.',
-    primaryCta: 'Try the app',
+    primaryCta: 'Try it in the browser',
     secondaryCta: 'See the features',
     statusLabel: 'Availability',
-    status: ['Coming soon to Google Play', 'Coming soon to App Store'],
+    status: [
+      'Available now in the browser',
+      'Coming soon to Google Play',
+      'Coming soon to the App Store',
+    ],
     railLabel: 'Training stations',
     railHeading: 'Stations',
     stations: [
@@ -202,7 +208,7 @@ export const en: Dict = {
       },
       {
         q: 'When does it launch, and where can I get it?',
-        a: 'We’re getting the launch ready for Google Play and the App Store. If you want to know on day one, email us at gymlab@gymlab.dev.',
+        a: 'The web app already works at app.gymlab.dev and needs no install. We’re preparing the launch on Google Play and the App Store; if you want to know on day one, email us at gymlab@gymlab.dev.',
       },
       {
         q: 'Is GymLab free?',
@@ -218,9 +224,9 @@ export const en: Dict = {
   closing: {
     anchor: 'closing',
     title: 'Stop training from memory',
-    text: 'If you want to know on day one, email us at gymlab@gymlab.dev.',
-    cta: 'Let me know when it ships',
-    mailtoSubject: 'GymLab: let me know when it ships',
+    text: 'The web app already works in the browser. Google Play and the App Store are still in preparation; if you want to know the day it reaches the stores, email us at gymlab@gymlab.dev.',
+    cta: 'Let me know when it reaches the stores',
+    mailtoSubject: 'GymLab: let me know when it reaches the stores',
     stamp: 'Coming soon',
     mark: 'GYMLAB',
   },
@@ -282,7 +288,7 @@ export const en: Dict = {
           'An estimate is not a substitute for a supervised in-person test.',
         ],
       },
-      cta: 'Try the app',
+      cta: 'Open the app',
       back: 'Back to home',
     },
 
@@ -332,7 +338,7 @@ export const en: Dict = {
           'If you train seriously, body fat percentage says far more than BMI.',
         ],
       },
-      cta: 'Try the app',
+      cta: 'Open the app',
       back: 'Back to home',
     },
 
@@ -395,7 +401,7 @@ export const en: Dict = {
           'It is not a substitute for professional dietary advice.',
         ],
       },
-      cta: 'Try the app',
+      cta: 'Open the app',
       back: 'Back to home',
     },
   },

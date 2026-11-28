@@ -125,13 +125,18 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 3 — Conversion
 
-- [ ] Make the offer singular and true. Today "Prueba la app" points at the working web app while the
-      chips below say "Próximamente en Google Play / App Store", and the email FAQ asks to hear about
-      a launch of something already usable. Split: web app = "Probar en el navegador"; stores =
-      "Avísame cuando llegue".
+- [x] Make the offer singular and true. The hero says "Probar en el navegador" and opens the working
+      web app, the status chips name the web app as available now, the stores stay upcoming, and the
+      closing band is the store waitlist. Implemented branch-only in CTA-1; no commit yet. Evidence:
+      `odd/tasks/cta-offer.md`; `npm run verify` passed (40,137 copy checks, 1,592 pages,
+      40,617 i18n checks).
 - [x] Article CTA already says "Abrir la app" in the deployed baseline (`188ace6`,
-      `src/layouts/ArticleLayout.astro`); no CTA code change is needed.
-- [ ] Add a trust line by every CTA: "Sin cuenta · Gratis · Tus datos en tu teléfono" (all true).
+      `src/layouts/ArticleLayout.astro`). CTA-1 aligned the English label to "Open the app" and added
+      the shared trust line under the article-end actions; no commit yet. Evidence:
+      `odd/tasks/cta-offer.md`.
+- [x] Add a trust line by every app CTA: "Sin cuenta · Gratis · Tus datos en tu teléfono" (all true),
+      shared from one i18n value and absent from the store waitlist. Implemented branch-only in CTA-1;
+      no commit yet. The same `npm run verify` run above covers it.
 - [ ] Add a chooser above the eleven tables: goal → routine → days, so the reader picks in ten seconds.
 
 ### Phase 4 — Copy and content quality

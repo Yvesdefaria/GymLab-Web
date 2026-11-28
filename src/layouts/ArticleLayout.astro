@@ -7,6 +7,7 @@ import BaseLayout from './BaseLayout.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { article, breadcrumbList, organization } from '../lib/schema';
+import { useTranslations } from '../i18n';
 import type { CollectionEntry } from 'astro:content';
 
 interface Heading {
@@ -24,6 +25,7 @@ const { entry, headings } = Astro.props;
 const data = entry.data;
 
 const lang = data.lang;
+const t = useTranslations(lang);
 const slug = entry.id.split('/').slice(1).join('/');
 const path = `/${lang}/${slug}/`;
 const schemaPath = `/${slug}`;
@@ -44,7 +46,7 @@ const heroAltText = data.heroCredit
   : (data.heroAlt ?? data.h1);
 const copy = {
   es: { toc: 'En esta guía', cta: 'Abrir la app', back: 'Volver al inicio' },
-  en: { toc: 'In this guide', cta: 'Get the app', back: 'Back to home' },
+  en: { toc: 'In this guide', cta: 'Open the app', back: 'Back to home' },
 }[lang];
 ---
 
@@ -147,6 +149,7 @@ const copy = {
           <a class="btn btn--primary" href="https://app.gymlab.dev">{copy.cta}</a>
           <a class="btn btn--ghost" href={`/${lang}/`}>{copy.back}</a>
         </div>
+        <p class="app-trust">{t.appTrust}</p>
       </aside>
     </div>
   </article>
@@ -684,6 +687,11 @@ const copy = {
   .article-end__actions {
     display: flex;
     gap: 0.75rem;
+  }
+
+  .article-end .app-trust {
+    flex-basis: 100%;
+    font-size: 0.82rem;
   }
 
   @media (min-width: 900px) {
