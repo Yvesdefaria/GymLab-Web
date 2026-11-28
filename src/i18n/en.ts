@@ -645,6 +645,130 @@ export const en: Dict = {
       cta: 'Open the app',
       back: 'Back to home',
     },
+    water: {
+      meta: {
+        title: 'Daily water calculator — GymLab',
+        description:
+          'Work out how much water to drink a day from your weight and exercise minutes. A 30 ml/kg base, a 0.6 L per hour top-up and 250 ml glasses. Free, no account.',
+      },
+      label: 'Calculator',
+      title: 'Daily water calculator',
+      sub: 'How much water to drink a day from your weight and exercise, with no account and no connection.',
+      form: {
+        legend: 'Your numbers',
+        weight: 'Weight',
+        weightUnit: 'kg',
+        weightHint: 'What the scales say, unrounded.',
+        minutes: 'Intense exercise',
+        minutesUnit: 'min',
+        minutesHint: 'Minutes of exercise that make you sweat. Leave 0 on rest days.',
+      },
+      result: {
+        legend: 'Your daily water',
+        liters: 'Water per day',
+        glasses: '250 ml glasses',
+        unitL: 'L',
+        unitGlass: 'glasses',
+        invalid: 'Check the weight: it must be greater than zero.',
+      },
+      definition: {
+        title: 'What this page works out',
+        body: [
+          'The calculator estimates the water you need in a day from two inputs: your weight and your minutes of intense exercise. The base is 30 ml per kilo of body weight, the low end of the 30 to 35 ml/kg range used by hydration guidance for active adults. A top-up of 0.6 litres per hour of sweaty exercise is added on top.',
+          'The result is a starting reference, not an order. Thirst, urine colour, weather, clothing and sweat rate all move the number. Two people of the same weight can need different amounts in the same session, and the same person needs less on a rest day than in a hot afternoon session.',
+          'The page keeps water separate from sports drinks and other liquids. Coffee or tea count towards the total; alcohol and very sugary drinks are not a good base. If you sweat heavily or train for more than an hour, replacing salts also matters and deserves its own guide.',
+        ],
+      },
+      guide: {
+        label: 'Hydration and training',
+        text: 'explains how to replace fluids before, during and after a session, and how to read thirst and urine colour.',
+      },
+      formula: {
+        title: 'The formula and its variables',
+        body: [
+          'The base is calculated in litres: 30 ml per kilo is 0.03 litres per kilo. For 80 kg, the base is 2.4 litres. The top-up uses 0.6 litres per hour, so 60 minutes adds 0.6 litres and 30 minutes adds 0.3.',
+          'The calculator rounds the result to one decimal place. Glasses are 250 ml and are rounded up, because there is no point splitting a glass in half to hit a number.',
+        ],
+        expression: 'Water = 30 ml × weight (kg) / 1000 + 0.6 L × exercise hours',
+        variables: [
+          'weight: body weight in kilos. The base is 30 ml per kilo.',
+          'minutes: time spent in intense exercise. Divide by 60 to get hours.',
+          '0.6 L/h: the top-up for each hour of sweaty exercise.',
+          'glass: 250 ml. The number of glasses is rounded up.',
+          'Unit check: 80 kg and 60 minutes give 2.4 + 0.6 = 3.0 litres.',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'Take the example on the page: 80 kg and 60 minutes of exercise. The base is 80 × 30 = 2400 ml, or 2.4 litres. The top-up is 1 hour × 0.6 = 0.6 litres. The total is 3.0 litres a day.',
+          'In 250 ml glasses, 3.0 litres is exactly 12 glasses. If the same weight does no exercise, the result drops to 2.4 litres and 10 glasses. At 60 kg and 30 minutes, the base is 1.8 litres and the top-up is 0.3: 2.1 litres, which is 9 glasses because 8.4 rounds up.',
+          'The gap between the three cases shows what matters: weight drives the base and exercise drives the top-up. Changing 20 kg moves 0.6 litres of base; an hour of sweat moves another 0.6. Neither input justifies drinking more out of habit.',
+        ],
+      },
+      comparison: {
+        title: 'Water, thirst and sports drinks',
+        intro:
+          'The calculator gives a base. These three references help you adjust it without turning hydration into an obsession.',
+        head: ['Reference', 'What it gives', 'When it helps', 'Where it fails'],
+        rows: [
+          [
+            'Weight-based estimate',
+            'A 30 ml/kg base plus the exercise top-up.',
+            'Gives a starting point on normal days with a stable routine.',
+            'It cannot see your sweat, the weather or your clothing; it runs short or long on extreme days.',
+          ],
+          [
+            'Thirst and urine colour',
+            'The most direct signal that the body wants liquid.',
+            'Adjusts the base through the day, especially at meals and rest.',
+            'Thirst arrives late in older or highly focused people; urine also changes with vitamins and food.',
+          ],
+          [
+            'Sports drink',
+            'Water, salts and sugar in a ratio designed for long efforts.',
+            'Sessions over an hour with heavy sweat or heat.',
+            'On a short session or at rest it adds sugar and calories with no need.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'Do coffee and tea count towards daily water?',
+            a: 'Yes. Most of a coffee or tea is water, and at usual amounts the caffeine does not cancel the hydration. Alcohol does not count the same way: it is not a good base for replacing fluids and can increase losses.',
+          },
+          {
+            q: 'Can I drink all the water at once?',
+            a: 'It is not ideal. Spread the amount across meals, training and the rest of the day. The kidneys handle water that arrives gradually; a litre at once mostly feels uncomfortable and does not improve hydration.',
+          },
+          {
+            q: 'What if I sweat heavily?',
+            a: 'Weigh yourself before and after a session: every kilo lost is roughly a litre of fluid. Replace it with water and, if the session is over an hour or the sweat is very salty, consider a drink with salts. The calculator cannot guess your sweat rate.',
+          },
+          {
+            q: 'Does it work for children, pregnancy or older people?',
+            a: 'It is not designed for those groups. Needs change with age, pregnancy, breastfeeding and some illnesses. In those cases follow professional advice rather than a general formula.',
+          },
+          {
+            q: 'Can you drink too much water?',
+            a: 'Yes. Drinking more than the kidneys can clear dilutes sodium and, in extreme cases, causes hyponatraemia. The calculator is a reference, not a target to beat. If you train for hours, spread the intake and add salts.',
+          },
+        ],
+      },
+      limits: {
+        title: 'When it does not apply',
+        items: [
+          'It does not know your sweat rate, the weather, humidity or clothing: in heatwaves or very long sessions it can fall short.',
+          'It is not a substitute for medical advice in pregnancy, breastfeeding, kidney disease, heart disease or any condition that limits fluids.',
+          'Alcohol and very sugary drinks are not a hydration base even though they are liquid.',
+          'It is not a prescription: if thirst, weight or urine colour change sharply, speak to a professional.',
+        ],
+      },
+      cta: 'Open the app',
+      back: 'Back to home',
+    },
   },
 
   calculators: {
@@ -665,6 +789,10 @@ export const en: Dict = {
       {
         title: 'Daily calorie calculator',
         text: 'Maintenance, deficit and surplus with Mifflin-St Jeor.',
+      },
+      {
+        title: 'Water intake calculator',
+        text: 'Daily hydration from weight and exercise.',
       },
     ],
   },

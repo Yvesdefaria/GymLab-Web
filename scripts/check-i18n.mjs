@@ -22,6 +22,8 @@ const PAGES = [
   ['en', '/en/bmi-calculator/'],
   ['es', '/es/calcular-calorias/'],
   ['en', '/en/calorie-calculator/'],
+  ['es', '/es/calculadora-agua/'],
+  ['en', '/en/water-intake-calculator/'],
   ['es', '/es/guias/'],
   ['en', '/en/guides/'],
   ...ARTICLE_PAIRS.flatMap(([es, en]) => [
@@ -41,6 +43,7 @@ const ROUTES = {
   oneRm: { es: '/calculadora-1rm', en: '/one-rep-max-calculator' },
   bmi: { es: '/calculadora-imc', en: '/bmi-calculator' },
   calories: { es: '/calcular-calorias', en: '/calorie-calculator' },
+  water: { es: '/calculadora-agua', en: '/water-intake-calculator' },
   guides: { es: '/guias', en: '/guides' },
   ...Object.fromEntries(
     ARTICLE_PAIRS.map(([es, en]) => [`article:${es.slice(1)}`, { es, en }]),
@@ -252,9 +255,11 @@ if (!existsSync(llmsFile)) {
     '/es/calculadora-imc/',
     '/es/calculadora-1rm/',
     '/es/calcular-calorias/',
+    '/es/calculadora-agua/',
     '/en/bmi-calculator/',
     '/en/one-rep-max-calculator/',
     '/en/calorie-calculator/',
+    '/en/water-intake-calculator/',
     '/es/privacidad/',
     '/es/terminos/',
     '/en/privacidad/',
@@ -456,6 +461,16 @@ const CALC_PAGES = [
     guide: '/es/cuanta-energia-calorias-necesita-nuestro-cuerpo/',
   },
   { path: '/en/calorie-calculator/', term: 'calories', guide: '/en/daily-energy-needs/' },
+  {
+    path: '/es/calculadora-agua/',
+    term: 'agua',
+    guide: '/es/agua-hidratacion-deporte/',
+  },
+  {
+    path: '/en/water-intake-calculator/',
+    term: 'water',
+    guide: '/en/hydration-for-training/',
+  },
 ];
 
 for (const { path, term, guide } of CALC_PAGES) {
@@ -576,6 +591,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
   'oneRm',
   'bmi',
   'calories',
+  'water',
   'guides',
 ]);
 
@@ -715,6 +731,7 @@ const CALC_ROUTES = [
   { id: 'oneRm', es: '/calculadora-1rm', en: '/one-rep-max-calculator' },
   { id: 'bmi', es: '/calculadora-imc', en: '/bmi-calculator' },
   { id: 'calories', es: '/calcular-calorias', en: '/calorie-calculator' },
+  { id: 'water', es: '/calculadora-agua', en: '/water-intake-calculator' },
 ];
 
 // The calculator pair only works both ways: each guide must open its calculator.

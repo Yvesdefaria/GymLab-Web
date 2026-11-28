@@ -644,6 +644,130 @@ export const es = {
       cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
+    water: {
+      meta: {
+        title: 'Calculadora de agua diaria — GymLab',
+        description:
+          'Calcula cuánta agua beber al día según tu peso y los minutos de ejercicio. Base de 30 ml/kg, recarga de 0,6 L por hora y vasos de 250 ml. Gratis y sin cuenta.',
+      },
+      label: 'Calculadora',
+      title: 'Calculadora de agua diaria',
+      sub: 'Cuánta agua beber al día según tu peso y el ejercicio, sin cuenta y sin conexión.',
+      form: {
+        legend: 'Tus datos',
+        weight: 'Peso',
+        weightUnit: 'kg',
+        weightHint: 'El peso que marca la báscula, sin redondear.',
+        minutes: 'Ejercicio intenso',
+        minutesUnit: 'min',
+        minutesHint: 'Minutos de ejercicio que te hacen sudar. Si no entrenas, deja 0.',
+      },
+      result: {
+        legend: 'Tu agua diaria',
+        liters: 'Agua al día',
+        glasses: 'Vasos de 250 ml',
+        unitL: 'L',
+        unitGlass: 'vasos',
+        invalid: 'Revisa el peso: debe ser mayor que cero.',
+      },
+      definition: {
+        title: 'Qué calcula esta página',
+        body: [
+          'La calculadora estima el agua que necesitas al día a partir de dos datos: tu peso y los minutos de ejercicio intenso. La base son 30 ml por kilo de peso corporal, el extremo bajo del rango de 30 a 35 ml/kg que usan las guías de hidratación para adultos activos. Encima se suma una recarga de 0,6 litros por cada hora de ejercicio que te hace sudar.',
+          'El resultado es una referencia de partida, no una orden. La sed, el color de la orina, el clima, la ropa y la tasa de sudor cambian la cuenta. Dos personas del mismo peso pueden necesitar cantidades distintas en la misma sesión, y la misma persona no necesita lo mismo un día de descanso que una tarde de calor.',
+          'La página separa el agua de las bebidas deportivas y del resto de líquidos. Un café o una infusión cuentan para el total; el alcohol y las bebidas muy azucaradas no son una buena base. Si sudas mucho o entrenas más de una hora, la reposición de sales también entra en juego y conviene consultar una guía específica.',
+        ],
+      },
+      guide: {
+        label: 'Hidratación y entrenamiento',
+        text: 'explica cómo reponer líquidos antes, durante y después de una sesión, y cómo leer la sed y el color de la orina.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'La base se calcula en litros: 30 ml por kilo equivalen a 0,03 litros por kilo. Para 80 kg, la base son 2,4 litros. La recarga usa 0,6 litros por hora, así que 60 minutos añaden 0,6 litros y 30 minutos añaden 0,3.',
+          'La calculadora redondea el resultado a una décima de litro. Los vasos son de 250 ml y se redondean hacia arriba, porque no tiene sentido partir un vaso a la mitad para cumplir una cifra.',
+        ],
+        expression: 'Agua = 30 ml × peso (kg) / 1000 + 0,6 L × horas de ejercicio',
+        variables: [
+          'peso: el peso corporal en kilos. La base son 30 ml por kilo.',
+          'minutos: el tiempo de ejercicio intenso. Se divide entre 60 para pasarlo a horas.',
+          '0,6 L/h: la recarga por hora de ejercicio que produce sudor.',
+          'vaso: 250 ml. El número de vasos se redondea hacia arriba.',
+          'Comprobación de unidades: 80 kg y 60 minutos dan 2,4 + 0,6 = 3,0 litros.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'Tomemos el ejemplo que aparece al abrir la página: 80 kg y 60 minutos de ejercicio. La base es 80 × 30 = 2400 ml, es decir, 2,4 litros. La recarga es 1 hora × 0,6 = 0,6 litros. El total son 3,0 litros al día.',
+          'En vasos de 250 ml, 3,0 litros son 12 vasos exactos. Si el mismo peso no entrena, el resultado baja a 2,4 litros y 10 vasos. Con 60 kg y 30 minutos, la base es 1,8 litros y la recarga 0,3: 2,1 litros, que son 9 vasos porque 8,4 se redondea hacia arriba.',
+          'La diferencia entre los tres casos muestra lo importante: el peso manda en la base y el ejercicio manda en la recarga. Cambiar 20 kg mueve 0,6 litros de base; una hora de sudor mueve otros 0,6. Ninguno de los dos datos justifica beber de más por costumbre.',
+        ],
+      },
+      comparison: {
+        title: 'Agua, sed y bebidas deportivas',
+        intro:
+          'La cifra de la calculadora es una base. Estas tres referencias ayudan a ajustarla sin convertir la hidratación en una obsesión.',
+        head: ['Referencia', 'Qué aporta', 'Cuándo ayuda', 'Dónde falla'],
+        rows: [
+          [
+            'Cálculo por peso',
+            'Una base de 30 ml/kg más la recarga por ejercicio.',
+            'Da un punto de partida en días normales y con una rutina estable.',
+            'No conoce tu sudor, el clima ni la ropa; se queda corto o largo en días extremos.',
+          ],
+          [
+            'Sed y color de orina',
+            'La señal más directa de que el cuerpo pide líquido.',
+            'Ajusta la base durante el día, sobre todo en descansos y comidas.',
+            'La sed llega tarde en personas mayores o muy concentradas; la orina también cambia por vitaminas y alimentos.',
+          ],
+          [
+            'Bebida deportiva',
+            'Agua, sales y azúcar en una proporción pensada para esfuerzos largos.',
+            'Sesiones de más de una hora con sudor abundante o calor.',
+            'En una sesión corta o en reposo suma azúcar y calorías sin necesidad.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿El café o el té cuentan para el agua diaria?',
+            a: 'Sí. La mayor parte del café y del té es agua, y en cantidades habituales la cafeína no compensa la hidratación. Lo que no cuenta igual es el alcohol: no es una buena base para reponer líquidos y puede aumentar la pérdida.',
+          },
+          {
+            q: '¿Puedo beber toda el agua de una vez?',
+            a: 'No es lo ideal. Reparte la cantidad entre las comidas, el entrenamiento y el resto del día. Los riñones gestionan bien el agua que llega de forma gradual; un litro de golpe solo molesta y no mejora la hidratación.',
+          },
+          {
+            q: '¿Qué hago si sudo mucho?',
+            a: 'Pésate antes y después de una sesión: cada kilo perdido son aproximadamente un litro de líquido. Repón con agua y, si la sesión pasa de una hora o el sudor es muy salado, valora una bebida con sales. La calculadora no puede adivinar tu tasa de sudor.',
+          },
+          {
+            q: '¿Sirve para niños, embarazo o personas mayores?',
+            a: 'No está pensada para esos casos. Las necesidades cambian con la edad, el embarazo, la lactancia y algunas enfermedades. En esos grupos conviene seguir la indicación de un profesional en lugar de una fórmula general.',
+          },
+          {
+            q: '¿Se puede beber demasiada agua?',
+            a: 'Sí. Beber más de lo que los riñones pueden eliminar diluye el sodio y, en casos extremos, produce hiponatremia. La calculadora es una referencia, no un objetivo que haya que superar. Si entrenas muchas horas, reparte y añade sales.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Cuándo no sirve',
+        items: [
+          'No conoce tu tasa de sudor, el clima, la humedad ni la ropa: en olas de calor o sesiones muy largas puede quedarse corta.',
+          'No sustituye una valoración médica en embarazo, lactancia, enfermedad renal, cardíaca o cualquier condición que limite los líquidos.',
+          'El alcohol y las bebidas muy azucaradas no son una base de hidratación aunque cuenten como líquido.',
+          'No es una prescripción: si la sed, el peso o el color de la orina cambian de forma llamativa, consulta a un profesional.',
+        ],
+      },
+      cta: 'Abrir la app',
+      back: 'Volver al inicio',
+    },
   },
 
   calculators: {
@@ -664,6 +788,10 @@ export const es = {
       {
         title: 'Calcular calorías diarias',
         text: 'Mantenimiento, déficit y superávit con Mifflin-St Jeor.',
+      },
+      {
+        title: 'Calculadora de agua',
+        text: 'Hidratación diaria según peso y ejercicio.',
       },
     ],
   },

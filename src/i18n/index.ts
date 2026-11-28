@@ -44,7 +44,15 @@ export function localeSwitchPath(pathname: string, target: Lang): string {
  * Every content route, keyed by a stable id with its slug per locale. The locales
  * do not share slugs: the English URLs carry the English keyword.
  */
-export type RouteId = 'home' | 'privacy' | 'terms' | 'oneRm' | 'bmi' | 'calories' | 'guides';
+export type RouteId =
+  | 'home'
+  | 'privacy'
+  | 'terms'
+  | 'oneRm'
+  | 'bmi'
+  | 'calories'
+  | 'water'
+  | 'guides';
 
 export const ROUTES: Record<RouteId, Record<Lang, string>> = {
   home: { es: '/', en: '/' },
@@ -53,11 +61,12 @@ export const ROUTES: Record<RouteId, Record<Lang, string>> = {
   oneRm: { es: '/calculadora-1rm', en: '/one-rep-max-calculator' },
   bmi: { es: '/calculadora-imc', en: '/bmi-calculator' },
   calories: { es: '/calcular-calorias', en: '/calorie-calculator' },
+  water: { es: '/calculadora-agua', en: '/water-intake-calculator' },
   guides: { es: '/guias', en: '/guides' },
 };
 
 /** Calculator route ids, in the order of `calculators.items` in the dictionaries. */
-export const CALC_ROUTE_IDS = ['oneRm', 'bmi', 'calories'] as const;
+export const CALC_ROUTE_IDS = ['oneRm', 'bmi', 'calories', 'water'] as const;
 export type CalcRouteId = (typeof CALC_ROUTE_IDS)[number];
 
 /** The URL path for one calculator in one locale. */

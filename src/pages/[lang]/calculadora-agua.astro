@@ -1,0 +1,247 @@
+---
+// Daily water calculator, rendered once per locale. The same numbers render on
+// the server and the bundled script recomputes them on input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '../../i18n';
+import { calcDailyWater, calcVasosAgua } from '../../lib/app-calculators/water.ts';
+import { breadcrumbList, organization, webApplication, webSite } from '../../lib/schema';
+import '../../styles/calculator.css';
+
+export function getStaticPaths() {
+  // The English page lives at its own slug in `src/pages/en/`.
+  return [{ params: { lang: 'es' } }];
+}
+
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+const c = t.calc.water;
+
+const GUIDE_SLUG = { es: 'agua-hidratacion-deporte', en: 'hydration-for-training' };
+
+const SEED_WEIGHT = 80;
+const SEED_MINUTES = 60;
+const seedLitres = calcDailyWater(SEED_WEIGHT, SEED_MINUTES);
+const seedGlasses = calcVasosAgua(seedLitres);
+const fmt = (value: number): string => value.toLocaleString(lang, { maximumFractionDigits: 1 });
+---
+
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      webSite(lang),
+      webApplication(lang, calcPath(lang, 'water'), c.title, c.meta.description),
+      breadcrumbList(lang, calcPath(lang, 'water'), c.title),
+    ]}
+  />
+  <section class="floor-section calc-page" aria-labelledby="calc-title">
+    <div class="frame">
+      <header class="section-frame">
+        <div class="section-frame__rule">
+          <span class="section-frame__label">{c.label}</span>
+          <span class="section-frame__meta">{lang === 'en' ? 'Water' : 'Agua'}</span>
+        </div>
+        <h1 id="calc-title">{c.title}</h1>
+        <p class="calc-page__sub">{c.sub}</p>
+      </header>
+
+      <div class="calc-page__grid">
+        <form class="calc-form" id="water-form" novalidate>
+          <fieldset>
+            <legend>{c.form.legend}</legend>
+
+            <label for="water-weight">{c.form.weight}</label>
+            <div class="calc-form__field">
+              <input
+                id="water-weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WEIGHT}
+                aria-describedby="water-weight-hint"
+              />
+              <span class="calc-form__unit">{c.form.weightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="water-weight-hint">{c.form.weightHint}</p>
+
+            <label for="water-minutes">{c.form.minutes}</label>
+            <div class="calc-form__field">
+              <input
+                id="water-minutes"
+                name="minutes"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="5"
+                value={SEED_MINUTES}
+                aria-describedby="water-minutes-hint"
+              />
+              <span class="calc-form__unit">{c.form.minutesUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="water-minutes-hint">{c.form.minutesHint}</p>
+          </fieldset>
+        </form>
+
+        <aside class="calc-result" aria-labelledby="water-result-title">
+          <h2 id="water-result-title">{c.result.legend}</h2>
+
+          <dl class="calc-result__list" aria-live="polite">
+            <div class="calc-result__row calc-result__row--lead">
+              <dt>{c.result.liters}</dt>
+              <dd>
+                <output id="water-litres">{fmt(seedLitres)}</output>
+                {' '}{c.result.unitL}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.glasses}</dt>
+              <dd>
+                <output id="water-glasses">{seedGlasses}</output>
+                {' '}{c.result.unitGlass}
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            class="calc-result__note"
+            id="water-note"
+            role="status"
+            data-invalid={c.result.invalid}
+            hidden
+          ></p>
+        </aside>
+      </div>
+
+      <div class="calc-page__prose">
+        <section aria-labelledby="water-definition" data-calc-section="definition">
+          <h2 id="water-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
+        </section>
+
+        <section aria-labelledby="water-formula" data-calc-section="formula">
+          <h2 id="water-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="water-example" data-calc-section="example">
+          <h2 id="water-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="water-comparison" data-calc-section="comparison">
+          <h2 id="water-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="water-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="water-faq" data-calc-section="faqs">
+          <h2 id="water-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="water-limits" data-calc-section="limits">
+          <h2 id="water-limits">{c.limits.title}</h2>
+          <ul>
+            {c.limits.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="calc-page__actions">
+        <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
+        <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
+      </div>
+
+      <nav class="calc-page__related" aria-label={t.calculators.label}>
+        {
+          CALC_ROUTE_IDS.map((id, index) =>
+            id === 'water' ? null : (
+              <a href={localePath(lang, calcPath(lang, id))}>{t.calculators.items[index].title}</a>
+            ),
+          )
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calcDailyWater, calcVasosAgua } from '../../lib/app-calculators/water.ts';
+
+  const weightInput = document.querySelector('#water-weight');
+  const minutesInput = document.querySelector('#water-minutes');
+  const litresOut = document.querySelector('#water-litres');
+  const glassesOut = document.querySelector('#water-glasses');
+  const note = document.querySelector('#water-note');
+  const form = document.querySelector('#water-form');
+
+  const locale = document.documentElement.lang || 'es';
+  const fmt = (value) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
+  const invalid = note?.getAttribute('data-invalid') ?? '';
+
+  const update = () => {
+    if (!weightInput || !minutesInput || !litresOut || !glassesOut || !note) return;
+    const weight = Number(weightInput.value);
+    const minutes = Number(minutesInput.value);
+
+    if (!Number.isFinite(weight) || weight <= 0) {
+      litresOut.textContent = '—';
+      glassesOut.textContent = '—';
+      note.textContent = invalid;
+      note.hidden = false;
+      return;
+    }
+
+    const litres = calcDailyWater(weight, Number.isFinite(minutes) && minutes > 0 ? minutes : 0);
+    litresOut.textContent = fmt(litres);
+    glassesOut.textContent = String(calcVasosAgua(litres));
+    note.textContent = '';
+    note.hidden = true;
+  };
+
+  weightInput?.addEventListener('input', update);
+  minutesInput?.addEventListener('input', update);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>

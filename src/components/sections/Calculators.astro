@@ -18,7 +18,7 @@ const items = CALC_ROUTE_IDS.map((id, index) => ({
     <header class="section-frame">
       <div class="section-frame__rule">
         <span class="section-frame__label">{t.calculators.label}</span>
-        <span class="section-frame__meta">01—03</span>
+        <span class="section-frame__meta">01—04</span>
       </div>
       <h2 id="calculators-title">{t.calculators.title}</h2>
       <p class="calculators__sub">{t.calculators.sub}</p>
@@ -94,7 +94,7 @@ const items = CALC_ROUTE_IDS.map((id, index) => ({
 
   @media (min-width: 900px) {
     .calculators__list {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     }
   }
 </style>
