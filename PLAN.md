@@ -115,7 +115,7 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       `npm run verify` passed (40,137 copy assertions, 1,592 pages, 37,391 i18n assertions).
       Do not add a separate 2–3 link list. Per-section hubs remain optional.
 - [x] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
-      Implemented on the feature branch; pending delivery, with no commit yet. `public/llms.txt` is a
+      Implemented on the feature branch as commit `bc41bba`; pending delivery. `public/llms.txt` is a
       curated static file at the site root, and `check:i18n` asserts the H1, the required hub,
       calculator and legal URLs, and that every listed site URL resolves in `dist/`. Evidence:
       `npm run verify` passed (40,137 copy checks, 1,592 pages, 37,443 i18n checks).
@@ -127,29 +127,32 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 - [x] Make the offer singular and true. The hero says "Probar en el navegador" and opens the working
       web app, the status chips name the web app as available now, the stores stay upcoming, and the
-      closing band is the store waitlist. Implemented branch-only in CTA-1; no commit yet. Evidence:
+      closing band is the store waitlist. Implemented branch-only in commit `d110662`. Evidence:
       `odd/tasks/cta-offer.md`; `npm run verify` passed (40,137 copy checks, 1,592 pages,
       40,617 i18n checks).
 - [x] Article CTA already says "Abrir la app" in the deployed baseline (`188ace6`,
       `src/layouts/ArticleLayout.astro`). CTA-1 aligned the English label to "Open the app" and added
-      the shared trust line under the article-end actions; no commit yet. Evidence:
+      the shared trust line under the article-end actions in commit `d110662`. Evidence:
       `odd/tasks/cta-offer.md`.
 - [x] Add a trust line by every app CTA: "Sin cuenta · Gratis · Tus datos en tu teléfono" (all true),
-      shared from one i18n value and absent from the store waitlist. Implemented branch-only in CTA-1;
-      no commit yet. The same `npm run verify` run above covers it.
-- [ ] Add a chooser above the eleven tables: goal → routine → days, so the reader picks in ten seconds.
+      shared from one i18n value and absent from the store waitlist. Implemented branch-only in commit
+      `d110662`; the same `npm run verify` run above covers it.
+- [ ] **Blocked by unclear scope:** add a chooser above “the eleven tables” (goal → routine → days).
+      The current landing has no eleven tables; the item predates the current layout. Needs an owner
+      clarification before implementation; do not invent a table set.
 
 ### Phase 4 — Copy and content quality
 
 - [x] Grow the 3 calculators to 800+ words: definition, formula, worked example, comparison table,
-      4–6 FAQs. Implemented on `feat/article-structured-data`; pending delivery. The six pages now run
-      821–924 prose words and `check:i18n` enforces the floor. Evidence: `odd/tasks/calculator-depth.md`.
+      4–6 FAQs. Implemented on `feat/article-structured-data` as commit `ed50ffa`; pending delivery.
+      The six pages now run 821–924 prose words and `check:i18n` enforces the floor. Evidence:
+      `odd/tasks/calculator-depth.md`.
 - [x] Normalise the article to `tú` (it mixes 8 vosotros forms with 17 tú forms), fix the three
       broken sentences, the orphan footnote asterisks and "el sitio indicado". **Done for the 46
       pages; `check:copy` enforces it.**
 - [x] Add one link from each calculator to its matching guide and one from the guide to each calculator.
       Both directions are present on `feat/article-structured-data` and branch-only, pending delivery:
-      calculator→guide from CD-1 and guide→calculator from CGR-1. Evidence:
+      calculator→guide from CD-1 (`ed50ffa`) and guide→calculator from CGR-1 (`4c3e8b8`). Evidence:
       `odd/tasks/calculator-guide-links.md`.
 
 ### Phase 5 — Images
@@ -183,9 +186,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
   independent of publishing that content and does not change the page chrome.
 - [x] Generate one bilingual article manifest from the frontmatter `alternate` and consume it in
       `astro.config.mjs` and `scripts/check-i18n.mjs`; removed the manual `ROUTE_PAIRS` / `PAGES` /
-      `ROUTES` duplication. Branch-only and pending delivery. Evidence: `src/data/article-pairs.json`
-      holds 787 pairs; `npm run verify` passed 40,684/40,684 i18n checks with 1,592 pages and 1,588
-      sitemap URLs, and `check:routes` rejects a missing or stale manifest.
+      `ROUTES` duplication. Branch-only in commit `72d3b7b`; pending delivery. Evidence:
+      `src/data/article-pairs.json` holds 787 pairs; `npm run verify` passed 40,684/40,684 i18n checks
+      with 1,592 pages and 1,588 sitemap URLs, and `check:routes` rejects a missing or stale manifest.
 - [x] Derive guide navigation counts and links from the article collection; the hub is live and
       `GUIDES_ENABLED` has been removed. Evidence: `src/lib/guides-nav.ts` and
       `odd/tasks/header-search-session.md`.
@@ -671,13 +674,16 @@ to inform any further scaling rather than assuming indexation.
 2. Optional memory context: Engram project `webgymlab`.
 3. `npm install` if `node_modules` is missing → `npm run dev` to preview.
 4. The content library (787 bilingual pages), guides hub, header and search are deployed
-   (`odd/tasks/header-search-session.md`). The latest article schema, visible breadcrumb and
-   RelatedGuides commits are branch-only and pending delivery; do not describe them as live.
-   `llms.txt` is also branch-only and pending delivery. After delivering that work, next open planned
-   items include the current Search Console review and the remaining Phase 2 legacy-URL migration.
-   Owner-gated actions remain subject to owner authorization.
-5. Pick the first unchecked item above; follow repo conventions (work-unit commits, no AI attribution).
-6. Verify with `npm run build` **then** `npm run check:i18n`.
+   (`odd/tasks/header-search-session.md`). The current `feat/article-structured-data` branch contains
+   the article schema, visible breadcrumbs, RelatedGuides, `llms.txt`, CTA clarity, calculator depth,
+   route manifest, design tokens/CSS extraction and overflow recheck; **none of it is deployed**.
+   Do not describe it as live.
+5. Resolve a blocker before picking its item. Remaining open work is owner/external:
+   Legal data and controller identity; live Search Console review; app Fase 146 vectors for new
+   calculators; legacy-URL/domain mapping; the chooser scope; and the optional calculator chrome,
+   page-level-style gate and RelatedGuides editorial override. Owner-gated actions remain subject to
+   owner authorization.
+6. Verify with `npm run verify` (`check:copy`, `check:routes`, `check:design`, build, `check:i18n`).
 
 ## Useful commands
 
