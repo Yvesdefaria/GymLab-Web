@@ -147,9 +147,10 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 - [x] Normalise the article to `tú` (it mixes 8 vosotros forms with 17 tú forms), fix the three
       broken sentences, the orphan footnote asterisks and "el sitio indicado". **Done for the 46
       pages; `check:copy` enforces it.**
-- [ ] Add one link from each calculator to its matching guide and one from the guide to each calculator.
-      The calculator→guide half ships in the same branch-only change; the reverse guide→calculator half
-      is still pending.
+- [x] Add one link from each calculator to its matching guide and one from the guide to each calculator.
+      Both directions are present on `feat/article-structured-data` and branch-only, pending delivery:
+      calculator→guide from CD-1 and guide→calculator from CGR-1. Evidence:
+      `odd/tasks/calculator-guide-links.md`.
 
 ### Phase 5 — Images
 

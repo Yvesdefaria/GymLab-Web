@@ -26,7 +26,7 @@ That is why daily weight works as data, not as a verdict. The trend over three o
 
 ## What to measure instead
 
-The waist is the best home indicator of abdominal fat. Measure with the tape at the navel, without pulling tight, at the end of a normal exhale. Always at the same time, ideally in the morning before eating.
+The waist is the best home indicator of abdominal fat. Measure with the tape at the navel, without pulling tight, at the end of a normal exhale. Always at the same time, ideally in the morning before eating. The [BMI calculator](/en/bmi-calculator/) gives a quick reference, though BMI does not tell fat from muscle.
 
 Photos every four weeks, with the same light, the same posture and the same distance, show changes the scale hides. Clothes that fit differently count too, and so does strength: if weight holds but more kilos move on the same lifts, the process is working.
 

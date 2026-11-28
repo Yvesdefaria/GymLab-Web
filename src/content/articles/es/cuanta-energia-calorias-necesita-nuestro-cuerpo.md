@@ -69,7 +69,7 @@ El tercero es el NEAT, que no aparece en ninguna fórmula y puede mover cientos 
 
 ## Cómo usar la estimación sin obsesionarte
 
-Toma la cifra calculada como hipótesis y compruébala con datos propios. Pésate en las mismas condiciones tres o cuatro veces por semana y anota la media semanal. Si la media no se mueve en dos o tres semanas, ajusta la ingesta entre 200 y 300 calorías, no más.
+Toma la cifra de la [calculadora de calorías](/es/calcular-calorias/) como hipótesis y compruébala con datos propios. Pésate en las mismas condiciones tres o cuatro veces por semana y anota la media semanal. Si la media no se mueve en dos o tres semanas, ajusta la ingesta entre 200 y 300 calorías, no más.
 
 La guía del [cálculo calórico de mantenimiento](/es/calculo-calorico-mantenimiento/) desarrolla esa ecuación y la del [cálculo para masa muscular](/es/calculo-calorias-masa-muscular/) aplica el mismo marco a un superávit. Para perder grasa, la guía del [déficit calórico](/es/deficit-calorico-clave-para-perder-peso/) ordena el descenso sin pasar hambre.
 

@@ -69,7 +69,7 @@ The third is NEAT, which appears in no formula and can move hundreds of calories
 
 ## Using the estimate without obsessing
 
-Treat the calculated figure as a hypothesis and test it with your own data. Weigh yourself under the same conditions three or four times a week and track the weekly average. If the average has not moved in two or three weeks, adjust intake by 200 to 300 calories, no more.
+Treat the figure from the [calorie calculator](/en/calorie-calculator/) as a hypothesis and test it with your own data. Weigh yourself under the same conditions three or four times a week and track the weekly average. If the average has not moved in two or three weeks, adjust intake by 200 to 300 calories, no more.
 
 The guide to [maintenance calories](/en/maintenance-calories/) works through that equation, and the one to [calories for muscle gain](/en/calories-for-muscle-gain/) applies the same frame to a surplus. To lose fat, the guide to the [calorie deficit](/en/calorie-deficit-for-weight-loss/) orders the descent without going hungry.
 

@@ -3712,6 +3712,26 @@ const CALC_ROUTES = [
   { id: 'calories', es: '/calcular-calorias', en: '/calorie-calculator' },
 ];
 
+// The calculator pair only works both ways: each guide must open its calculator.
+const GUIDE_CALC_LINKS = [
+  { guide: '/es/repeticion-maxima/', href: '/es/calculadora-1rm/' },
+  { guide: '/en/calculate-one-rep-max/', href: '/en/one-rep-max-calculator/' },
+  { guide: '/es/cuanta-energia-calorias-necesita-nuestro-cuerpo/', href: '/es/calcular-calorias/' },
+  { guide: '/en/daily-energy-needs/', href: '/en/calorie-calculator/' },
+  { guide: '/es/quieres-perder-grasa-no-solo-perder-peso/', href: '/es/calculadora-imc/' },
+  { guide: '/en/lose-fat-not-weight/', href: '/en/bmi-calculator/' },
+];
+
+for (const { guide, href } of GUIDE_CALC_LINKS) {
+  const html = readFileSync(fileFor(guide), 'utf8');
+  // The Explore panel already links every calculator on every page, so only the
+  // article body counts as the guide's own link.
+  const bodyStart = html.indexOf('class="article-body"');
+  const bodyEnd = html.indexOf('class="article-end"', bodyStart);
+  const body = bodyStart === -1 || bodyEnd === -1 ? '' : html.slice(bodyStart, bodyEnd);
+  check(`links ${guide} → ${href}`, body.includes(`href="${href}"`), `expected href="${href}" in the article body`);
+}
+
 for (const landing of LANDINGS) {
   const html = readFileSync(fileFor(landing.path), 'utf8');
   const lang = landing.path.startsWith('/en/') ? 'en' : 'es';

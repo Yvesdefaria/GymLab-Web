@@ -26,7 +26,7 @@ Por eso el peso diario sirve como dato, no como veredicto. La tendencia de tres 
 
 ## Qué medir en su lugar
 
-La cintura es el mejor indicador casero de grasa abdominal. Se mide con la cinta a la altura del ombligo, sin apretar, al final de una exhalación normal. Siempre a la misma hora, mejor por la mañana y antes de comer.
+La cintura es el mejor indicador casero de grasa abdominal. Se mide con la cinta a la altura del ombligo, sin apretar, al final de una exhalación normal. Siempre a la misma hora, mejor por la mañana y antes de comer. La [calculadora de IMC](/es/calculadora-imc/) da una referencia rápida, aunque el IMC no distingue grasa de músculo.
 
 Las fotos cada cuatro semanas con la misma luz, la misma postura y la misma distancia muestran cambios que la báscula esconde. También cuentan la ropa que queda distinta y la fuerza: si el peso se mantiene pero se mueven más kilos en los mismos ejercicios, el proceso va bien.
 
