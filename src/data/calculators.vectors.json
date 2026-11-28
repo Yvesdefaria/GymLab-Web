@@ -1,0 +1,704 @@
+{
+  "source": {
+    "repo": "ProyectoGymLab/gymlab-app",
+    "commit": "d32e7497",
+    "readAt": "2026-11-28",
+    "note": "Copied verbatim read-only from src/domain/calculators; the app repo was not modified. Vectors are authored in the web repo because calculators.vectors.json does not exist in the app."
+  },
+  "calculators": {
+    "oneRepMax": [
+      {
+        "fn": "calcEpleyOneRepMax",
+        "args": [
+          100,
+          5
+        ],
+        "expect": 116.5
+      },
+      {
+        "fn": "calcBrzyckiOneRepMax",
+        "args": [
+          100,
+          5
+        ],
+        "expect": 112.5
+      },
+      {
+        "fn": "calcEpleyOneRepMax",
+        "args": [
+          100,
+          10
+        ],
+        "expect": 133.5
+      },
+      {
+        "fn": "calcBrzyckiOneRepMax",
+        "args": [
+          100,
+          10
+        ],
+        "expect": 133.3
+      },
+      {
+        "fn": "calcEpleyOneRepMax",
+        "args": [
+          100,
+          40
+        ],
+        "expect": 233.5
+      },
+      {
+        "fn": "calcEpleyOneRepMax",
+        "args": [
+          0,
+          5
+        ],
+        "expect": 0
+      },
+      {
+        "fn": "oneRepMaxLabel",
+        "args": [
+          100,
+          5
+        ],
+        "expect": {
+          "epley": 116.5,
+          "brzycki": 112.5,
+          "diferenciaKg": -4
+        }
+      },
+      {
+        "fn": "compareOneRepMax",
+        "args": [
+          100,
+          112.5
+        ],
+        "expect": {
+          "superado": true,
+          "diferenciaKg": 12.5
+        }
+      },
+      {
+        "fn": "compareOneRepMax",
+        "args": [
+          0,
+          90
+        ],
+        "expect": {
+          "superado": false,
+          "diferenciaKg": 90
+        }
+      }
+    ],
+    "imc": [
+      {
+        "fn": "calcIMC",
+        "args": [
+          80,
+          180
+        ],
+        "expect": 24.7
+      },
+      {
+        "fn": "calcIMC",
+        "args": [
+          50,
+          170
+        ],
+        "expect": 17.3
+      },
+      {
+        "fn": "calcIMC",
+        "args": [
+          100,
+          170
+        ],
+        "expect": 34.6
+      },
+      {
+        "fn": "calcIMC",
+        "args": [
+          0,
+          180
+        ],
+        "expect": 0
+      },
+      {
+        "fn": "getIMCCategory",
+        "args": [
+          17.3
+        ],
+        "expect": "bajo_peso"
+      },
+      {
+        "fn": "getIMCCategory",
+        "args": [
+          22
+        ],
+        "expect": "normal"
+      },
+      {
+        "fn": "getIMCCategory",
+        "args": [
+          27
+        ],
+        "expect": "sobrepeso"
+      },
+      {
+        "fn": "getIMCCategory",
+        "args": [
+          34.6
+        ],
+        "expect": "obesidad"
+      }
+    ],
+    "tdee": [
+      {
+        "fn": "calcBMR",
+        "args": [
+          80,
+          180,
+          30,
+          "hombre"
+        ],
+        "expect": 1780
+      },
+      {
+        "fn": "calcTDEE",
+        "args": [
+          80,
+          180,
+          30,
+          "hombre",
+          "moderado"
+        ],
+        "expect": 2759
+      },
+      {
+        "fn": "calcTDEE",
+        "args": [
+          60,
+          165,
+          30,
+          "mujer",
+          "sedentario"
+        ],
+        "expect": 1584
+      },
+      {
+        "fn": "caloriasDeficit",
+        "args": [
+          2759
+        ],
+        "expect": 2259
+      },
+      {
+        "fn": "caloriasDeficit",
+        "args": [
+          0
+        ],
+        "expect": 0
+      },
+      {
+        "fn": "calcTDEERange",
+        "args": [
+          80,
+          180,
+          30,
+          "hombre",
+          "moderado"
+        ],
+        "expect": {
+          "bmr": 1780,
+          "tdee": 2759,
+          "deficit": 2259,
+          "superavit": 3173
+        }
+      }
+    ],
+    "macros": [
+      {
+        "fn": "calcMacros",
+        "args": [
+          80,
+          180,
+          30,
+          "hombre",
+          "moderado",
+          "volumen"
+        ],
+        "expect": {
+          "calorias": 3035,
+          "proteina": 144,
+          "grasas": 64,
+          "carbohidratos": 471
+        }
+      },
+      {
+        "fn": "calcMacros",
+        "args": [
+          80,
+          180,
+          30,
+          "hombre",
+          "moderado",
+          "definicion"
+        ],
+        "expect": {
+          "calorias": 2259,
+          "proteina": 176,
+          "grasas": 64,
+          "carbohidratos": 245
+        }
+      },
+      {
+        "fn": "calcMacros",
+        "args": [
+          80,
+          180,
+          30,
+          "hombre",
+          "moderado",
+          "mantenimiento"
+        ],
+        "expect": {
+          "calorias": 2759,
+          "proteina": 144,
+          "grasas": 64,
+          "carbohidratos": 402
+        }
+      },
+      {
+        "fn": "calcMacros",
+        "args": [
+          0,
+          180,
+          30,
+          "hombre",
+          "moderado",
+          "volumen"
+        ],
+        "expect": {
+          "calorias": 0,
+          "proteina": 0,
+          "grasas": 0,
+          "carbohidratos": 0
+        }
+      }
+    ],
+    "navy": [
+      {
+        "fn": "calcNavyMen",
+        "args": [
+          180,
+          40,
+          90
+        ],
+        "expect": 11.959958740835077
+      },
+      {
+        "fn": "calcNavyWomen",
+        "args": [
+          165,
+          32,
+          70,
+          95
+        ],
+        "expect": 2.194927019477518
+      },
+      {
+        "fn": "calcNavy",
+        "args": [
+          {
+            "sex": "hombre",
+            "heightCm": 180,
+            "neckCm": 40,
+            "waistCm": 90
+          },
+          80
+        ],
+        "expect": {
+          "bodyFatPct": 12,
+          "leanMassKg": 70.4,
+          "fatMassKg": 9.6,
+          "classification": "athletic"
+        }
+      },
+      {
+        "fn": "calcNavy",
+        "args": [
+          {
+            "sex": "mujer",
+            "heightCm": 165,
+            "neckCm": 32,
+            "waistCm": 70,
+            "hipCm": 95
+          },
+          60
+        ],
+        "expect": {
+          "bodyFatPct": 2.2,
+          "leanMassKg": 58.7,
+          "fatMassKg": 1.3,
+          "classification": "essential"
+        }
+      },
+      {
+        "fn": "classifyNavy",
+        "args": [
+          12,
+          "hombre"
+        ],
+        "expect": "athletic"
+      },
+      {
+        "fn": "classifyNavy",
+        "args": [
+          30,
+          "mujer"
+        ],
+        "expect": "average"
+      }
+    ],
+    "bodyComposition": [
+      {
+        "fn": "jacksonPollockDensity",
+        "args": [
+          {
+            "sites": {
+              "pectoral": 10,
+              "abdominal": 20,
+              "muslo": 15
+            },
+            "sex": "male",
+            "age": 30
+          },
+          "3"
+        ],
+        "expect": 1.0677
+      },
+      {
+        "fn": "jacksonPollockDensity",
+        "args": [
+          {
+            "sites": {
+              "pectoral": 10,
+              "abdominal": 20,
+              "muslo": 15
+            },
+            "sex": "male",
+            "age": 30
+          },
+          "7"
+        ],
+        "expect": null
+      },
+      {
+        "fn": "densityToBodyFatPct",
+        "args": [
+          1.05
+        ],
+        "expect": 21.4
+      },
+      {
+        "fn": "calcJacksonPollock",
+        "args": [
+          {
+            "sites": {
+              "pectoral": 10,
+              "abdominal": 20
+            },
+            "sex": "male",
+            "age": 30
+          },
+          "3"
+        ],
+        "expect": {
+          "bodyDensity": null,
+          "bodyFatPct": null,
+          "missingSites": [
+            "muslo"
+          ]
+        }
+      },
+      {
+        "fn": "bodyFatCategory",
+        "args": [
+          10,
+          "male"
+        ],
+        "expect": "atleta"
+      },
+      {
+        "fn": "bodyFatCategory",
+        "args": [
+          20,
+          "female"
+        ],
+        "expect": "atleta"
+      },
+      {
+        "fn": "calcFatMass",
+        "args": [
+          80,
+          20
+        ],
+        "expect": 16
+      },
+      {
+        "fn": "calcFatFreeMass",
+        "args": [
+          80,
+          20
+        ],
+        "expect": 64
+      },
+      {
+        "fn": "calcWhtr",
+        "args": [
+          90,
+          180
+        ],
+        "expect": 0.5
+      },
+      {
+        "fn": "whtrCategory",
+        "args": [
+          0.55
+        ],
+        "expect": "riesgo_aumentado"
+      },
+      {
+        "fn": "calcWhr",
+        "args": [
+          90,
+          100
+        ],
+        "expect": 0.9
+      },
+      {
+        "fn": "whrCategory",
+        "args": [
+          0.95,
+          "male"
+        ],
+        "expect": "moderado"
+      },
+      {
+        "fn": "calcSymmetryPct",
+        "args": [
+          40,
+          42
+        ],
+        "expect": 4.9
+      },
+      {
+        "fn": "estimateBoneMass",
+        "args": [
+          80,
+          180
+        ],
+        "expect": 39.7
+      },
+      {
+        "fn": "estimateMuscleMass",
+        "args": [
+          64,
+          12
+        ],
+        "expect": 52
+      }
+    ],
+    "water": [
+      {
+        "fn": "calcDailyWater",
+        "args": [
+          80,
+          0
+        ],
+        "expect": 2.4
+      },
+      {
+        "fn": "calcDailyWater",
+        "args": [
+          80,
+          60
+        ],
+        "expect": 3
+      },
+      {
+        "fn": "calcDailyWater",
+        "args": [
+          0,
+          60
+        ],
+        "expect": 0
+      },
+      {
+        "fn": "calcVasosAgua",
+        "args": [
+          2.4,
+          0.25
+        ],
+        "expect": 10
+      },
+      {
+        "fn": "calcVasosAgua",
+        "args": [
+          0,
+          0.25
+        ],
+        "expect": 0
+      }
+    ],
+    "plates": [
+      {
+        "fn": "platesForWeight",
+        "args": [
+          60,
+          20
+        ],
+        "expect": {
+          "barKg": 20,
+          "perSide": [
+            20
+          ],
+          "totalLoaded": 60,
+          "exact": true,
+          "missing": []
+        }
+      },
+      {
+        "fn": "platesForWeight",
+        "args": [
+          100,
+          20
+        ],
+        "expect": {
+          "barKg": 20,
+          "perSide": [
+            25,
+            15
+          ],
+          "totalLoaded": 100,
+          "exact": true,
+          "missing": []
+        }
+      },
+      {
+        "fn": "platesForWeight",
+        "args": [
+          1000000000000000,
+          20
+        ],
+        "expect": {
+          "barKg": 20,
+          "perSide": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            25,
+            15
+          ],
+          "totalLoaded": 1000,
+          "exact": true,
+          "missing": []
+        }
+      },
+      {
+        "fn": "platesForWeight",
+        "args": [
+          -100,
+          20
+        ],
+        "expect": {
+          "barKg": 20,
+          "perSide": [],
+          "totalLoaded": 20,
+          "exact": false,
+          "missing": []
+        }
+      },
+      {
+        "fn": "platesForWeight",
+        "args": [
+          60,
+          20,
+          [
+            25,
+            20,
+            15,
+            10,
+            5,
+            2.5,
+            1.25
+          ],
+          {
+            "20": 1
+          }
+        ],
+        "expect": {
+          "barKg": 20,
+          "perSide": [
+            20
+          ],
+          "totalLoaded": 60,
+          "exact": true,
+          "missing": []
+        }
+      }
+    ],
+    "converter": [
+      {
+        "fn": "kgToLb",
+        "args": [
+          100
+        ],
+        "expect": 220.5
+      },
+      {
+        "fn": "lbToKg",
+        "args": [
+          220.5
+        ],
+        "expect": 100
+      },
+      {
+        "fn": "kgToLb",
+        "args": [
+          0
+        ],
+        "expect": 0
+      },
+      {
+        "fn": "roundToNearestPlate",
+        "args": [
+          62.4
+        ],
+        "expect": 62.5
+      },
+      {
+        "fn": "roundToNearestPlate",
+        "args": [
+          0
+        ],
+        "expect": 0
+      }
+    ]
+  }
+}
