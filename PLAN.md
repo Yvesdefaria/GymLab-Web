@@ -192,8 +192,10 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 - [x] Derive guide navigation counts and links from the article collection; the hub is live and
       `GUIDES_ENABLED` has been removed. Evidence: `src/lib/guides-nav.ts` and
       `odd/tasks/header-search-session.md`.
-- [ ] Optional: extract shared calculator chrome/styles for the 3 calculator pages; keep the math in
-      `src/lib/calculators.ts`; do not build a universal page component.
+- [x] Optional: extract shared calculator chrome/styles for the 3 calculator pages; keep the math in
+      `src/lib/calculators.ts`; do not build a universal page component. Done: the chrome now lives
+      in `src/styles/calculator.css`, imported by all nine calculator pages; the fold removed 806
+      duplicated lines. Evidence: commit `e196149`, `odd/tasks/design-coupling.md` DC-5.
 - [ ] Keep the composition: `BaseLayout` → Header/Footer; `ArticleLayout`/`LegalLayout` →
       `BaseLayout`; no page-level chrome. Header/Footer changes remain one-file changes.
 - **Trap:** a template defect multiplies across bulk content; the pilot and hub are historical
@@ -267,10 +269,12 @@ change.
 - [x] Add a gate that fails on a literal colour outside `@theme`: `scripts/check-design.mjs`, wired as
       `npm run check:design` inside `npm run verify` before the build. It scans `src/**/*.astro` for
       hex colours and fails with `file:line`; only the `BaseLayout` `theme-color` meta is allowed.
-- [ ] Extend the design gate to page-level `<style>` blocks outside the allowed files, so the coupling
-      cannot creep back between redesigns.
-- [ ] Fold the three calculator pages onto the shared chrome scoped in Phase 7; do not build a
-      universal page component.
+- [x] Extend the design gate to page-level `<style>` blocks outside the allowed files, so the coupling
+      cannot creep back between redesigns. `404.astro` and `[lang]/guias.astro` stay allowlisted until
+      their own pass; every other page fails. Evidence: commit `e196149`.
+- [x] Fold the three calculator pages onto the shared chrome scoped in Phase 7; do not build a
+      universal page component. Evidence: commit `e196149`; computed-style probe at 360 and 1280
+      before/after.
 - **Acceptance for the phase:** a palette swap is one file, a typography swap is one file, and an
   article redesign is `ArticleLayout` plus `article.css`. **Proved:** at 1280, a temporary `:root`
   override changed the h1 font and accent colour on three pages (one per block) without editing

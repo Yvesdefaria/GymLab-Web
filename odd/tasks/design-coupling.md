@@ -48,6 +48,7 @@ The design tokens are the palette source of truth, but components still carry li
 
 - [x] **DC-1** — Document the coupling inventory, tokenize every literal colour except the meta exception, and enforce the gate.
 - [x] **DC-2** — Move the article chrome to `src/styles/article.css`, strip the `:global(...)` wrappers and extend the design gate.
+- [x] **DC-5** — Fold the three calculator pages onto the shared `src/styles/calculator.css` and reject page-level `<style>` blocks outside the two documented exceptions.
 
 ## Acceptance criteria
 
@@ -248,8 +249,21 @@ A content migration is required when:
   `/es/agua-hidratacion-deporte/`. No content or component file was edited; overflow stayed 0 at 1280.
   This is the three-page, token-only proof for palette and typography.
 
+## DC-5 — Calculator chrome fold
+
+- Replace the three inline `<style>` blocks (`calculadora-1rm`, `calculadora-imc`,
+  `calcular-calorias`, 806 lines) with one import of `src/styles/calculator.css`, the file the six
+  Phase 9 pages already use.
+- `check:design` now fails when any `.astro` under `src/pages/` carries a `<style>` block, with
+  `404.astro` and `[lang]/guias.astro` as the only allowlisted exceptions until a separate pass.
+- No visual change proof: computed styles and bounding rects for 37 selectors at 360 and 1280 on the
+  three pages, before and after. The only differences are the intended ones: inputs gain
+  `min-width: 0` (the overflow fix the Phase 9 pages needed) and the calories page's `<select>`
+  moves from the 16 px browser default to the same 1.25rem as its inputs.
+- `npm run verify` green: 40,137 copy, 44 Astro files, 63 vectors, 1,604 pages, 41,350 i18n checks.
+
 ## Next step
 
-DC-1, DC-2 and DC-3 are implemented and verified on `feat/article-structured-data`; all are
-branch-only and pending delivery. The content → layout contract is written above; the calculator
-chrome fold remains optional/deferred.
+DC-1, DC-2, DC-3 and DC-5 are implemented and verified on `feat/article-structured-data`; all are
+branch-only and pending delivery. The content → layout contract is written above. The remaining
+optional item is the `related: []` editorial override for RelatedGuides.
