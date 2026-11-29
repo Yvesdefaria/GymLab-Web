@@ -30,6 +30,8 @@ const PAGES = [
   ['en', '/en/navy-body-fat-calculator/'],
   ['es', '/es/composicion-corporal/'],
   ['en', '/en/body-composition-calculator/'],
+  ['es', '/es/calculadora-discos/'],
+  ['en', '/en/plate-calculator/'],
   ['es', '/es/guias/'],
   ['en', '/en/guides/'],
   ...ARTICLE_PAIRS.flatMap(([es, en]) => [
@@ -53,6 +55,7 @@ const ROUTES = {
   macros: { es: '/calculadora-macros', en: '/macro-calculator' },
   navy: { es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
   bodyComp: { es: '/composicion-corporal', en: '/body-composition-calculator' },
+  plates: { es: '/calculadora-discos', en: '/plate-calculator' },
   guides: { es: '/guias', en: '/guides' },
   ...Object.fromEntries(
     ARTICLE_PAIRS.map(([es, en]) => [`article:${es.slice(1)}`, { es, en }]),
@@ -268,6 +271,7 @@ if (!existsSync(llmsFile)) {
     '/es/calculadora-macros/',
     '/es/calculadora-grasa-navy/',
     '/es/composicion-corporal/',
+    '/es/calculadora-discos/',
     '/en/bmi-calculator/',
     '/en/one-rep-max-calculator/',
     '/en/calorie-calculator/',
@@ -275,6 +279,7 @@ if (!existsSync(llmsFile)) {
     '/en/macro-calculator/',
     '/en/navy-body-fat-calculator/',
     '/en/body-composition-calculator/',
+    '/en/plate-calculator/',
     '/es/privacidad/',
     '/es/terminos/',
     '/en/privacidad/',
@@ -516,6 +521,16 @@ const CALC_PAGES = [
     term: 'waist',
     guide: '/en/diseases-from-excess-fat/',
   },
+  {
+    path: '/es/calculadora-discos/',
+    term: 'discos',
+    guide: '/es/fuerza-3x2-6-semanas/',
+  },
+  {
+    path: '/en/plate-calculator/',
+    term: 'plates',
+    guide: '/en/six-week-strength-ramp/',
+  },
 ];
 
 for (const { path, term, guide } of CALC_PAGES) {
@@ -640,6 +655,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
   'macros',
   'navy',
   'bodyComp',
+  'plates',
   'guides',
 ]);
 
@@ -783,6 +799,7 @@ const CALC_ROUTES = [
   { id: 'macros', es: '/calculadora-macros', en: '/macro-calculator' },
   { id: 'navy', es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
   { id: 'bodyComp', es: '/composicion-corporal', en: '/body-composition-calculator' },
+  { id: 'plates', es: '/calculadora-discos', en: '/plate-calculator' },
 ];
 
 // The calculator pair only works both ways: each guide must open its calculator.

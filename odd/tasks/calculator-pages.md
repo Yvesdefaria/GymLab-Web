@@ -41,8 +41,8 @@ navigation and gate coverage.
 | --- | --- | --- | --- | --- |
 | MACROS-1 | S1–S6 | inline | done | commit `2fd5f8e`; runtime 40/40 |
 | NAVY-1 | S1–S6 | inline | done | commit `bde77f8`; runtime 48/48 |
-| COMP-1 | S1–S6 | inline | done | commit below; runtime 56/56 |
-| PLATES-1 | S1–S6 | inline | pending | — |
+| COMP-1 | S1–S6 | inline | done | commit `2096a71`; runtime 56/56 |
+| PLATES-1 | S1–S6 | inline | done | commit below; runtime 48/48 |
 | CONVERTER-1 | S1–S6 | inline | pending | — |
 
 ## Log
@@ -64,3 +64,6 @@ navigation and gate coverage.
   Jackson-Pollock skinfolds, because calipers are not a web input. Seed 180/90/100 reads 0.50
   healthy and 0.90 moderate; 110/105 reads 0.61 and 1.05, both high. Verification: 41,112 i18n
   checks, 1,600 pages, runtime 56/56 at 360 and 1280.
+- PLATES-1: target weight and bar only; the inventory variant stays out because it needs seven pair
+  inputs and the page contract is a quick load split. Seed 100/20 reads 25 + 15 per side and an
+  exact 100 kg; 100.1 kg reports 0.1 kg short. Runtime 48/48; 1,602 pages, 41,229 i18n checks.

@@ -1,0 +1,285 @@
+---
+// Plate calculator, rendered once per locale. The same numbers render on the
+// server and the bundled script recomputes them on input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '../../i18n';
+import { DEFAULT_BAR_KG, platesForWeight } from '../../lib/app-calculators/plates.ts';
+import { breadcrumbList, organization, webApplication, webSite } from '../../lib/schema';
+import '../../styles/calculator.css';
+
+export function getStaticPaths() {
+  // The English page lives at its own slug in `src/pages/en/`.
+  return [{ params: { lang: 'es' } }];
+}
+
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+const c = t.calc.plates;
+
+const GUIDE_SLUG = { es: 'fuerza-3x2-6-semanas', en: 'six-week-strength-ramp' };
+
+// Seed values, so the page answers something before the visitor types.
+const SEED_WEIGHT = 100;
+const SEED_BAR = DEFAULT_BAR_KG;
+
+const seed = platesForWeight(SEED_WEIGHT, SEED_BAR);
+const fmt = (value: number): string => value.toLocaleString(lang, { maximumFractionDigits: 2 });
+const sideLabel = (plates: number[]): string =>
+  plates.length === 0 ? c.result.none : plates.map(fmt).join(' + ');
+const seedStatus = seed.exact
+  ? c.result.exact
+  : `${c.result.missingPrefix} ${fmt(Math.round((SEED_WEIGHT - seed.totalLoaded) * 100) / 100)} ${c.result.unitKg}`;
+---
+
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      webSite(lang),
+      webApplication(lang, calcPath(lang, 'plates'), c.title, c.meta.description),
+      breadcrumbList(lang, calcPath(lang, 'plates'), c.title),
+    ]}
+  />
+  <section class="floor-section calc-page" aria-labelledby="calc-title">
+    <div class="frame">
+      <header class="section-frame">
+        <div class="section-frame__rule">
+          <span class="section-frame__label">{c.label}</span>
+          <span class="section-frame__meta">kg</span>
+        </div>
+        <h1 id="calc-title">{c.title}</h1>
+        <p class="calc-page__sub">{c.sub}</p>
+      </header>
+
+      <div class="calc-page__grid">
+        <form class="calc-form" id="plates-form" novalidate>
+          <fieldset>
+            <legend>{c.form.legend}</legend>
+
+            <label for="plates-weight">{c.form.weight}</label>
+            <div class="calc-form__field">
+              <input
+                id="plates-weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WEIGHT}
+                aria-describedby="plates-weight-hint"
+              />
+              <span class="calc-form__unit">{c.form.weightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="plates-weight-hint">{c.form.weightHint}</p>
+
+            <label for="plates-bar">{c.form.bar}</label>
+            <div class="calc-form__field">
+              <input
+                id="plates-bar"
+                name="bar"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_BAR}
+                aria-describedby="plates-bar-hint"
+              />
+              <span class="calc-form__unit">{c.form.barUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="plates-bar-hint">{c.form.barHint}</p>
+          </fieldset>
+        </form>
+
+        <aside class="calc-result" aria-labelledby="plates-result-title">
+          <h2 id="plates-result-title">{c.result.legend}</h2>
+
+          <dl class="calc-result__list" aria-live="polite">
+            <div class="calc-result__row calc-result__row--lead">
+              <dt>{c.result.perSide}</dt>
+              <dd><output id="plates-side" data-none={c.result.none}>{sideLabel(seed.perSide)}</output></dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.total}</dt>
+              <dd>
+                <output id="plates-total">{fmt(seed.totalLoaded)}</output>
+                {' '}{c.result.unitKg}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.status}</dt>
+              <dd>
+                <output
+                  id="plates-status"
+                  data-exact={c.result.exact}
+                  data-missing-prefix={c.result.missingPrefix}
+                  data-unit={c.result.unitKg}
+                >{seedStatus}</output>
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            class="calc-result__note"
+            id="plates-note"
+            role="status"
+            data-invalid={c.result.invalid}
+            hidden
+          ></p>
+        </aside>
+      </div>
+
+      <div class="calc-page__prose">
+        <section aria-labelledby="plates-definition" data-calc-section="definition">
+          <h2 id="plates-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
+        </section>
+
+        <section aria-labelledby="plates-formula" data-calc-section="formula">
+          <h2 id="plates-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="plates-example" data-calc-section="example">
+          <h2 id="plates-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="plates-comparison" data-calc-section="comparison">
+          <h2 id="plates-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="plates-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="plates-faq" data-calc-section="faqs">
+          <h2 id="plates-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="plates-limits" data-calc-section="limits">
+          <h2 id="plates-limits">{c.limits.title}</h2>
+          <ul>
+            {c.limits.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="calc-page__actions">
+        <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
+        <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
+      </div>
+
+      <nav class="calc-page__related" aria-label={t.calculators.label}>
+        {
+          CALC_ROUTE_IDS.map((id, index) =>
+            id === 'plates' ? null : (
+              <a href={localePath(lang, calcPath(lang, id))}>{t.calculators.items[index].title}</a>
+            ),
+          )
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { platesForWeight } from '../../lib/app-calculators/plates.ts';
+
+  const weightInput = document.querySelector('#plates-weight');
+  const barInput = document.querySelector('#plates-bar');
+  const sideOut = document.querySelector('#plates-side');
+  const totalOut = document.querySelector('#plates-total');
+  const statusOut = document.querySelector('#plates-status');
+  const note = document.querySelector('#plates-note');
+  const form = document.querySelector('#plates-form');
+
+  const locale = document.documentElement.lang || 'es';
+  const fmt = (value) => value.toLocaleString(locale, { maximumFractionDigits: 2 });
+  const invalid = note?.getAttribute('data-invalid') ?? '';
+  const exact = statusOut?.getAttribute('data-exact') ?? '';
+  const missingPrefix = statusOut?.getAttribute('data-missing-prefix') ?? '';
+  const unit = statusOut?.getAttribute('data-unit') ?? '';
+
+  const clear = () => {
+    for (const node of [sideOut, totalOut, statusOut]) {
+      if (node) node.textContent = '—';
+    }
+    if (note) {
+      note.textContent = invalid;
+      note.hidden = false;
+    }
+  };
+
+  const update = () => {
+    if (!weightInput || !barInput || !sideOut || !totalOut || !statusOut || !note) return;
+    const weight = Number(weightInput.value);
+    const bar = Number(barInput.value);
+
+    if (
+      !Number.isFinite(weight) ||
+      !Number.isFinite(bar) ||
+      weight <= 0 ||
+      bar < 0 ||
+      weight < bar
+    ) {
+      clear();
+      return;
+    }
+
+    const result = platesForWeight(weight, bar);
+    sideOut.textContent =
+      result.perSide.length === 0
+        ? sideOut.getAttribute('data-none') ?? ''
+        : result.perSide.map(fmt).join(' + ');
+    totalOut.textContent = fmt(result.totalLoaded);
+    const missing = Math.round((weight - result.totalLoaded) * 100) / 100;
+    statusOut.textContent = result.exact
+      ? exact
+      : `${missingPrefix} ${fmt(missing)} ${unit}`.trim();
+    note.textContent = '';
+    note.hidden = true;
+  };
+
+  weightInput?.addEventListener('input', update);
+  barInput?.addEventListener('input', update);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>

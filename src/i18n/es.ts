@@ -1217,6 +1217,134 @@ export const es = {
       cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
+    plates: {
+      meta: {
+        title: 'Calculadora de discos — GymLab',
+        description:
+          'Calcula qué discos poner en cada lado de la barra para llegar al peso objetivo. Elige el peso y la barra; el reparto sale al instante. Gratis y sin cuenta.',
+      },
+      label: 'Calculadora',
+      title: 'Calculadora de discos',
+      sub: 'Qué discos van en cada lado de la barra para llegar a tu peso objetivo, sin cuenta y sin conexión.',
+      form: {
+        legend: 'Tu carga',
+        weight: 'Peso objetivo',
+        weightUnit: 'kg',
+        weightHint: 'El peso total con barra, no el de cada lado.',
+        bar: 'Barra',
+        barUnit: 'kg',
+        barHint: 'La barra olímpica estándar pesa 20 kg.',
+      },
+      result: {
+        legend: 'Reparto por lado',
+        perSide: 'Discos por lado',
+        total: 'Peso total',
+        status: 'Estado',
+        exact: 'Carga exacta',
+        missingPrefix: 'Faltan',
+        none: 'Sin discos',
+        unitKg: 'kg',
+        invalid: 'El peso objetivo debe ser igual o mayor que el peso de la barra.',
+      },
+      definition: {
+        title: 'Qué calcula esta página',
+        body: [
+          'La calculadora reparte los discos que van en cada lado de la barra para llegar a un peso objetivo. Resta el peso de la barra, divide lo que queda entre dos y elige los discos del set estándar de mayor a menor: 25, 20, 15, 10, 5, 2,5 y 1,25 kg.',
+          'El reparto es el mismo que hace la app cuando no has declarado inventario: se toma siempre el disco más grande que aún quepa. Por eso el resultado no es una lista de todos los discos posibles, sino la combinación más corta con el set estándar. Para 100 kg con barra de 20, cada lado lleva 25 + 15.',
+          'La página también dice si la carga es exacta. Si el peso objetivo no se puede alcanzar con el set estándar —por ejemplo, 100,1 kg—, muestra el total real y los kilos que faltan. Saber que faltan 100 gramos evita cargar mal la barra y creer que el peso es otro.',
+        ],
+      },
+      guide: {
+        label: 'Plan de fuerza de seis semanas',
+        text: 'explica cómo subir cargas sesión a sesión sin quedarte corto ni pasarte.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'El cálculo tiene dos pasos. Primero, el peso que va a cada lado: (peso objetivo − peso de la barra) / 2. Segundo, el reparto: se elige el disco más grande que quepa, se resta y se repite con el resto. Para 100 kg y barra de 20, el lado es 40; caben 25 y quedan 15; caben 15 y quedan 0.',
+          'La calculadora redondea el total a medios kilos y no usa decimales más finos que 1,25 kg, el disco más pequeño del set estándar. Si el objetivo tiene más precisión, el resultado se queda en el disco más cercano por debajo y el estado indica cuánto falta.',
+        ],
+        expression:
+          'Discos por lado = (peso objetivo − barra) / 2 · Se elige el disco más grande que quepa y se repite con el resto',
+        variables: [
+          'peso objetivo: el total con barra, no el peso de un lado.',
+          'barra: 20 kg en una olímpica estándar; algunas salas usan 15 o 10.',
+          'set estándar: 25, 20, 15, 10, 5, 2,5 y 1,25 kg.',
+          'estado: exacto si la suma coincide; si no, muestra cuánto falta.',
+          'Comprobación: 100 kg con barra de 20 dan 25 + 15 por lado y un total de 100 kg.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'El ejemplo que aparece al abrir la página es 100 kg con barra de 20. El lado es (100 − 20) / 2 = 40 kg. El disco más grande que cabe es 25; quedan 15. El siguiente es 15; quedan 0. El reparto es 25 + 15 por lado y el total cargado, 100 kg exactos.',
+          'Con 102,5 kg el lado es 41,25. Cabe 25, quedan 16,25; cabe 15, quedan 1,25; cabe 1,25 y queda 0. La carga es exacta con 25 + 15 + 1,25. Con 105 kg el lado es 42,5 y el reparto 25 + 15 + 2,5.',
+          'Con 100,1 kg el lado es 40,05. Cabe 25, quedan 15,05; cabe 15, quedan 0,05, y ahí se acaba el set: el total cargado es 100 kg y el estado avisa de que faltan 0,1 kg. La barra no se puede cargar a cien gramos con discos de 1,25; la página lo dice en lugar de redondear a escondidas.',
+        ],
+      },
+      comparison: {
+        title: 'Set estándar, inventario y libras',
+        intro:
+          'Tres situaciones reales al cargar una barra. La calculadora resuelve la primera y avisa de las otras dos.',
+        head: ['Situación', 'Qué asume', 'Cuándo encaja', 'Dónde falla'],
+        rows: [
+          [
+            'Set estándar en kg',
+            'Tienes todos los discos de 25 a 1,25 kg.',
+            'Gimnasios comerciales y la mayoría de las barras olímpicas.',
+            'Si falta un disco, el reparto no se puede completar aunque el número sea correcto.',
+          ],
+          [
+            'Inventario propio',
+            'Solo hay ciertos pares de cada medida.',
+            'Salas pequeñas, garajes o equipos compartidos.',
+            'Necesita declarar el inventario; la app lo hace, esta página no.',
+          ],
+          [
+            'Discos en libras',
+            'El peso está en kilos y el set en kg.',
+            'Gimnasios con discos métricos.',
+            'Con discos en libras hay que convertir; 45 lb no es 20 kg.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿El peso objetivo incluye la barra?',
+            a: 'Sí. Escribe el peso total que quieres levantar, no lo que va en cada lado. La calculadora resta la barra y divide el resto entre dos. Si en tu gimnasio cuentan solo los discos, suma la barra antes de usar la página.',
+          },
+          {
+            q: '¿Cuánto pesa la barra?',
+            a: 'La barra olímpica estándar pesa 20 kg. Las barras de mujeres y algunas técnicas pesan 15 kg, y las de iniciación pueden rondar 10. Comprueba la tuya: dos barras del mismo largo pueden pesar distinto, y un error de 5 kg se nota en la serie.',
+          },
+          {
+            q: '¿Por qué el reparto no usa el disco más pequeño?',
+            a: 'Porque el reparto elige siempre el disco más grande que quepa. Con 100 kg exactos no hace falta el de 1,25: 25 + 15 ya llega. El disco pequeño aparece cuando el resto lo pide, como en 102,5 kg, donde el lado acaba en 41,25.',
+          },
+          {
+            q: '¿Qué pasa si mi peso no se puede alcanzar?',
+            a: 'La página muestra el peso real que queda cargado y los kilos que faltan. Por ejemplo, 100,1 kg se queda en 100 y avisa de 0,1 kg. Sirve para no creer que la barra está a un peso que no está; ajusta el objetivo a un múltiplo de 1,25 por lado.',
+          },
+          {
+            q: '¿Los discos se cuentan por lado o en total?',
+            a: 'La lista es por lado: eso es lo que cargas en cada extremo. El peso total es la barra más el doble de lo que suma un lado. Por eso 25 + 15 por lado con barra de 20 da 100 kg, no 60.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Cuándo no sirve',
+        items: [
+          'Asume el set estándar en kilos; no conoce los discos que hay en tu sala.',
+          'No convierte libras: con discos de 45 lb el reparto en kilos no coincide.',
+          'No cuenta el peso de los collares ni de las placas de seguridad.',
+          'No sustituye la comprobación de la barra: revisa que los discos estén bien puestos antes de levantar.',
+        ],
+      },
+      cta: 'Abrir la app',
+      back: 'Volver al inicio',
+    },
   },
 
   calculators: {
@@ -1253,6 +1381,10 @@ export const es = {
       {
         title: 'Calculadora de composición corporal',
         text: 'Ratios cintura-altura y cintura-cadera.',
+      },
+      {
+        title: 'Calculadora de discos',
+        text: 'Discos por lado para un peso objetivo.',
       },
     ],
   },

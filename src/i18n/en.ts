@@ -1217,6 +1217,134 @@ export const en: Dict = {
       cta: 'Open the app',
       back: 'Back to home',
     },
+    plates: {
+      meta: {
+        title: 'Plate calculator — GymLab',
+        description:
+          'Work out which plates go on each side of the bar to reach your target weight. Pick the weight and the bar and the split appears. Free, no account needed.',
+      },
+      label: 'Calculator',
+      title: 'Plate calculator',
+      sub: 'Which plates go on each side of the bar to reach your target weight, with no account and no connection.',
+      form: {
+        legend: 'Your load',
+        weight: 'Target weight',
+        weightUnit: 'kg',
+        weightHint: 'The total with the bar, not the weight per side.',
+        bar: 'Bar',
+        barUnit: 'kg',
+        barHint: 'A standard Olympic bar weighs 20 kg.',
+      },
+      result: {
+        legend: 'Split per side',
+        perSide: 'Plates per side',
+        total: 'Total weight',
+        status: 'Status',
+        exact: 'Exact load',
+        missingPrefix: 'Short by',
+        none: 'No plates',
+        unitKg: 'kg',
+        invalid: 'The target weight must be equal to or greater than the bar weight.',
+      },
+      definition: {
+        title: 'What this page works out',
+        body: [
+          'The calculator splits the plates that go on each side of the bar to reach a target weight. It subtracts the bar, divides the rest by two and picks plates from the standard set, largest first: 25, 20, 15, 10, 5, 2.5 and 1.25 kg.',
+          'The split matches what the app does when you have not declared an inventory: always take the largest plate that still fits. That is why the result is not every possible plate but the shortest combination with the standard set. For 100 kg with a 20 kg bar, each side carries 25 + 15.',
+          'The page also says whether the load is exact. If the target cannot be reached with the standard set — 100.1 kg, for example — it shows the real loaded total and the kilos missing. Knowing that 100 grams are missing stops you from loading the bar wrong and believing it weighs something else.',
+        ],
+      },
+      guide: {
+        label: 'Six-week strength plan',
+        text: 'explains how to add load session by session without going too light or too heavy.',
+      },
+      formula: {
+        title: 'The formula and its variables',
+        body: [
+          'The calculation has two steps. First, the weight per side: (target weight − bar weight) / 2. Second, the split: take the largest plate that fits, subtract it and repeat with the rest. For 100 kg and a 20 kg bar, the side is 40; 25 fits and leaves 15; 15 fits and leaves 0.',
+          'The calculator rounds the total to half kilos and never goes below 1.25 kg, the smallest plate in the standard set. If the target is more precise, the result stays at the nearest plate below and the status shows how much is missing.',
+        ],
+        expression:
+          'Plates per side = (target weight − bar) / 2 · Take the largest plate that fits and repeat with the rest',
+        variables: [
+          'target weight: the total with the bar, not the weight of one side.',
+          'bar: 20 kg on a standard Olympic bar; some gyms use 15 or 10.',
+          'standard set: 25, 20, 15, 10, 5, 2.5 and 1.25 kg.',
+          'status: exact when the sum matches; otherwise it shows how much is missing.',
+          'Unit check: 100 kg with a 20 kg bar give 25 + 15 per side and a total of 100 kg.',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'The example on the page is 100 kg with a 20 kg bar. The side is (100 − 20) / 2 = 40 kg. The largest plate that fits is 25; 15 remains. The next is 15; 0 remains. The split is 25 + 15 per side and the loaded total is exactly 100 kg.',
+          'At 102.5 kg the side is 41.25. 25 fits, leaving 16.25; 15 fits, leaving 1.25; 1.25 fits and nothing remains. The load is exact with 25 + 15 + 1.25. At 105 kg the side is 42.5 and the split is 25 + 15 + 2.5.',
+          'At 100.1 kg the side is 40.05. 25 fits, leaving 15.05; 15 fits, leaving 0.05, and the set ends there: the loaded total is 100 kg and the status reports 0.1 kg missing. A bar cannot be loaded to a hundred grams with 1.25 kg plates; the page says so instead of rounding in silence.',
+        ],
+      },
+      comparison: {
+        title: 'Standard set, inventory and pounds',
+        intro:
+          'Three real situations when loading a bar. The calculator handles the first and warns about the other two.',
+        head: ['Situation', 'What it assumes', 'When it fits', 'Where it fails'],
+        rows: [
+          [
+            'Standard set in kg',
+            'You have every plate from 25 down to 1.25 kg.',
+            'Commercial gyms and most Olympic bars.',
+            'If a plate is missing the split cannot be completed even when the number is right.',
+          ],
+          [
+            'Your own inventory',
+            'Only certain pairs of each size exist.',
+            'Small rooms, garages or shared equipment.',
+            'It needs the inventory declared; the app does that, this page does not.',
+          ],
+          [
+            'Plates in pounds',
+            'The weight is in kilos and the set is in kg.',
+            'Gyms with metric plates.',
+            'With pound plates you must convert; 45 lb is not 20 kg.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'Does the target weight include the bar?',
+            a: 'Yes. Enter the total weight you want to lift, not what goes on each side. The calculator subtracts the bar and divides the rest by two. If your gym counts plates only, add the bar before using the page.',
+          },
+          {
+            q: 'How much does the bar weigh?',
+            a: 'A standard Olympic bar weighs 20 kg. Women bars and some technique bars weigh 15 kg, and starter bars can be around 10. Check yours: two bars of the same length can weigh different amounts, and a 5 kg error shows in the set.',
+          },
+          {
+            q: 'Why does the split skip the smallest plate?',
+            a: 'Because the split always takes the largest plate that fits. At exactly 100 kg the 1.25 is not needed: 25 + 15 already gets there. The small plate appears when the remainder asks for it, as at 102.5 kg, where the side ends at 41.25.',
+          },
+          {
+            q: 'What if my weight cannot be reached?',
+            a: 'The page shows the real loaded weight and the kilos missing. For example, 100.1 kg stays at 100 and reports 0.1 kg. It stops you from believing the bar is at a weight it is not; move the target to a multiple of 1.25 per side.',
+          },
+          {
+            q: 'Are the plates counted per side or in total?',
+            a: 'The list is per side: that is what you load on each end. The total is the bar plus twice the sum of one side. That is why 25 + 15 per side with a 20 kg bar gives 100 kg, not 60.',
+          },
+        ],
+      },
+      limits: {
+        title: 'When it does not apply',
+        items: [
+          'It assumes the standard set in kilos; it does not know which plates your gym has.',
+          'It does not convert pounds: with 45 lb plates the split in kilos will not match.',
+          'It ignores collars and safety clips.',
+          'It does not replace checking the bar: make sure the plates are seated before you lift.',
+        ],
+      },
+      cta: 'Open the app',
+      back: 'Back to home',
+    },
   },
 
   calculators: {
@@ -1253,6 +1381,10 @@ export const en: Dict = {
       {
         title: 'Body composition calculator',
         text: 'Waist-to-height and waist-to-hip ratios.',
+      },
+      {
+        title: 'Plate calculator',
+        text: 'Plates per side for a target weight.',
       },
     ],
   },
