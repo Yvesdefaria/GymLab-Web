@@ -17,7 +17,8 @@ Articles currently provide a route back to the guides hub but no links to relate
 - Render six text-first cards with a localized heading, section label, title, arrow, and horizontal scroll snapping.
 - Add accessible previous/next buttons only when the scroller overflows; respect `prefers-reduced-motion` and retain native keyboard scrolling.
 - Clamp titles to two lines and prevent page-level horizontal overflow at narrow widths.
-- Do not add article-file overrides, hero thumbnails, autoplay, infinite looping, a framework, or a new dependency.
+- Do not add hero thumbnails, autoplay, infinite looping, a framework, or a new dependency. The
+  article-file override was out of scope for RG-1 and lands later as RG-2, per PLAN.
 - Keep the Phase 2 sibling-link count aligned with the selected six-card Phase 11 design; do not render a separate 2–3 link list.
 - If a section and its block together have fewer than six articles, fill remaining cards from the ranked same-locale collection without duplicates.
 
@@ -39,6 +40,7 @@ Articles currently provide a route back to the guides hub but no links to relate
 ## Checklist
 
 - [x] **RG-1** — Implement the six-card related-guides component, localized layout integration, build gate, and documentation. Verification passed; task commit is deferred to the parent.
+- [x] **RG-2** — Optional editorial override: `related: []` (same-locale slugs, max 6) replaces the automatic selection when present; the automatic path ships without content migration.
 
 ## Acceptance criteria
 
@@ -71,4 +73,18 @@ Articles currently provide a route back to the guides hub but no links to relate
 
 ## Next step
 
-RG-1 is implemented, verified, documented, and committed. The optional editorial override remains deferred.
+RG-1 and RG-2 are implemented, verified, documented, and committed on
+`feat/article-structured-data`; both are branch-only and pending delivery.
+
+## RG-2 — Editorial override
+
+- `src/content.config.ts` gains `related: z.array(z.string()).max(6).optional()`; no article file
+  changes.
+- `RelatedGuides.astro` resolves the listed slugs against the same-locale collection in the given
+  order and renders exactly those cards; the automatic scoring path is untouched when the field is
+  absent.
+- RED: with `related: ["no-existe-esta-guia"]` on `rutinas-espalda`, the build failed with
+  `related: "no-existe-esta-guia" in es/rutinas-espalda is not a same-locale article.`
+- GREEN: with two real slugs the built page rendered exactly those two cards in order; after
+  reverting the article, the same page returned six automatic cards and the build stayed at 1,604
+  pages.

@@ -307,8 +307,10 @@ frontmatter carries `block`, `section` and 3-5 `tags`, and relevance can be comp
       `prefers-reduced-motion`; keyboard users get the native scroller and focus-visible rings.
 - [x] Clamp titles to two lines and size cards so a 45-60 character title does not overflow at 360 px.
       The page itself must never gain horizontal scroll.
-- [ ] Optional editorial override as a later step: `related: []` in the frontmatter schema, used only
-      when present. The automatic path must ship without any content migration.
+- [x] Optional editorial override as a later step: `related: []` in the frontmatter schema, used only
+      when present. The automatic path ships without any content migration. Done in `2052965`: max
+      six same-locale slugs replace the automatic selection in the listed order; an unknown or self
+      slug fails the build. Evidence: `odd/tasks/related-guides.md` RG-2.
 - [x] QA with the render pass on one page per block at 360/390/768/1280, including a page whose title
       is exactly 60 characters.
 - **Decisions:** six cards, automatic relevance by default, manual override optional, no autoplay,
