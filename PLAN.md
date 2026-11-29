@@ -140,7 +140,8 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       `d110662`; the same `npm run verify` run above covers it.
 - [ ] **Blocked by unclear scope:** add a chooser above “the eleven tables” (goal → routine → days).
       The current landing has no eleven tables; the item predates the current layout. Needs an owner
-      clarification before implementation; do not invent a table set.
+      clarification before implementation; do not invent a table set. Reconfirmed 2026-11-29: the
+      landing has no tables and routine pages are parked, so it stays blocked.
 
 ### Phase 4 — Copy and content quality
 
