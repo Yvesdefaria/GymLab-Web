@@ -690,6 +690,10 @@ for (const [id, route] of Object.entries(ROUTES)) {
       articleEnd.includes('href="https://app.gymlab.dev"') && articleEnd.includes(APP_CTA[lang]),
     );
     check(`article ${path} end trust line`, articleEnd.includes(APP_TRUST[lang]));
+    check(
+      `article ${path} declares og:type=article`,
+      html.includes('<meta property="og:type" content="article">'),
+    );
     const canonical = `${ORIGIN}${path}`;
     const blocks = [
       ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),

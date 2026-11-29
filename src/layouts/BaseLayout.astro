@@ -13,6 +13,8 @@ interface Props {
   canonicalPath?: string;
   /** Explicit hreflang targets, for pages whose slug differs per locale. */
   alternates?: { es: string; en: string };
+  /** Open Graph object type; articles declare `article`. */
+  ogType?: 'website' | 'article';
 }
 
 const lang = getLang(Astro.url.pathname);
@@ -24,6 +26,7 @@ const {
   noindex = false,
   canonicalPath,
   alternates,
+  ogType = 'website',
 } = Astro.props;
 
 const siteURL = Astro.site ?? new URL('https://gymlab.dev');
@@ -66,7 +69,7 @@ const isLanding = /^\/(?:es|en)\/?$/.test(Astro.url.pathname);
       <link rel="preload" as="image" href="/images/home-hero.webp" fetchpriority="high" />
     )}
     <meta name="theme-color" content="#121214" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="GymLab" />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
