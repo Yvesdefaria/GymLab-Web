@@ -359,8 +359,10 @@ analytics, not a technical debt.
 
 ### T15 — SEO, open items
 
-- [ ] **Routine pages** from the app seed — **blocked by decision**: which routines to publish and the
-      shape of the seed.
+- [ ] **En pausa hasta la revisión de Search Console:** routine pages from the app seed. The plan
+      never wrote a business case; the seed has 68 routines (days, exercises, sets, reps, rest) and
+      bilingual copy, but publishing them now would be 12–136 generated pages without query evidence.
+      Revisit only if Search Console shows real routine demand.
 - [x] **Social card completed** (2026-10-29, `99f1ed2`): `twitter:image:alt`, `og:image:type` and
       `og:locale:alternate`, plus three gate assertions per landing.
 - **Deliberately not done, with reasons:**
