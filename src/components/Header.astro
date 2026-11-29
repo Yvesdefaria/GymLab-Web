@@ -536,4 +536,15 @@ const pages = [
       }
     });
   }
+
+  // Remember the language the visitor picks. The root stub reads this cookie so a
+  // returning visitor lands on their locale instead of the English default.
+  document.querySelectorAll<HTMLAnchorElement>('a.lang-switch__link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const code = link.getAttribute('hreflang');
+      if (code !== 'es' && code !== 'en') return;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `gymlab_lang=${code}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    });
+  });
 </script>

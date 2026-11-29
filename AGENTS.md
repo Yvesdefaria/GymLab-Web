@@ -9,7 +9,8 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 ## Stack
 
 - Astro + MDX, Tailwind CSS v4 (CSS-first, no JS config), TypeScript strict
-- Fully static; no backend, no data capture, cookieless analytics only
+- Fully static; no backend, no data capture, no analytics; one first-party technical
+  language cookie (`gymlab_lang`), documented in `/es/cookies/` + `/en/cookies/`
 
 ## Commands
 

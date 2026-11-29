@@ -1,7 +1,7 @@
 ---
 // Served by Workers Static Assets for every unmatched path (`not_found_handling`),
-// so it cannot know the visitor's locale: it renders the Spanish version and
-// offers the English site. The layout drops canonical and alternates because a
+// so it cannot know the visitor's locale: it renders English (the default) and
+// offers the Spanish site. The layout drops canonical and alternates because a
 // 404 has no canonical URL.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/notfound.css';
@@ -9,8 +9,8 @@ import '../styles/notfound.css';
 
 <BaseLayout
   noindex
-  title="Página no encontrada — GymLab"
-  description="La página que buscas no existe en GymLab."
+  title="Page not found — GymLab"
+  description="The page you are looking for does not exist on GymLab."
 >
   <section class="floor-section notfound" aria-labelledby="notfound-title">
     <div class="frame">
@@ -22,21 +22,20 @@ import '../styles/notfound.css';
       </div>
 
       <p class="notfound__code" aria-hidden="true">404</p>
-      <h1 id="notfound-title">Esta página no existe</h1>
+      <h1 id="notfound-title">This page does not exist</h1>
       <p class="notfound__text">
-        La dirección que buscas no está en GymLab. Puede que el enlace esté mal escrito o
-        que la página se haya movido.
+        The address you are looking for is not on GymLab. The link may be misspelled or the
+        page may have moved.
       </p>
 
       <div class="notfound__actions">
-        <a class="btn btn--primary" href="/es/">Volver al inicio</a>
-        <a class="btn btn--ghost" href="/es/#calculadoras">Ver las calculadoras</a>
+        <a class="btn btn--primary" href="/en/">Back to home</a>
+        <a class="btn btn--ghost" href="/en/#calculadoras">See the calculators</a>
       </div>
 
       <p class="notfound__alt">
-        Looking for the English site? <a href="/en/">Go to gymlab.dev/en</a>
+        ¿Buscas el sitio en español? <a href="/es/">Ir a gymlab.dev/es</a>
       </p>
     </div>
   </section>
 </BaseLayout>
-

@@ -238,6 +238,7 @@ export const en: Dict = {
     links: {
       privacy: 'Privacy',
       terms: 'Terms',
+      cookies: 'Cookies',
       contact: 'Contact',
     },
     meta: 'Floor 1 · GymLab.dev',

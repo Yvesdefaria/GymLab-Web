@@ -237,6 +237,7 @@ export const es = {
     links: {
       privacy: 'Privacidad',
       terms: 'Términos',
+      cookies: 'Cookies',
       contact: 'Contacto',
     },
     meta: 'Piso 1 · GymLab.dev',

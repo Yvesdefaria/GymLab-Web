@@ -1,7 +1,7 @@
 ---
-// Fallback for `/`. `public/_redirects` handles this in production with a 302,
-// but Cloudflare's `_redirects` is not applied by `astro dev`, so this static
-// stub performs the same hop in the browser. English is the default locale.
+// Fallback for `/`. The site has no server hop here: this static stub reads the
+// visitor's language cookie (set only when they use the language switcher) and
+// otherwise sends them to the English default.
 const target = 'https://gymlab.dev/en/';
 ---
 <!doctype html>
@@ -14,7 +14,8 @@ const target = 'https://gymlab.dev/en/';
     <link rel="canonical" href={target} />
     <meta http-equiv="refresh" content="0; url=/en/" />
     <script is:inline>
-      location.replace('/en/');
+      const match = /(?:^|;\s*)gymlab_lang=(es|en)(?:;|$)/.exec(document.cookie);
+      location.replace(match ? `/${match[1]}/` : '/en/');
     </script>
   </head>
   <body>

@@ -51,8 +51,10 @@
 
 - [Privacidad](https://gymlab.dev/es/privacidad/): privacy policy in Spanish.
 - [Términos](https://gymlab.dev/es/terminos/): terms and conditions in Spanish.
+- [Cookies](https://gymlab.dev/es/cookies/): cookie policy in Spanish.
 - [Privacy](https://gymlab.dev/en/privacidad/): privacy policy in English.
 - [Terms](https://gymlab.dev/en/terminos/): terms and conditions in English.
+- [Cookies](https://gymlab.dev/en/cookies/): cookie policy in English.
 
 ## Search indexes
 

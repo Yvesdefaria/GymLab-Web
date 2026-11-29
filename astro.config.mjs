@@ -15,6 +15,7 @@ const CORE_ROUTE_PAIRS = [
   ['/', '/'],
   ['/privacidad', '/privacidad'],
   ['/terminos', '/terminos'],
+  ['/cookies', '/cookies'],
   ['/calculadora-1rm', '/one-rep-max-calculator'],
   ['/calculadora-imc', '/bmi-calculator'],
   ['/calcular-calorias', '/calorie-calculator'],

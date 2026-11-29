@@ -329,10 +329,10 @@ frontmatter carries `block`, `section` and 3-5 `tags`, and relevance can be comp
 
 ## Legal and compliance — audit (2026-11-25)
 
-Measured today: the site sets **no cookies**. The live response carries no `set-cookie`, and the source
-has zero third-party scripts (`gtag`, Plausible, Matomo, Fathom), zero `<form>`/`<input>` and zero
-`document.cookie`/`localStorage`/`sessionStorage`. The cookie question is therefore a decision about
-analytics, not a technical debt.
+Measured today: the site sets **one first-party technical cookie** (`gymlab_lang`), installed
+only when the visitor uses the language switcher; it has no analytics, no third-party scripts
+and no forms. The cookie policy ships at `/es/cookies/` + `/en/cookies/` and the footer links it.
+The rest of the audit below still applies.
 
 - [ ] **Aviso Legal (LSSI art. 10).** The site has no provider identification; the only contact published
       is `gymlab@gymlab.dev`. Add `/es/aviso-legal/` + `/en/legal-notice/` with titular, NIF, domicilio,
@@ -340,11 +340,12 @@ analytics, not a technical debt.
 - [ ] **Privacy policy: the controller and the website.** Section 1 says the app is "developed independently"
       but never names the controller, which art. 13.1.a RGPD requires, and the policy describes only the
       app (IndexedDB, Health Connect, Sentry, PostHog). Add the identity and one website section: no
-      cookies, no analytics, no forms; the only personal data is the email a reader sends; Cloudflare
-      processes technical logs for security. Keep it true or do not publish it.
-- [ ] **Cookie policy and consent banner only if the owner explicitly changes the analytics policy**
-      and approves non-exempt cookies. Do not publish an inaccurate inventory or add tracking under
-      the current no-data-capture, cookieless-analytics rule.
+      analytics, no forms; one technical language cookie; the only personal data is the email a reader
+      sends; Cloudflare processes technical logs for security. Keep it true or do not publish it.
+- [x] **Cookie policy shipped** (2026-11-29): `/es/cookies/` + `/en/cookies/` document the one
+      technical cookie `gymlab_lang`, installed only from the language switcher, 1 year, no third
+      parties. No consent banner is shown because there are no non-essential cookies. If the owner
+      changes the analytics policy, the policy and banner must be updated before any tracking ships.
 - **Verified, nothing to do:** slugs are already translated per locale in all 787 pairs (the `/content/`
       path is the hero folder, not a route); hreflang is reciprocal with `x-default` pointing at the
       English URL and `check:i18n` asserts it; `/` answers `302 → /en/` and every pair carries its

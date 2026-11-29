@@ -16,6 +16,8 @@ const PAGES = [
   ['en', '/en/privacidad/'],
   ['es', '/es/terminos/'],
   ['en', '/en/terminos/'],
+  ['es', '/es/cookies/'],
+  ['en', '/en/cookies/'],
   ['es', '/es/calculadora-1rm/'],
   ['en', '/en/one-rep-max-calculator/'],
   ['es', '/es/calculadora-imc/'],
@@ -50,6 +52,7 @@ const ROUTES = {
   home: { es: '/', en: '/' },
   privacy: { es: '/privacidad', en: '/privacidad' },
   terms: { es: '/terminos', en: '/terminos' },
+  cookies: { es: '/cookies', en: '/cookies' },
   oneRm: { es: '/calculadora-1rm', en: '/one-rep-max-calculator' },
   bmi: { es: '/calculadora-imc', en: '/bmi-calculator' },
   calories: { es: '/calcular-calorias', en: '/calorie-calculator' },
@@ -186,16 +189,17 @@ for (const path of ['/', '/privacidad/', '/terminos/']) {
   check(`stub ${path} never canonicalises to itself`, !html.includes(`href="${ORIGIN}${path}"`));
 }
 
-// English is the default locale: the root hop must match `public/_redirects`.
+// English is the default locale: without a language cookie the stub goes to /en/,
+// and with one it honours the visitor's choice.
 const rootStub = readFileSync(fileFor('/'), 'utf8');
 check(
-  'stub / sends the visitor to /en/',
-  rootStub.includes('url=/en/') && rootStub.includes("location.replace('/en/')"),
+  'stub / defaults to /en/',
+  rootStub.includes('url=/en/') && rootStub.includes("'/en/'"),
 );
+check('stub / reads the language cookie', rootStub.includes('gymlab_lang'));
 
 const redirects = readFileSync(join(DIST, '_redirects'), 'utf8');
 for (const rule of [
-  '/ /en/ 302',
   '/privacidad /es/privacidad/ 301',
   '/terminos /es/terminos/ 301',
   '/sitemap.xml /sitemap-index.xml 301',
@@ -294,8 +298,10 @@ if (!existsSync(llmsFile)) {
     '/en/weight-converter/',
     '/es/privacidad/',
     '/es/terminos/',
+    '/es/cookies/',
     '/en/privacidad/',
     '/en/terminos/',
+    '/en/cookies/',
   ]) {
     check(`llms.txt links ${path}`, llms.includes(`](${ORIGIN}${path})`));
   }
@@ -670,6 +676,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
   'home',
   'privacy',
   'terms',
+  'cookies',
   'oneRm',
   'bmi',
   'calories',

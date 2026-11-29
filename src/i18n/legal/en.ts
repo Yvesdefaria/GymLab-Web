@@ -204,3 +204,64 @@ export const terms: LegalDoc = {
     },
   ],
 };
+
+export const cookies: LegalDoc = {
+  title: 'Cookie policy',
+  description:
+    'Which cookies gymlab.dev uses, what the language cookie is for and how to delete it.',
+  updated: '29 November 2026',
+  contact: 'gymlab@gymlab.dev',
+  sections: [
+    {
+      id: 'what',
+      title: '1. What a cookie is',
+      paragraphs: [
+        'A cookie is a small file a site stores in your browser. It remembers something between visits, such as a preference, without asking you to choose again.',
+      ],
+    },
+    {
+      id: 'cookies',
+      title: '2. Which cookies this site uses',
+      paragraphs: [
+        'gymlab.dev uses **one cookie**, first-party and technical:',
+      ],
+      list: [
+        'Name: gymlab_lang',
+        'Owner: GymLab (gymlab.dev)',
+        'Purpose: remember the language you pick in the header switcher.',
+        'Duration: one year from the last language change.',
+        'Content: only the code es or en. It identifies nobody.',
+        'Type: technical, first-party, with no advertising or profiling purpose.',
+      ],
+    },
+    {
+      id: 'legal',
+      title: '3. Legal basis and consent',
+      paragraphs: [
+        'The cookie is set only when you use the language switcher. Without it, the site cannot remember your choice and the next visit to the home page falls back to English.',
+        'Because it is a preference you explicitly request and a technical cookie, no consent banner is shown. The site uses no analytics, advertising or third-party cookies.',
+      ],
+    },
+    {
+      id: 'delete',
+      title: '4. How to delete it',
+      paragraphs: [
+        'You can delete or block the cookie in your browser settings, under privacy or cookies. If you delete it, the site keeps working and you only lose the remembered language.',
+      ],
+    },
+    {
+      id: 'changes',
+      title: '5. Changes',
+      paragraphs: [
+        'If the site starts using another cookie, this page will be updated before it is set and the change date will be recorded.',
+      ],
+    },
+    {
+      id: 'contact',
+      title: '6. Contact',
+      paragraphs: [
+        'If you have questions about this policy, you can write to {{contact}}.',
+      ],
+    },
+  ],
+};

@@ -1,12 +1,12 @@
 import { es } from './es';
 import { en } from './en';
-import { privacy as privacyEs, terms as termsEs } from './legal/es';
-import { privacy as privacyEn, terms as termsEn } from './legal/en';
+import { privacy as privacyEs, terms as termsEs, cookies as cookiesEs } from './legal/es';
+import { privacy as privacyEn, terms as termsEn, cookies as cookiesEn } from './legal/en';
 import type { LegalDoc, LegalSection } from './legal/es';
 
 export const LOCALES = ['es', 'en'] as const;
 export type Lang = (typeof LOCALES)[number];
-export const DEFAULT_LANG: Lang = 'es';
+export const DEFAULT_LANG: Lang = 'en';
 
 /** The shape of a dictionary. `en` is annotated with it, so a missing key is a type error. */
 export type Dict = typeof es;
@@ -15,7 +15,7 @@ const dictionaries: Record<Lang, Dict> = { es, en };
 
 /** `/en` and `/en/...` are English; every other path is Spanish. */
 export function getLang(pathname: string): Lang {
-  return /^\/en(?:\/|$)/.test(pathname) ? 'en' : DEFAULT_LANG;
+  return /^\/es(?:\/|$)/.test(pathname) ? 'es' : DEFAULT_LANG;
 }
 
 export function useTranslations(lang: Lang): Dict {
@@ -48,6 +48,7 @@ export type RouteId =
   | 'home'
   | 'privacy'
   | 'terms'
+  | 'cookies'
   | 'oneRm'
   | 'bmi'
   | 'calories'
@@ -63,6 +64,7 @@ export const ROUTES: Record<RouteId, Record<Lang, string>> = {
   home: { es: '/', en: '/' },
   privacy: { es: '/privacidad', en: '/privacidad' },
   terms: { es: '/terminos', en: '/terminos' },
+  cookies: { es: '/cookies', en: '/cookies' },
   oneRm: { es: '/calculadora-1rm', en: '/one-rep-max-calculator' },
   bmi: { es: '/calculadora-imc', en: '/bmi-calculator' },
   calories: { es: '/calcular-calorias', en: '/calorie-calculator' },
@@ -102,9 +104,9 @@ export function routeIdFromPath(pathname: string): RouteId | undefined {
 }
 
 /** Legal documents, one bundle per locale. `en` is annotated with `LegalDoc`, so gaps are type errors. */
-export const legalDocs: Record<Lang, { privacy: LegalDoc; terms: LegalDoc }> = {
-  es: { privacy: privacyEs, terms: termsEs },
-  en: { privacy: privacyEn, terms: termsEn },
+export const legalDocs: Record<Lang, { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc }> = {
+  es: { privacy: privacyEs, terms: termsEs, cookies: cookiesEs },
+  en: { privacy: privacyEn, terms: termsEn, cookies: cookiesEn },
 };
 
 export type { LegalDoc, LegalSection };

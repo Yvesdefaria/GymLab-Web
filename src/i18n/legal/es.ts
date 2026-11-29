@@ -222,3 +222,64 @@ export const terms: LegalDoc = {
     },
   ],
 };
+
+export const cookies: LegalDoc = {
+  title: 'Política de cookies',
+  description:
+    'Qué cookies usa gymlab.dev, para qué sirve la cookie de idioma y cómo puedes borrarla.',
+  updated: '29 de noviembre de 2026',
+  contact: 'gymlab@gymlab.dev',
+  sections: [
+    {
+      id: 'que-es',
+      title: '1. Qué es una cookie',
+      paragraphs: [
+        'Una cookie es un archivo pequeño que un sitio guarda en tu navegador. Sirve para recordar algo entre visitas, como una preferencia, sin pedirte que lo elijas otra vez.',
+      ],
+    },
+    {
+      id: 'cookies',
+      title: '2. Qué cookies usa este sitio',
+      paragraphs: [
+        'gymlab.dev usa **una sola cookie**, propia y técnica:',
+      ],
+      list: [
+        'Nombre: gymlab_lang',
+        'Titular: GymLab (gymlab.dev)',
+        'Finalidad: recordar el idioma que eliges en el selector del encabezado.',
+        'Duración: un año desde la última vez que cambias de idioma.',
+        'Contenido: solo el código es o en. No identifica a nadie.',
+        'Tipo: técnica, propia, sin fines publicitarios ni de perfilado.',
+      ],
+    },
+    {
+      id: 'base-legal',
+      title: '3. Base legal y consentimiento',
+      paragraphs: [
+        'La cookie se instala únicamente cuando pulsas el selector de idioma. Sin ella, el sitio no puede recordar tu elección y la próxima visita a la portada vuelve al inglés por defecto.',
+        'Al tratarse de una preferencia que pides de forma expresa y de una cookie técnica, no se muestra un banner de consentimiento. El sitio no usa cookies de análisis, de publicidad ni de terceros.',
+      ],
+    },
+    {
+      id: 'borrar',
+      title: '4. Cómo borrarla',
+      paragraphs: [
+        'Puedes borrar o bloquear la cookie desde la configuración de tu navegador, en el apartado de privacidad o cookies. Si la borras, el sitio seguirá funcionando y solo perderás el idioma recordado.',
+      ],
+    },
+    {
+      id: 'cambios',
+      title: '5. Cambios',
+      paragraphs: [
+        'Si el sitio empieza a usar otra cookie, esta página se actualizará antes de instalarla y se indicará la fecha del cambio.',
+      ],
+    },
+    {
+      id: 'contacto',
+      title: '6. Contacto',
+      paragraphs: [
+        'Si tienes dudas sobre esta política, puedes escribirnos a {{contact}}.',
+      ],
+    },
+  ],
+};
