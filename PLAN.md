@@ -93,8 +93,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       content schema needs no expansion. Verified on the feature branch; pending delivery.
       Evidence: commit `b2a2cb9`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
       27,947 i18n assertions).
-- [ ] Set `og:type=article` and a 1200×630 per-article OG image; keep pending until Phase 5 produces
-      accurate per-article image derivatives.
+- [ ] 1200×630 per-article OG image; keep pending until Phase 5 produces accurate per-article image
+      derivatives. The `og:type=article` half shipped in `78694ca`; articles still share the site
+      card, which is valid while the image derivative does not exist.
 - [x] Extend `check:i18n` to assert each locale's article graph, source `updated`, Organization author,
       and localized canonical breadcrumb. Verified on the feature branch; pending delivery.
 - [x] Fix the voseo in the article CTA ("Llevá" → "Lleva"); `ArticleLayout` currently uses neutral
