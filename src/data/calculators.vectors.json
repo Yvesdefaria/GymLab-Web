@@ -3,7 +3,7 @@
     "repo": "ProyectoGymLab/gymlab-app",
     "commit": "d32e7497",
     "readAt": "2026-11-28",
-    "note": "Copied verbatim read-only from src/domain/calculators; the app repo was not modified. Vectors are authored in the web repo because calculators.vectors.json does not exist in the app."
+    "note": "Copied read-only from src/domain/calculators; the app repo was not modified. Vectors are authored in the web repo because calculators.vectors.json does not exist in the app. One deliberate deviation: navy.ts no longer converts cm to inches before applying the metric constants (the app's bug)."
   },
   "calculators": {
     "oneRepMax": [
@@ -294,7 +294,7 @@
           40,
           90
         ],
-        "expect": 11.959958740835077
+        "expect": 18.367495150229843
       },
       {
         "fn": "calcNavyWomen",
@@ -304,7 +304,7 @@
           70,
           95
         ],
-        "expect": 2.194927019477518
+        "expect": 24.856163140482124
       },
       {
         "fn": "calcNavy",
@@ -318,10 +318,10 @@
           80
         ],
         "expect": {
-          "bodyFatPct": 12,
-          "leanMassKg": 70.4,
-          "fatMassKg": 9.6,
-          "classification": "athletic"
+          "bodyFatPct": 18.4,
+          "leanMassKg": 65.3,
+          "fatMassKg": 14.7,
+          "classification": "average"
         }
       },
       {
@@ -337,10 +337,10 @@
           60
         ],
         "expect": {
-          "bodyFatPct": 2.2,
-          "leanMassKg": 58.7,
-          "fatMassKg": 1.3,
-          "classification": "essential"
+          "bodyFatPct": 24.9,
+          "leanMassKg": 45.1,
+          "fatMassKg": 14.9,
+          "classification": "average"
         }
       },
       {

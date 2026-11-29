@@ -57,6 +57,11 @@ The app-side Fase 146 is still **0/4** and does not ship `calculators.vectors.js
 - `npm run verify` passed with `check:calculators` in the chain: 40,137 copy checks, 787 route pairs,
   32 Astro files, 63 calculator vectors, 1,592 pages, 40,684 i18n checks.
 - Work-unit commit `3a5e38f` (`feat(calculators): copy app formulas and vectors`).
+- **Navy deviation (owner-approved 2026-11-29).** The app converts cm to inches before applying the
+  495/1.0324/0.19077/0.15456 constants, which are the metric form, so it underestimates body fat
+  (12.0% where the metric formula gives 18.4% on 180/40/90). `navy.ts` now uses centimetres and the
+  navy vectors were recomputed; the app still carries the bug (left untouched) and needs the same
+  fix. Every other function keeps verbatim parity.
 
 ## Next step
 

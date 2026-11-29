@@ -20,6 +20,7 @@ const CORE_ROUTE_PAIRS = [
   ['/calcular-calorias', '/calorie-calculator'],
   ['/calculadora-agua', '/water-intake-calculator'],
   ['/calculadora-macros', '/macro-calculator'],
+  ['/calculadora-grasa-navy', '/navy-body-fat-calculator'],
   ['/guias', '/guides'],
 ];
 

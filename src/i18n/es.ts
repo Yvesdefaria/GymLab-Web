@@ -925,6 +925,157 @@ export const es = {
       cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
+    navy: {
+      meta: {
+        title: 'Calculadora de grasa corporal Navy — GymLab',
+        description:
+          'Estima tu grasa corporal con el método Navy usando cuello, cintura y cadera. Incluye masa magra, masa grasa y una banda de clasificación. Gratis y sin cuenta.',
+      },
+      label: 'Calculadora',
+      title: 'Calculadora de grasa corporal (Navy)',
+      sub: 'Tu porcentaje de grasa estimado con cinta métrica, más masa magra y masa grasa, sin cuenta y sin conexión.',
+      form: {
+        legend: 'Tus medidas',
+        sex: 'Sexo',
+        sexHint: 'La fórmula cambia según el sexo.',
+        sexOptions: {
+          male: 'Hombre',
+          female: 'Mujer',
+        },
+        height: 'Altura',
+        heightUnit: 'cm',
+        heightHint: 'Altura sin calzado.',
+        neck: 'Cuello',
+        neckUnit: 'cm',
+        neckHint: 'Perímetro del cuello en su parte más estrecha, sin apretar.',
+        waist: 'Cintura',
+        waistUnit: 'cm',
+        waistHint: 'A la altura del ombligo, al final de una exhalación normal.',
+        hip: 'Cadera',
+        hipUnit: 'cm',
+        hipHint: 'En la parte más ancha. Solo se usa si eliges Mujer.',
+        weight: 'Peso',
+        weightUnit: 'kg',
+        weightHint: 'Opcional: con el peso se calculan la masa magra y la masa grasa.',
+      },
+      result: {
+        legend: 'Tu composición',
+        fatPct: 'Grasa corporal',
+        classification: 'Clasificación',
+        lean: 'Masa magra',
+        fatMass: 'Masa grasa',
+        unitPct: '%',
+        unitKg: 'kg',
+        categories: {
+          essential: 'Esencial',
+          athletic: 'Atleta',
+          fitness: 'En forma',
+          average: 'Promedio',
+          obese: 'Elevado',
+        },
+        invalid:
+          'Revisa las medidas: la cintura debe superar al cuello y todos los valores deben ser mayores que cero.',
+      },
+      definition: {
+        title: 'Qué calcula esta página',
+        body: [
+          'La calculadora estima el porcentaje de grasa corporal con el método de la Marina de Estados Unidos. Usa cuatro perímetros tomados con cinta métrica: altura, cuello, cintura y, en el caso de las mujeres, cadera. Con el peso opcional convierte el porcentaje en kilos de masa magra y de masa grasa, y coloca el resultado en una banda de clasificación.',
+          'El método Navy nació para medir a grandes grupos sin instrumental caro: una cinta basta. No mide grasa directamente, sino que la deduce del reparto de volumen entre el tronco y el cuello. Por eso dos personas con la misma cintura pueden obtener resultados distintos si cambia la altura, y por eso el número se mueve cuando se toma mal una medida.',
+          'La cifra es una estimación, no un diagnóstico. La página la presenta con su banda y separa la masa magra de la masa grasa para que se pueda seguir en el tiempo. Lo útil no es el valor aislado de hoy, sino la tendencia cuando las medidas se toman siempre igual: misma cinta, misma postura y mismo momento del día.',
+        ],
+      },
+      guide: {
+        label: 'Guía de recomposición corporal',
+        text: 'explica cómo cambiar grasa por músculo y cómo seguir el progreso cuando la báscula no se mueve.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'La fórmula usa logaritmos decimales y los perímetros en centímetros. En hombres: 495 / (1,0324 − 0,19077 × log10(cintura − cuello) + 0,15456 × log10(altura)) − 450. En mujeres, la resta del cuello se hace sobre la suma de cintura y cadera: 495 / (1,29579 − 0,35004 × log10(cintura + cadera − cuello) + 0,22100 × log10(altura)) − 450.',
+          'Las constantes son la forma métrica del método. Convertir antes a pulgadas cambia el resultado varios puntos, así que la cinta debe ir en centímetros. La calculadora redondea el porcentaje a una décima y los kilos a una décima.',
+        ],
+        expression:
+          'Hombres: 495 / (1,0324 − 0,19077 × log10(cintura − cuello) + 0,15456 × log10(altura)) − 450 · Mujeres: 495 / (1,29579 − 0,35004 × log10(cintura + cadera − cuello) + 0,22100 × log10(altura)) − 450',
+        variables: [
+          'cintura: perímetro a la altura del ombligo, al final de una exhalación normal.',
+          'cuello: parte más estrecha, sin apretar la cinta.',
+          'cadera: parte más ancha de los glúteos; solo entra en la fórmula de mujeres.',
+          'altura: talla sin calzado, en centímetros.',
+          'peso: opcional; multiplica el porcentaje para dar masa grasa y masa magra.',
+          'Comprobación: 180 cm, cuello 40, cintura 90 y 80 kg dan 18,4 %, 65,3 kg de masa magra y 14,7 kg de grasa, en la banda Promedio.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'Tomemos el ejemplo que aparece al abrir la página: hombre de 180 cm, cuello 40 cm, cintura 90 cm y 80 kg. La resta cintura − cuello son 50 cm; el logaritmo de 50 es 1,699 y el de 180 es 2,255. El denominador queda 1,0324 − 0,3241 + 0,3486 = 1,0569 y el porcentaje 495 / 1,0569 − 450 = 18,4 %.',
+          'Con ese porcentaje, la masa grasa son 80 × 0,184 = 14,7 kg y la masa magra 80 − 14,7 = 65,3 kg. La banda es Promedio, porque en hombres el rango de 17 a 24 % corresponde a esa categoría. Si la cintura sube a 100 cm, el porcentaje pasa a 25,2 % y la banda a Elevado: diez centímetros de cintura mueven casi siete puntos.',
+          'En mujeres la fórmula suma cadera y resta cuello. Para 165 cm, cuello 32, cintura 70, cadera 95 y 60 kg: la suma son 133 cm, el denominador 1,0425 y el resultado 24,9 %. La masa magra queda en 45,1 kg y la grasa en 14,9 kg, en la banda Promedio. Con cintura 80 y cadera 105, el mismo peso sube a 34,8 % y la banda pasa a Elevado.',
+        ],
+      },
+      comparison: {
+        title: 'Navy, pliegues y báscula',
+        intro:
+          'Tres formas habituales de estimar grasa corporal. Ninguna mide la grasa directamente; cambian el instrumental y el error típico.',
+        head: ['Método', 'Qué mide', 'Cuándo ayuda', 'Dónde falla'],
+        rows: [
+          [
+            'Método Navy',
+            'Perímetros de cuello, cintura y cadera con cinta.',
+            'Seguimiento frecuente sin material caro ni personal entrenado.',
+            'Depende de la cinta y de la postura; cambia con la ropa y con quien mide.',
+          ],
+          [
+            'Pliegues (Jackson-Pollock)',
+            'Grosor de la grasa subcutánea en 3 o 7 puntos.',
+            'Cuando hay un medidor entrenado y se busca más detalle por zonas.',
+            'El error crece con la obesidad y con la técnica; requiere práctica.',
+          ],
+          [
+            'Bioimpedancia',
+            'Resistencia del cuerpo al paso de una corriente débil.',
+            'Básculas de casa y seguimiento cómodo.',
+            'Se altera con la hidratación, la comida y el ejercicio reciente.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿Dónde se mide la cintura?',
+            a: 'A la altura del ombligo, con la cinta horizontal y sin apretar, al final de una exhalación normal. No es la cintura del pantalón ni el punto más estrecho: el método Navy usa el perímetro abdominal a esa altura. Medir siempre en el mismo punto hace comparables las lecturas.',
+          },
+          {
+            q: '¿Por qué la cadera solo cuenta en mujeres?',
+            a: 'Porque la fórmula original de la Marina usa dos ecuaciones distintas. En hombres el reparto de grasa se deduce de cintura y cuello; en mujeres la cadera aporta la información que el cuerpo femenino guarda en glúteos y muslos. La calculadora ignora la cadera cuando eliges Hombre.',
+          },
+          {
+            q: '¿Qué precisión tiene el método?',
+            a: 'En población general el error típico ronda 3 o 4 puntos frente a una medición de referencia, y crece en personas muy musculadas o con mucha grasa. Sirve para seguir tendencias, no para comparar tu número con el de otra persona. Si necesitas precisión clínica, busca DEXA o un profesional.',
+          },
+          {
+            q: '¿Por qué me sale un valor distinto al de mi báscula?',
+            a: 'Porque usan métodos distintos. La bioimpedancia estima a partir de la resistencia del cuerpo y cambia con la hidratación; el método Navy usa perímetros. Dos técnicas pueden diferir varios puntos sin que ninguna esté rota. Elige una y repítela en las mismas condiciones.',
+          },
+          {
+            q: '¿Puedo usar la calculadora si tengo mucha masa muscular?',
+            a: 'Sí, pero interpreta el resultado con cuidado. Un culturista con cuello y cintura anchos puede salir más alto de lo que su grasa real indica, porque la fórmula no distingue músculo de grasa en el perímetro. En ese caso sirve más la tendencia que el valor absoluto.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Cuándo no sirve',
+        items: [
+          'No mide grasa: la estima a partir de perímetros y falla en cuerpos muy musculares o con obesidad marcada.',
+          'Una cinta mal colocada mueve el resultado varios puntos; la técnica importa tanto como la fórmula.',
+          'No sustituye una valoración clínica ni sirve para decidir sobre salud, embarazo o enfermedad.',
+          'La banda de clasificación es orientativa y no es un diagnóstico médico.',
+        ],
+      },
+      cta: 'Abrir la app',
+      back: 'Volver al inicio',
+    },
   },
 
   calculators: {
@@ -953,6 +1104,10 @@ export const es = {
       {
         title: 'Calculadora de macros',
         text: 'Calorías y reparto de proteína, grasa y carbohidratos.',
+      },
+      {
+        title: 'Calculadora de grasa Navy',
+        text: 'Porcentaje de grasa con cintura, cuello y cadera.',
       },
     ],
   },

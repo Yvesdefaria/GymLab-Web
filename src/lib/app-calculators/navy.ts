@@ -1,5 +1,11 @@
 // Calculadora Navy: estimación de % grasa corporal con método de la Marina.
 // Fórmulas oficiales de la U.S. Navy (sin picómetro).
+//
+// DESVIACIÓN CONOCIDA DE LA APP: la copia original convertía cm a pulgadas
+// (`/2.54`) y después aplicaba las constantes 495/1.0324/0.19077/0.15456, que son
+// la forma métrica. Eso subestimaba el resultado (12 % donde la fórmula métrica da
+// 18,3 %). Aquí se usan los perímetros en cm, como publica el método. La app sigue
+// con el bug y necesita la misma corrección.
 
 // Clasificación por rangos de % grasa. La tabla canónica vive en bodyComposition
 // (Jackson-Pollock) para que Navy y JP no den etiquetas distintas al mismo cuerpo.
@@ -36,25 +42,18 @@ const navyClassFromCategory: Record<BodyFatCategory, NavyClass> = {
 export const classifyNavy = (pct: number, sex: Sex): NavyClass =>
   navyClassFromCategory[bodyFatCategory(pct, sex === 'hombre' ? 'male' : 'female')]
 
-// Fórmula Navy para hombres: 495 / (1.0324 - 0.19077 × log10(cintura - cuello) + 0.15456 × log10(altura)) - 450
+// Fórmula Navy para hombres (perímetros en cm): 495 / (1.0324 - 0.19077 × log10(cintura - cuello) + 0.15456 × log10(altura)) - 450
 export const calcNavyMen = (heightCm: number, neckCm: number, waistCm: number): number => {
-  const h = heightCm / 2.54 // pulgadas
-  const n = neckCm / 2.54
-  const w = waistCm / 2.54
-  const diff = w - n
-  if (diff <= 0 || h <= 0) return 0
-  return 495 / (1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(h)) - 450
+  const diff = waistCm - neckCm
+  if (diff <= 0 || heightCm <= 0) return 0
+  return 495 / (1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(heightCm)) - 450
 }
 
-// Fórmula Navy para mujeres: 495 / (1.29579 - 0.35004 × log10(cintura + cadera - cuello) + 0.22100 × log10(altura)) - 450
+// Fórmula Navy para mujeres (perímetros en cm): 495 / (1.29579 - 0.35004 × log10(cintura + cadera - cuello) + 0.22100 × log10(altura)) - 450
 export const calcNavyWomen = (heightCm: number, neckCm: number, waistCm: number, hipCm: number): number => {
-  const h = heightCm / 2.54
-  const n = neckCm / 2.54
-  const w = waistCm / 2.54
-  const hp = hipCm / 2.54
-  const sum = w + hp - n
-  if (sum <= 0 || h <= 0) return 0
-  return 495 / (1.29579 - 0.35004 * Math.log10(sum) + 0.22100 * Math.log10(h)) - 450
+  const sum = waistCm + hipCm - neckCm
+  if (sum <= 0 || heightCm <= 0) return 0
+  return 495 / (1.29579 - 0.35004 * Math.log10(sum) + 0.22100 * Math.log10(heightCm)) - 450
 }
 
 // Calcula % grasa y clasificación.

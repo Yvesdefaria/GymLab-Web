@@ -926,6 +926,157 @@ export const en: Dict = {
       cta: 'Open the app',
       back: 'Back to home',
     },
+    navy: {
+      meta: {
+        title: 'Navy body fat calculator — GymLab',
+        description:
+          'Estimate your body fat with the Navy method from neck, waist and hip. Includes lean mass, fat mass and a classification band. Free, no account needed.',
+      },
+      label: 'Calculator',
+      title: 'Body fat calculator (Navy)',
+      sub: 'Your estimated body fat from a tape measure, plus lean mass and fat mass, with no account and no connection.',
+      form: {
+        legend: 'Your measurements',
+        sex: 'Sex',
+        sexHint: 'The formula changes with sex.',
+        sexOptions: {
+          male: 'Male',
+          female: 'Female',
+        },
+        height: 'Height',
+        heightUnit: 'cm',
+        heightHint: 'Height without shoes.',
+        neck: 'Neck',
+        neckUnit: 'cm',
+        neckHint: 'Around the narrowest part, without pulling the tape tight.',
+        waist: 'Waist',
+        waistUnit: 'cm',
+        waistHint: 'At the navel, at the end of a normal exhale.',
+        hip: 'Hip',
+        hipUnit: 'cm',
+        hipHint: 'At the widest point. Only used when you pick Female.',
+        weight: 'Weight',
+        weightUnit: 'kg',
+        weightHint: 'Optional: weight turns the percentage into lean mass and fat mass.',
+      },
+      result: {
+        legend: 'Your composition',
+        fatPct: 'Body fat',
+        classification: 'Classification',
+        lean: 'Lean mass',
+        fatMass: 'Fat mass',
+        unitPct: '%',
+        unitKg: 'kg',
+        categories: {
+          essential: 'Essential',
+          athletic: 'Athletic',
+          fitness: 'Fitness',
+          average: 'Average',
+          obese: 'High',
+        },
+        invalid:
+          'Check the measurements: the waist must be larger than the neck and every value must be greater than zero.',
+      },
+      definition: {
+        title: 'What this page works out',
+        body: [
+          'The calculator estimates body fat percentage with the United States Navy method. It uses four tape measurements: height, neck, waist and, for women, hip. With the optional weight it turns the percentage into kilos of lean mass and fat mass, and places the result in a classification band.',
+          'The Navy method was built to measure large groups without expensive equipment: a tape is enough. It does not measure fat directly; it infers it from how volume is shared between the trunk and the neck. That is why two people with the same waist can get different results when height changes, and why the number moves when a measurement is taken badly.',
+          'The figure is an estimate, not a diagnosis. The page shows it with its band and separates lean from fat mass so it can be tracked over time. What matters is not one reading today but the trend when measurements are always taken the same way: same tape, same posture and same time of day.',
+        ],
+      },
+      guide: {
+        label: 'Body recomposition guide',
+        text: 'explains how to trade fat for muscle and how to follow progress when the scales do not move.',
+      },
+      formula: {
+        title: 'The formula and its variables',
+        body: [
+          'The formula uses base-10 logarithms and measurements in centimetres. For men: 495 / (1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)) − 450. For women, the neck is subtracted from waist plus hip: 495 / (1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)) − 450.',
+          'The constants are the metric form of the method. Converting to inches first moves the result by several points, so the tape must be in centimetres. The calculator rounds the percentage to one decimal and kilos to one decimal.',
+        ],
+        expression:
+          'Men: 495 / (1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)) − 450 · Women: 495 / (1.29579 − 0.35004 × log10(waist + hip − neck) + 0.22100 × log10(height)) − 450',
+        variables: [
+          'waist: around the navel, at the end of a normal exhale.',
+          'neck: narrowest part, without pulling the tape tight.',
+          'hip: widest part of the glutes; only part of the women formula.',
+          'height: standing height without shoes, in centimetres.',
+          'weight: optional; multiplies the percentage into fat mass and lean mass.',
+          'Unit check: 180 cm, neck 40, waist 90 and 80 kg give 18.4%, 65.3 kg of lean mass and 14.7 kg of fat, in the Average band.',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'Take the example on the page: a man of 180 cm, neck 40 cm, waist 90 cm and 80 kg. Waist minus neck is 50 cm; the logarithm of 50 is 1.699 and that of 180 is 2.255. The denominator is 1.0324 − 0.3241 + 0.3486 = 1.0569 and the percentage is 495 / 1.0569 − 450 = 18.4%.',
+          'At that percentage, fat mass is 80 × 0.184 = 14.7 kg and lean mass is 80 − 14.7 = 65.3 kg. The band is Average, because for men 17 to 24% falls in that category. If the waist rises to 100 cm, the percentage goes to 25.2% and the band to High: ten centimetres of waist move almost seven points.',
+          'For women the formula adds hip and subtracts neck. For 165 cm, neck 32, waist 70, hip 95 and 60 kg: the sum is 133 cm, the denominator 1.0425 and the result 24.9%. Lean mass is 45.1 kg and fat mass 14.9 kg, in the Average band. With waist 80 and hip 105, the same weight rises to 34.8% and the band goes to High.',
+        ],
+      },
+      comparison: {
+        title: 'Navy, skinfolds and scales',
+        intro:
+          'Three common ways to estimate body fat. None measures fat directly; the equipment and the typical error change.',
+        head: ['Method', 'What it measures', 'When it helps', 'Where it fails'],
+        rows: [
+          [
+            'Navy method',
+            'Neck, waist and hip with a tape.',
+            'Frequent tracking with no costly gear or trained staff.',
+            'It depends on the tape and posture; clothes and the person measuring move it.',
+          ],
+          [
+            'Skinfolds (Jackson-Pollock)',
+            'Thickness of subcutaneous fat at 3 or 7 sites.',
+            'When a trained caliper user wants more detail by area.',
+            'Error grows with obesity and technique; it takes practice.',
+          ],
+          [
+            'Bioimpedance',
+            'The body resistance to a weak current.',
+            'Home scales and comfortable tracking.',
+            'Hydration, food and recent exercise all change it.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'Where is the waist measured?',
+            a: 'At the navel, with the tape level and not pulled tight, at the end of a normal exhale. It is not the trouser waist or the narrowest point: the Navy method uses the abdominal circumference at that height. Measuring the same spot every time keeps readings comparable.',
+          },
+          {
+            q: 'Why does the hip only count for women?',
+            a: 'Because the original Navy method uses two different equations. In men, fat distribution is inferred from waist and neck; in women the hip carries the information the female body stores in glutes and thighs. The calculator ignores the hip when you pick Male.',
+          },
+          {
+            q: 'How accurate is the method?',
+            a: 'In the general population the typical error is around 3 to 4 points against a reference measurement, and it grows in very muscular people or in people with a lot of fat. It is useful for trends, not for comparing your number with someone else. For clinical precision, look for DEXA or a professional.',
+          },
+          {
+            q: 'Why is it different from my scale?',
+            a: 'Because they use different methods. Bioimpedance estimates from the body resistance and changes with hydration; the Navy method uses tape measurements. Two techniques can differ by several points without either being broken. Pick one and repeat it under the same conditions.',
+          },
+          {
+            q: 'Can I use it if I carry a lot of muscle?',
+            a: 'Yes, but read the result with care. A bodybuilder with a thick neck and waist can come out higher than the real fat level, because the formula cannot tell muscle from fat inside the circumference. In that case the trend matters more than the absolute value.',
+          },
+        ],
+      },
+      limits: {
+        title: 'When it does not apply',
+        items: [
+          'It does not measure fat: it estimates it from circumferences and misses on very muscular or very high-fat bodies.',
+          'A badly placed tape moves the result several points; technique matters as much as the formula.',
+          'It is not a clinical assessment and cannot inform decisions about health, pregnancy or illness.',
+          'The classification band is a guide, not a medical diagnosis.',
+        ],
+      },
+      cta: 'Open the app',
+      back: 'Back to home',
+    },
   },
 
   calculators: {
@@ -954,6 +1105,10 @@ export const en: Dict = {
       {
         title: 'Macro calculator',
         text: 'Calories and a protein, fat and carb split.',
+      },
+      {
+        title: 'Navy body fat calculator',
+        text: 'Body fat from waist, neck and hip.',
       },
     ],
   },

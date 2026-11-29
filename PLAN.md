@@ -215,7 +215,10 @@ JSON-LD work is branch-only and pending delivery; it is not live.
   modifying it. The app-side Fase 146 is still 0/4 and has no `calculators.vectors.json`, so the nine
   pure functions were copied verbatim into `src/lib/app-calculators/` and the vectors were authored
   in the web. This deviates from “copy the app vectors verbatim” only because those vectors do not
-  exist; no formula was reimplemented. Evidence: commit `3a5e38f`; app HEAD `d32e7497`.
+  exist; no formula was reimplemented. One deliberate exception on 2026-11-29: `navy.ts` converted
+  cm to inches before applying the metric constants, so the web copy now uses centimetres and the
+  vectors were recomputed; the app bug is recorded for upstream. Evidence: commit `3a5e38f`; app
+  HEAD `d32e7497`.
 - [x] Copy the nine pure calculators (`oneRepMax`, `imc`, `tdee`, `macros`, `navy`, `bodyComposition`,
       `water`, `plates`, `converter`) read-only and keep the existing bilingual 1RM, BMI and TDEE
       pages. Evidence: `odd/tasks/app-calculators.md`.
@@ -226,7 +229,8 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       cases and 4–6 FAQs. Water is done: `odd/tasks/water-calculator.md`, commit `df6e192`.
 - [ ] Add one static page per remaining calculator in both locales with the bilingual/canonical
       contract and existing calculator JSON-LD; close when `npm run build` and `npm run check:i18n`
-      are green. Water pair shipped: `/es/calculadora-agua/` + `/en/water-intake-calculator/`.
+      are green. Shipped: water, macros and navy
+      (`/es/calculadora-agua/`, `-macros/`, `-grasa-navy/` and their English slugs).
 
 ### Phase 10 — Coupling audit and themeability (2026-11-16)
 

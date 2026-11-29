@@ -39,8 +39,8 @@ navigation and gate coverage.
 
 | ID | Spec | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| MACROS-1 | S1–S6 | inline | done | commit below; runtime 40/40 |
-| NAVY-1 | S1–S6 | inline | pending | — |
+| MACROS-1 | S1–S6 | inline | done | commit `2fd5f8e`; runtime 40/40 |
+| NAVY-1 | S1–S6 | inline | done | commit below; runtime 48/48 |
 | COMP-1 | S1–S6 | inline | pending | — |
 | PLATES-1 | S1–S6 | inline | pending | — |
 | CONVERTER-1 | S1–S6 | inline | pending | — |
@@ -54,3 +54,9 @@ navigation and gate coverage.
   content width at 360, so the page overflowed by 16 px. `minmax(0, 1fr)`, `min-width: 0` on the
   field and a shared input/select rule fixed it. The three older pages do not overflow at 360, so
   no page outside the shared chrome changed.
+- NAVY-1 (2026-11-29): the copied formula converted cm to inches before applying the metric Navy
+  constants, underestimating body fat by about six points and flipping the band. The owner chose to
+  fix the web copy: `navy.ts` now uses centimetres, the navy vectors were recomputed, and the app
+  bug is recorded in `odd/tasks/app-calculators.md` for upstream. Seed 180/40/90/80 now shows
+  18.4%, 65.3 kg lean and 14.7 kg fat in the Average band; a 10 cm waist increase moves it to
+  25.2% and High.

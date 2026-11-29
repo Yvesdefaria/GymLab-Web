@@ -1,0 +1,368 @@
+---
+// Navy body-fat calculator, rendered once per locale. The same numbers render on
+// the server and the bundled script recomputes them on input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '../../i18n';
+import { calcNavy, type Sex } from '../../lib/app-calculators/navy.ts';
+import { breadcrumbList, organization, webApplication, webSite } from '../../lib/schema';
+import '../../styles/calculator.css';
+
+export function getStaticPaths() {
+  // The English page lives at its own slug in `src/pages/en/`.
+  return [{ params: { lang: 'es' } }];
+}
+
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+const c = t.calc.navy;
+
+const GUIDE_SLUG = {
+  es: 'guia-definitiva-de-recomposicion-corporal',
+  en: 'body-recomposition-guide',
+};
+
+// Seed values, so the page answers something before the visitor types.
+const SEED_HEIGHT = 180;
+const SEED_NECK = 40;
+const SEED_WAIST = 90;
+const SEED_HIP = 95;
+const SEED_WEIGHT = 80;
+const SEED_SEX: Sex = 'hombre';
+
+const seed = calcNavy(
+  { sex: SEED_SEX, heightCm: SEED_HEIGHT, neckCm: SEED_NECK, waistCm: SEED_WAIST },
+  SEED_WEIGHT,
+);
+const fmt = (value: number): string => value.toLocaleString(lang, { maximumFractionDigits: 1 });
+---
+
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      webSite(lang),
+      webApplication(lang, calcPath(lang, 'navy'), c.title, c.meta.description),
+      breadcrumbList(lang, calcPath(lang, 'navy'), c.title),
+    ]}
+  />
+  <section class="floor-section calc-page" aria-labelledby="calc-title">
+    <div class="frame">
+      <header class="section-frame">
+        <div class="section-frame__rule">
+          <span class="section-frame__label">{c.label}</span>
+          <span class="section-frame__meta">Navy</span>
+        </div>
+        <h1 id="calc-title">{c.title}</h1>
+        <p class="calc-page__sub">{c.sub}</p>
+      </header>
+
+      <div class="calc-page__grid">
+        <form class="calc-form" id="navy-form" novalidate>
+          <fieldset>
+            <legend>{c.form.legend}</legend>
+
+            <label for="navy-sex">{c.form.sex}</label>
+            <div class="calc-form__field">
+              <select id="navy-sex" name="sex" aria-describedby="navy-sex-hint">
+                <option value="hombre" selected={SEED_SEX === 'hombre'}>{c.form.sexOptions.male}</option>
+                <option value="mujer" selected={SEED_SEX === 'mujer'}>{c.form.sexOptions.female}</option>
+              </select>
+            </div>
+            <p class="calc-form__hint" id="navy-sex-hint">{c.form.sexHint}</p>
+
+            <label for="navy-height">{c.form.height}</label>
+            <div class="calc-form__field">
+              <input
+                id="navy-height"
+                name="height"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                value={SEED_HEIGHT}
+                aria-describedby="navy-height-hint"
+              />
+              <span class="calc-form__unit">{c.form.heightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="navy-height-hint">{c.form.heightHint}</p>
+
+            <label for="navy-neck">{c.form.neck}</label>
+            <div class="calc-form__field">
+              <input
+                id="navy-neck"
+                name="neck"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_NECK}
+                aria-describedby="navy-neck-hint"
+              />
+              <span class="calc-form__unit">{c.form.neckUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="navy-neck-hint">{c.form.neckHint}</p>
+
+            <label for="navy-waist">{c.form.waist}</label>
+            <div class="calc-form__field">
+              <input
+                id="navy-waist"
+                name="waist"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WAIST}
+                aria-describedby="navy-waist-hint"
+              />
+              <span class="calc-form__unit">{c.form.waistUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="navy-waist-hint">{c.form.waistHint}</p>
+
+            <label for="navy-hip">{c.form.hip}</label>
+            <div class="calc-form__field">
+              <input
+                id="navy-hip"
+                name="hip"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_HIP}
+                aria-describedby="navy-hip-hint"
+              />
+              <span class="calc-form__unit">{c.form.hipUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="navy-hip-hint">{c.form.hipHint}</p>
+
+            <label for="navy-weight">{c.form.weight}</label>
+            <div class="calc-form__field">
+              <input
+                id="navy-weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WEIGHT}
+                aria-describedby="navy-weight-hint"
+              />
+              <span class="calc-form__unit">{c.form.weightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="navy-weight-hint">{c.form.weightHint}</p>
+          </fieldset>
+        </form>
+
+        <aside class="calc-result" aria-labelledby="navy-result-title">
+          <h2 id="navy-result-title">{c.result.legend}</h2>
+
+          <dl class="calc-result__list" aria-live="polite">
+            <div class="calc-result__row calc-result__row--lead">
+              <dt>{c.result.fatPct}</dt>
+              <dd>
+                <output id="navy-fat-pct">{fmt(seed.bodyFatPct)}</output>
+                {' '}{c.result.unitPct}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.classification}</dt>
+              <dd>
+                <output
+                  id="navy-class"
+                  data-essential={c.result.categories.essential}
+                  data-athletic={c.result.categories.athletic}
+                  data-fitness={c.result.categories.fitness}
+                  data-average={c.result.categories.average}
+                  data-obese={c.result.categories.obese}
+                >{c.result.categories[seed.classification]}</output>
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.lean}</dt>
+              <dd>
+                <output id="navy-lean">{seed.leanMassKg === null ? '—' : fmt(seed.leanMassKg)}</output>
+                {' '}{c.result.unitKg}
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.fatMass}</dt>
+              <dd>
+                <output id="navy-fat-mass">{seed.fatMassKg === null ? '—' : fmt(seed.fatMassKg)}</output>
+                {' '}{c.result.unitKg}
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            class="calc-result__note"
+            id="navy-note"
+            role="status"
+            data-invalid={c.result.invalid}
+            hidden
+          ></p>
+        </aside>
+      </div>
+
+      <div class="calc-page__prose">
+        <section aria-labelledby="navy-definition" data-calc-section="definition">
+          <h2 id="navy-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
+        </section>
+
+        <section aria-labelledby="navy-formula" data-calc-section="formula">
+          <h2 id="navy-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="navy-example" data-calc-section="example">
+          <h2 id="navy-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="navy-comparison" data-calc-section="comparison">
+          <h2 id="navy-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="navy-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="navy-faq" data-calc-section="faqs">
+          <h2 id="navy-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="navy-limits" data-calc-section="limits">
+          <h2 id="navy-limits">{c.limits.title}</h2>
+          <ul>
+            {c.limits.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="calc-page__actions">
+        <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
+        <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
+      </div>
+
+      <nav class="calc-page__related" aria-label={t.calculators.label}>
+        {
+          CALC_ROUTE_IDS.map((id, index) =>
+            id === 'navy' ? null : (
+              <a href={localePath(lang, calcPath(lang, id))}>{t.calculators.items[index].title}</a>
+            ),
+          )
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calcNavy } from '../../lib/app-calculators/navy.ts';
+
+  const sexSelect = document.querySelector('#navy-sex');
+  const heightInput = document.querySelector('#navy-height');
+  const neckInput = document.querySelector('#navy-neck');
+  const waistInput = document.querySelector('#navy-waist');
+  const hipInput = document.querySelector('#navy-hip');
+  const weightInput = document.querySelector('#navy-weight');
+  const pctOut = document.querySelector('#navy-fat-pct');
+  const classOut = document.querySelector('#navy-class');
+  const leanOut = document.querySelector('#navy-lean');
+  const fatOut = document.querySelector('#navy-fat-mass');
+  const note = document.querySelector('#navy-note');
+  const form = document.querySelector('#navy-form');
+
+  const locale = document.documentElement.lang || 'es';
+  const fmt = (value) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
+  const invalid = note?.getAttribute('data-invalid') ?? '';
+
+  const clear = () => {
+    for (const node of [pctOut, classOut, leanOut, fatOut]) {
+      if (node) node.textContent = '—';
+    }
+    if (note) {
+      note.textContent = invalid;
+      note.hidden = false;
+    }
+  };
+
+  const update = () => {
+    if (!sexSelect || !heightInput || !neckInput || !waistInput || !hipInput) return;
+    if (!pctOut || !classOut || !leanOut || !fatOut || !note) return;
+
+    const sex = sexSelect.value;
+    const height = Number(heightInput.value);
+    const neck = Number(neckInput.value);
+    const waist = Number(waistInput.value);
+    const hip = Number(hipInput.value);
+    const weight = Number(weightInput?.value ?? 0);
+
+    const needed = [height, neck, waist, sex === 'mujer' ? hip : 1];
+    if (needed.some((value) => !Number.isFinite(value) || value <= 0)) {
+      clear();
+      return;
+    }
+
+    const result = calcNavy(
+      { sex, heightCm: height, neckCm: neck, waistCm: waist, hipCm: sex === 'mujer' ? hip : undefined },
+      Number.isFinite(weight) && weight > 0 ? weight : undefined,
+    );
+
+    if (!Number.isFinite(result.bodyFatPct) || result.bodyFatPct <= 0) {
+      clear();
+      return;
+    }
+
+    pctOut.textContent = fmt(result.bodyFatPct);
+    classOut.textContent = classOut.getAttribute(`data-${result.classification}`) ?? '';
+    leanOut.textContent = result.leanMassKg === null ? '—' : fmt(result.leanMassKg);
+    fatOut.textContent = result.fatMassKg === null ? '—' : fmt(result.fatMassKg);
+    note.textContent = '';
+    note.hidden = true;
+  };
+
+  for (const input of [heightInput, neckInput, waistInput, hipInput, weightInput]) {
+    input?.addEventListener('input', update);
+  }
+  sexSelect?.addEventListener('change', update);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>
