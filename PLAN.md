@@ -378,7 +378,8 @@ analytics, not a technical debt.
 
 - [ ] **Web Analytics beacon on `app.gymlab.dev`** — **blocked by decision, not technique**: it is a new
       collection that the privacy policy and Play Data Safety do not declare yet, and the app repo
-      requires an approved manual push. The three steps go together.
+      requires an approved manual push. The three steps go together. Owner chose to pause it on
+      2026-11-29; revisit only if app analytics becomes a requirement.
 - [ ] **Re-measure with the SQL API**: cache hit ratio and 404 volume after the WAF, plus the effect of
       the new `/assets/*` rate-limit exclusion. The 6,551 404s (39%) in `COMPLETED.md` Appendix B predate
       the WAF, so the next reading should drop hard.
