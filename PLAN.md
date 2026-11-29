@@ -196,8 +196,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       `src/lib/calculators.ts`; do not build a universal page component. Done: the chrome now lives
       in `src/styles/calculator.css`, imported by all nine calculator pages; the fold removed 806
       duplicated lines. Evidence: commit `e196149`, `odd/tasks/design-coupling.md` DC-5.
-- [ ] Keep the composition: `BaseLayout` → Header/Footer; `ArticleLayout`/`LegalLayout` →
-      `BaseLayout`; no page-level chrome. Header/Footer changes remain one-file changes.
+- [x] Keep the composition: `BaseLayout` → Header/Footer; `ArticleLayout`/`LegalLayout` →
+      `BaseLayout`; no page-level chrome. Header/Footer changes remain one-file changes. Every page
+      style now lives in `src/styles/` and `check:design` rejects a page-level `<style>` block.
 - **Trap:** a template defect multiplies across bulk content; the pilot and hub are historical
   milestones, not pending delivery steps.
 
