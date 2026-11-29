@@ -48,7 +48,7 @@ The design tokens are the palette source of truth, but components still carry li
 
 - [x] **DC-1** — Document the coupling inventory, tokenize every literal colour except the meta exception, and enforce the gate.
 - [x] **DC-2** — Move the article chrome to `src/styles/article.css`, strip the `:global(...)` wrappers and extend the design gate.
-- [x] **DC-5** — Fold the three calculator pages onto the shared `src/styles/calculator.css` and reject page-level `<style>` blocks outside the two documented exceptions.
+- [x] **DC-5** — Fold the three calculator pages onto the shared `src/styles/calculator.css` and reject page-level `<style>` blocks, first outside two allowlisted exceptions and then everywhere after DC-6.
 
 ## Acceptance criteria
 
@@ -262,8 +262,18 @@ A content migration is required when:
   moves from the 16 px browser default to the same 1.25rem as its inputs.
 - `npm run verify` green: 40,137 copy, 44 Astro files, 63 vectors, 1,604 pages, 41,350 i18n checks.
 
+## DC-6 — Last page-level styles
+
+- Move `404.astro` (42 lines) to `src/styles/notfound.css` and `[lang]/guias.astro` (143 lines) to
+  `src/styles/guides.css`. The hub's only unscoped selector, `.section-frame h1`, becomes
+  `.guides-hub .section-frame h1` so it cannot touch the calculator pages that share the class.
+- `check:design` now has no allowlist: any page-level `<style>` fails.
+- Proof: computed styles and bounding rects for 16 selectors on `/404.html` and `/es/guias/` at
+  360, 768 and 1280, before and after → **0 differences**.
+- Final `npm run verify`: 40,137 copy, 44 Astro files, 63 vectors, 1,604 pages, 41,350 i18n checks.
+
 ## Next step
 
-DC-1, DC-2, DC-3 and DC-5 are implemented and verified on `feat/article-structured-data`; all are
-branch-only and pending delivery. The content → layout contract is written above. The remaining
-optional item is the `related: []` editorial override for RelatedGuides.
+DC-1, DC-2, DC-3, DC-5 and DC-6 are implemented and verified on
+`feat/article-structured-data`; all are branch-only and pending delivery. The content → layout
+contract is written above, and every page now composes global stylesheets.

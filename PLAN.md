@@ -270,8 +270,9 @@ change.
       `npm run check:design` inside `npm run verify` before the build. It scans `src/**/*.astro` for
       hex colours and fails with `file:line`; only the `BaseLayout` `theme-color` meta is allowed.
 - [x] Extend the design gate to page-level `<style>` blocks outside the allowed files, so the coupling
-      cannot creep back between redesigns. `404.astro` and `[lang]/guias.astro` stay allowlisted until
-      their own pass; every other page fails. Evidence: commit `e196149`.
+      cannot creep back between redesigns. The 404 and guides-hub blocks moved to
+      `src/styles/notfound.css` and `src/styles/guides.css`, so the gate has no allowlist left: every
+      page fails on a `<style>` block. Evidence: commits `e196149`, `31eaa90`.
 - [x] Fold the three calculator pages onto the shared chrome scoped in Phase 7; do not build a
       universal page component. Evidence: commit `e196149`; computed-style probe at 360 and 1280
       before/after.
