@@ -34,12 +34,14 @@
 - [Calculadora de agua](https://gymlab.dev/es/calculadora-agua/): daily water from weight and exercise.
 - [Calculadora de macros](https://gymlab.dev/es/calculadora-macros/): calories and a protein, fat and carb split by goal.
 - [Calculadora de grasa Navy](https://gymlab.dev/es/calculadora-grasa-navy/): body fat from neck, waist and hip.
+- [Calculadora de composición corporal](https://gymlab.dev/es/composicion-corporal/): waist-to-height and waist-to-hip ratios.
 - [BMI calculator](https://gymlab.dev/en/bmi-calculator/): body mass index from height and weight.
 - [One-rep max calculator](https://gymlab.dev/en/one-rep-max-calculator/): one-rep max estimate from a weight and rep count.
 - [Calorie calculator](https://gymlab.dev/en/calorie-calculator/): daily calorie needs (TDEE): maintenance, deficit and surplus.
 - [Water intake calculator](https://gymlab.dev/en/water-intake-calculator/): daily water from weight and exercise.
 - [Macro calculator](https://gymlab.dev/en/macro-calculator/): calories and a protein, fat and carb split by goal.
 - [Navy body fat calculator](https://gymlab.dev/en/navy-body-fat-calculator/): body fat from neck, waist and hip.
+- [Body composition calculator](https://gymlab.dev/en/body-composition-calculator/): waist-to-height and waist-to-hip ratios.
 
 ## Legal
 

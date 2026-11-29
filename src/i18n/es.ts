@@ -1076,6 +1076,147 @@ export const es = {
       cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
+    bodyComp: {
+      meta: {
+        title: 'Calculadora de composición corporal — GymLab',
+        description:
+          'Calcula los ratios cintura-altura y cintura-cadera y su banda de riesgo. Solo necesitas altura, cintura y cadera, sin báscula. Gratis, sin cuenta ni conexión.',
+      },
+      label: 'Calculadora',
+      title: 'Composición corporal por ratios',
+      sub: 'Tu riesgo por cintura con dos ratios: cintura-altura y cintura-cadera, sin cuenta y sin conexión.',
+      form: {
+        legend: 'Tus medidas',
+        sex: 'Sexo',
+        sexHint: 'El ratio cintura-cadera usa umbrales distintos en hombres y mujeres.',
+        sexOptions: {
+          male: 'Hombre',
+          female: 'Mujer',
+        },
+        height: 'Altura',
+        heightUnit: 'cm',
+        heightHint: 'Altura sin calzado.',
+        waist: 'Cintura',
+        waistUnit: 'cm',
+        waistHint: 'A la altura del ombligo, al final de una exhalación normal.',
+        hip: 'Cadera',
+        hipUnit: 'cm',
+        hipHint: 'En la parte más ancha de los glúteos.',
+      },
+      result: {
+        legend: 'Tus ratios',
+        whtr: 'Cintura-altura',
+        whr: 'Cintura-cadera',
+        categories: {
+          saludable: 'Saludable',
+          riesgoAumentado: 'Riesgo aumentado',
+          riesgoAlto: 'Riesgo alto',
+          bajo: 'Riesgo bajo',
+          moderado: 'Riesgo moderado',
+          alto: 'Riesgo alto',
+        },
+        invalid:
+          'Revisa las medidas: altura, cintura y cadera deben ser mayores que cero.',
+      },
+      definition: {
+        title: 'Qué calcula esta página',
+        body: [
+          'La calculadora reparte el riesgo de la grasa abdominal en dos ratios. El primero, cintura-altura, divide el perímetro de la cintura por la altura. El segundo, cintura-cadera, divide la cintura por la cadera y describe dónde se acumula la grasa: más en el tronco o más en la cadera y los muslos.',
+          'Ambos ratios se calculan con una cinta y sin báscula. El cintura-altura es el que mejor funciona como criba en población general: un valor por encima de 0,5 significa que la cintura supera la mitad de la altura, y el riesgo sube a partir de 0,6. El cintura-cadera cambia de umbral según el sexo, porque el cuerpo femenino guarda más grasa en la cadera.',
+          'La página devuelve el número con dos decimales y su banda. No mide grasa corporal ni sustituye una analítica: es una señal barata y repetible para seguir en el tiempo. Si el valor se mueve, se mueve despacio; una semana no cambia nada, tres meses sí.',
+        ],
+      },
+      guide: {
+        label: 'Enfermedades del exceso de grasa',
+        text: 'explica por qué la grasa abdominal pesa más que el peso total y qué marcadores conviene vigilar.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'El ratio cintura-altura es cintura / altura, con las dos medidas en centímetros. Para 180 cm y 90 cm de cintura, el resultado es 0,5. La banda es saludable hasta 0,5, riesgo aumentado hasta 0,6 y riesgo alto por encima de 0,6.',
+          'El ratio cintura-cadera es cintura / cadera. Para 90 y 100 cm, el resultado es 0,9. En hombres la banda es riesgo bajo por debajo de 0,9, moderado hasta 1,0 y alto desde 1,0; en mujeres los cortes bajan a 0,8 y 0,9. La calculadora redondea ambos ratios a dos decimales.',
+        ],
+        expression:
+          'Cintura-altura = cintura / altura · Cintura-cadera = cintura / cadera · Bandas WHtR: ≤0,5 saludable · ≤0,6 riesgo aumentado · >0,6 riesgo alto',
+        variables: [
+          'cintura: perímetro a la altura del ombligo, al final de una exhalación normal.',
+          'altura: talla sin calzado, en centímetros.',
+          'cadera: parte más ancha de los glúteos, con la cinta horizontal.',
+          'sexo: cambia los cortes del ratio cintura-cadera, no los del cintura-altura.',
+          'Comprobación: 180 cm, cintura 90 y cadera 100 dan 0,5 (saludable) y 0,9 (riesgo moderado en hombres).',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'El ejemplo que aparece al abrir la página es un hombre de 180 cm con cintura de 90 cm y cadera de 100 cm. El ratio cintura-altura es 90 / 180 = 0,5, justo en el límite de la banda saludable. El ratio cintura-cadera es 90 / 100 = 0,9, que en hombres cae en riesgo moderado.',
+          'Si la cintura sube a 110 cm y la cadera a 105, el cintura-altura pasa a 0,61 y el cintura-cadera a 1,05: las dos bandas cambian a riesgo alto. Diez centímetros de cintura mueven el primer ratio seis centésimas, suficiente para cruzar el corte de 0,6.',
+          'En una mujer de 165 cm, cintura 80 y cadera 105, el cintura-altura es 0,48 (saludable) y el cintura-cadera 0,76, que en mujeres es riesgo bajo porque queda por debajo de 0,8. El mismo 0,76 en un hombre también sería bajo, pero el corte del moderado está en 0,9: por eso el sexo cambia la lectura del segundo ratio.',
+        ],
+      },
+      comparison: {
+        title: 'Dos ratios y la báscula',
+        intro:
+          'Tres formas de mirar el riesgo sin análisis de laboratorio. Ninguna mide grasa directamente; cada una responde a una pregunta distinta.',
+        head: ['Medida', 'Qué pregunta responde', 'Cuándo ayuda', 'Dónde falla'],
+        rows: [
+          [
+            'Cintura-altura (WHtR)',
+            '¿La grasa abdominal es grande para tu talla?',
+            'Criba rápida y seguimiento con una cinta, sin báscula.',
+            'No distingue masa muscular de grasa en el perímetro.',
+          ],
+          [
+            'Cintura-cadera (WHR)',
+            '¿Dónde se acumula la grasa, tronco o cadera?',
+            'Para ver el patrón de distribución y su cambio con el tiempo.',
+            'Cambia con la postura y con el punto donde se mide la cadera.',
+          ],
+          [
+            'Peso y IMC',
+            '¿Cuánto pesas para tu altura?',
+            'Contexto general y comparación con el histórico propio.',
+            'No distingue músculo de grasa ni dónde está la grasa.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿Por qué la cintura-altura es mejor que el IMC?',
+            a: 'Porque el IMC reparte el peso entre la altura sin saber dónde está la grasa. Dos personas con el mismo IMC pueden tener riesgos distintos si una acumula grasa en el abdomen. El ratio cintura-altura mira justo esa zona, que es la que más se asocia al riesgo metabólico, y se calcula con una cinta.',
+          },
+          {
+            q: '¿Dónde se mide exactamente la cintura?',
+            a: 'A la altura del ombligo, con la cinta horizontal y sin apretar, al final de una exhalación normal. No sirve la cintura del pantalón. Si el abdomen es muy prominente, la cinta puede quedar algo inclinada; mantén el mismo punto y la misma postura para que las lecturas sean comparables.',
+          },
+          {
+            q: '¿Qué ratio importa más?',
+            a: 'Para una criba rápida, el cintura-altura. Para entender el patrón de distribución, el cintura-cadera. Los dos juntos dan más información que cualquiera por separado, pero ninguno es un diagnóstico. Si uno sale alto y el otro normal, la señal de alarma es la cintura.',
+          },
+          {
+            q: '¿Los umbrales valen para todas las personas?',
+            a: 'Son umbrales poblacionales y pueden no ajustarse a personas muy musculadas, embarazadas o con condiciones que alteran la distribución de grasa. En esos casos el número sirve como referencia, no como veredicto. Un profesional puede interpretarlo con más contexto.',
+          },
+          {
+            q: '¿Cuánto tengo que esperar para ver un cambio?',
+            a: 'Los ratios se mueven despacio. Una pérdida de grasa real de uno o dos kilos puede no cambiar el número en dos semanas; en tres meses suele notarse. Mide siempre en las mismas condiciones y compara tendencias, no lecturas aisladas.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Cuándo no sirve',
+        items: [
+          'No mide grasa corporal: estima riesgo a partir de perímetros y falla en cuerpos muy musculares o edematosos.',
+          'Una cinta mal colocada o una exhalación distinta cambian el resultado; la técnica importa.',
+          'No sustituye una analítica ni una valoración clínica del riesgo cardiometabólico.',
+          'Las bandas son orientativas y no son un diagnóstico médico.',
+        ],
+      },
+      cta: 'Abrir la app',
+      back: 'Volver al inicio',
+    },
   },
 
   calculators: {
@@ -1108,6 +1249,10 @@ export const es = {
       {
         title: 'Calculadora de grasa Navy',
         text: 'Porcentaje de grasa con cintura, cuello y cadera.',
+      },
+      {
+        title: 'Calculadora de composición corporal',
+        text: 'Ratios cintura-altura y cintura-cadera.',
       },
     ],
   },

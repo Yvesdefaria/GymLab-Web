@@ -54,6 +54,7 @@ export type RouteId =
   | 'water'
   | 'macros'
   | 'navy'
+  | 'bodyComp'
   | 'guides';
 
 export const ROUTES: Record<RouteId, Record<Lang, string>> = {
@@ -66,11 +67,20 @@ export const ROUTES: Record<RouteId, Record<Lang, string>> = {
   water: { es: '/calculadora-agua', en: '/water-intake-calculator' },
   macros: { es: '/calculadora-macros', en: '/macro-calculator' },
   navy: { es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
+  bodyComp: { es: '/composicion-corporal', en: '/body-composition-calculator' },
   guides: { es: '/guias', en: '/guides' },
 };
 
 /** Calculator route ids, in the order of `calculators.items` in the dictionaries. */
-export const CALC_ROUTE_IDS = ['oneRm', 'bmi', 'calories', 'water', 'macros', 'navy'] as const;
+export const CALC_ROUTE_IDS = [
+  'oneRm',
+  'bmi',
+  'calories',
+  'water',
+  'macros',
+  'navy',
+  'bodyComp',
+] as const;
 export type CalcRouteId = (typeof CALC_ROUTE_IDS)[number];
 
 /** The URL path for one calculator in one locale. */

@@ -28,6 +28,8 @@ const PAGES = [
   ['en', '/en/macro-calculator/'],
   ['es', '/es/calculadora-grasa-navy/'],
   ['en', '/en/navy-body-fat-calculator/'],
+  ['es', '/es/composicion-corporal/'],
+  ['en', '/en/body-composition-calculator/'],
   ['es', '/es/guias/'],
   ['en', '/en/guides/'],
   ...ARTICLE_PAIRS.flatMap(([es, en]) => [
@@ -50,6 +52,7 @@ const ROUTES = {
   water: { es: '/calculadora-agua', en: '/water-intake-calculator' },
   macros: { es: '/calculadora-macros', en: '/macro-calculator' },
   navy: { es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
+  bodyComp: { es: '/composicion-corporal', en: '/body-composition-calculator' },
   guides: { es: '/guias', en: '/guides' },
   ...Object.fromEntries(
     ARTICLE_PAIRS.map(([es, en]) => [`article:${es.slice(1)}`, { es, en }]),
@@ -264,12 +267,14 @@ if (!existsSync(llmsFile)) {
     '/es/calculadora-agua/',
     '/es/calculadora-macros/',
     '/es/calculadora-grasa-navy/',
+    '/es/composicion-corporal/',
     '/en/bmi-calculator/',
     '/en/one-rep-max-calculator/',
     '/en/calorie-calculator/',
     '/en/water-intake-calculator/',
     '/en/macro-calculator/',
     '/en/navy-body-fat-calculator/',
+    '/en/body-composition-calculator/',
     '/es/privacidad/',
     '/es/terminos/',
     '/en/privacidad/',
@@ -501,6 +506,16 @@ const CALC_PAGES = [
     term: 'body fat',
     guide: '/en/body-recomposition-guide/',
   },
+  {
+    path: '/es/composicion-corporal/',
+    term: 'cintura',
+    guide: '/es/enfermedades-exceso-grasa/',
+  },
+  {
+    path: '/en/body-composition-calculator/',
+    term: 'waist',
+    guide: '/en/diseases-from-excess-fat/',
+  },
 ];
 
 for (const { path, term, guide } of CALC_PAGES) {
@@ -624,6 +639,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
   'water',
   'macros',
   'navy',
+  'bodyComp',
   'guides',
 ]);
 
@@ -766,6 +782,7 @@ const CALC_ROUTES = [
   { id: 'water', es: '/calculadora-agua', en: '/water-intake-calculator' },
   { id: 'macros', es: '/calculadora-macros', en: '/macro-calculator' },
   { id: 'navy', es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
+  { id: 'bodyComp', es: '/composicion-corporal', en: '/body-composition-calculator' },
 ];
 
 // The calculator pair only works both ways: each guide must open its calculator.

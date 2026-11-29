@@ -1077,6 +1077,146 @@ export const en: Dict = {
       cta: 'Open the app',
       back: 'Back to home',
     },
+    bodyComp: {
+      meta: {
+        title: 'Body composition calculator — GymLab',
+        description:
+          'Work out your waist-to-height and waist-to-hip ratios and their risk band. All you need is height, waist and hip, no scales. Free, no account or connection.',
+      },
+      label: 'Calculator',
+      title: 'Body composition by ratios',
+      sub: 'Your waist risk in two ratios: waist-to-height and waist-to-hip, with no account and no connection.',
+      form: {
+        legend: 'Your measurements',
+        sex: 'Sex',
+        sexHint: 'The waist-to-hip ratio uses different cut-offs for men and women.',
+        sexOptions: {
+          male: 'Male',
+          female: 'Female',
+        },
+        height: 'Height',
+        heightUnit: 'cm',
+        heightHint: 'Height without shoes.',
+        waist: 'Waist',
+        waistUnit: 'cm',
+        waistHint: 'At the navel, at the end of a normal exhale.',
+        hip: 'Hip',
+        hipUnit: 'cm',
+        hipHint: 'At the widest part of the glutes.',
+      },
+      result: {
+        legend: 'Your ratios',
+        whtr: 'Waist-to-height',
+        whr: 'Waist-to-hip',
+        categories: {
+          saludable: 'Healthy',
+          riesgoAumentado: 'Increased risk',
+          riesgoAlto: 'High risk',
+          bajo: 'Low risk',
+          moderado: 'Moderate risk',
+          alto: 'High risk',
+        },
+        invalid: 'Check the measurements: height, waist and hip must all be greater than zero.',
+      },
+      definition: {
+        title: 'What this page works out',
+        body: [
+          'The calculator splits abdominal fat risk into two ratios. The first, waist-to-height, divides the waist circumference by height. The second, waist-to-hip, divides waist by hip and describes where fat builds up: more around the trunk or more around the hips and thighs.',
+          'Both ratios need a tape and no scales. Waist-to-height works best as a screen in the general population: a value above 0.5 means the waist is more than half the height, and risk rises from 0.6. Waist-to-hip uses different cut-offs for each sex, because the female body stores more fat at the hip.',
+          'The page returns the number with two decimals and its band. It does not measure body fat and does not replace a blood test: it is a cheap, repeatable signal to follow over time. If the number moves, it moves slowly; one week changes nothing, three months does.',
+        ],
+      },
+      guide: {
+        label: 'Diseases from excess fat',
+        text: 'explains why abdominal fat matters more than total weight and which markers are worth watching.',
+      },
+      formula: {
+        title: 'The formula and its variables',
+        body: [
+          'Waist-to-height is waist / height, both in centimetres. For 180 cm and a 90 cm waist, the result is 0.5. The band is healthy up to 0.5, increased risk up to 0.6 and high risk above 0.6.',
+          'Waist-to-hip is waist / hip. For 90 and 100 cm, the result is 0.9. For men the band is low risk below 0.9, moderate up to 1.0 and high from 1.0; for women the cuts drop to 0.8 and 0.9. The calculator rounds both ratios to two decimals.',
+        ],
+        expression:
+          'Waist-to-height = waist / height · Waist-to-hip = waist / hip · WHtR bands: ≤0.5 healthy · ≤0.6 increased risk · >0.6 high risk',
+        variables: [
+          'waist: around the navel, at the end of a normal exhale.',
+          'height: standing height without shoes, in centimetres.',
+          'hip: widest part of the glutes, with the tape level.',
+          'sex: changes the waist-to-hip cut-offs, not the waist-to-height ones.',
+          'Unit check: 180 cm, waist 90 and hip 100 give 0.5 (healthy) and 0.9 (moderate risk for men).',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'The example on the page is a man of 180 cm with a 90 cm waist and a 100 cm hip. Waist-to-height is 90 / 180 = 0.5, right at the edge of the healthy band. Waist-to-hip is 90 / 100 = 0.9, which falls in moderate risk for men.',
+          'If the waist rises to 110 cm and the hip to 105, waist-to-height goes to 0.61 and waist-to-hip to 1.05: both bands move to high risk. Ten centimetres of waist move the first ratio six hundredths, enough to cross the 0.6 cut.',
+          'For a woman of 165 cm, waist 80 and hip 105, waist-to-height is 0.48 (healthy) and waist-to-hip 0.76, which is low risk for women because it stays below 0.8. The same 0.76 in a man would also be low, but the moderate cut sits at 0.9: that is why sex changes how the second ratio reads.',
+        ],
+      },
+      comparison: {
+        title: 'Two ratios and the scales',
+        intro:
+          'Three ways to look at risk without a lab test. None measures fat directly; each answers a different question.',
+        head: ['Measure', 'What it answers', 'When it helps', 'Where it fails'],
+        rows: [
+          [
+            'Waist-to-height (WHtR)',
+            'Is abdominal fat large for your height?',
+            'Quick screening and tracking with a tape, no scales.',
+            'It cannot tell muscle from fat inside the circumference.',
+          ],
+          [
+            'Waist-to-hip (WHR)',
+            'Where does fat build up, trunk or hip?',
+            'To see the distribution pattern and how it changes over time.',
+            'It moves with posture and with the spot where the hip is measured.',
+          ],
+          [
+            'Weight and BMI',
+            'How heavy are you for your height?',
+            'General context and comparison with your own history.',
+            'It cannot tell muscle from fat or where the fat sits.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'Why is waist-to-height better than BMI?',
+            a: 'Because BMI spreads weight over height without knowing where the fat is. Two people with the same BMI can carry different risk if one stores fat around the abdomen. Waist-to-height looks at that area, which is the one most linked to metabolic risk, and needs only a tape.',
+          },
+          {
+            q: 'Where exactly is the waist measured?',
+            a: 'At the navel, with the tape level and not pulled tight, at the end of a normal exhale. The trouser waist does not count. If the abdomen is very prominent the tape may sit slightly angled; keep the same spot and posture so readings stay comparable.',
+          },
+          {
+            q: 'Which ratio matters more?',
+            a: 'For a quick screen, waist-to-height. To understand the distribution pattern, waist-to-hip. Together they say more than either alone, but neither is a diagnosis. If one is high and the other normal, the warning sign is the waist.',
+          },
+          {
+            q: 'Do the cut-offs apply to everyone?',
+            a: 'They are population cut-offs and may not fit very muscular people, pregnant people or conditions that change fat distribution. In those cases the number is a reference, not a verdict. A professional can read it with more context.',
+          },
+          {
+            q: 'How long before a change shows?',
+            a: 'The ratios move slowly. A real loss of one or two kilos of fat may not change the number in two weeks; in three months it usually shows. Always measure under the same conditions and compare trends, not single readings.',
+          },
+        ],
+      },
+      limits: {
+        title: 'When it does not apply',
+        items: [
+          'It does not measure body fat: it estimates risk from circumferences and misses on very muscular or swollen bodies.',
+          'A badly placed tape or a different exhale changes the result; technique matters.',
+          'It is not a substitute for a blood test or a clinical assessment of cardiometabolic risk.',
+          'The bands are a guide, not a medical diagnosis.',
+        ],
+      },
+      cta: 'Open the app',
+      back: 'Back to home',
+    },
   },
 
   calculators: {
@@ -1109,6 +1249,10 @@ export const en: Dict = {
       {
         title: 'Navy body fat calculator',
         text: 'Body fat from waist, neck and hip.',
+      },
+      {
+        title: 'Body composition calculator',
+        text: 'Waist-to-height and waist-to-hip ratios.',
       },
     ],
   },

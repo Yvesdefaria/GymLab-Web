@@ -40,8 +40,8 @@ navigation and gate coverage.
 | ID | Spec | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | MACROS-1 | S1–S6 | inline | done | commit `2fd5f8e`; runtime 40/40 |
-| NAVY-1 | S1–S6 | inline | done | commit below; runtime 48/48 |
-| COMP-1 | S1–S6 | inline | pending | — |
+| NAVY-1 | S1–S6 | inline | done | commit `bde77f8`; runtime 48/48 |
+| COMP-1 | S1–S6 | inline | done | commit below; runtime 56/56 |
 | PLATES-1 | S1–S6 | inline | pending | — |
 | CONVERTER-1 | S1–S6 | inline | pending | — |
 
@@ -60,3 +60,7 @@ navigation and gate coverage.
   bug is recorded in `odd/tasks/app-calculators.md` for upstream. Seed 180/40/90/80 now shows
   18.4%, 65.3 kg lean and 14.7 kg fat in the Average band; a 10 cm waist increase moves it to
   25.2% and High.
+- COMP-1: the page uses the two accessible ratios from `bodyComposition.ts` (WHtR and WHR), not the
+  Jackson-Pollock skinfolds, because calipers are not a web input. Seed 180/90/100 reads 0.50
+  healthy and 0.90 moderate; 110/105 reads 0.61 and 1.05, both high. Verification: 41,112 i18n
+  checks, 1,600 pages, runtime 56/56 at 360 and 1280.

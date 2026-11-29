@@ -1,0 +1,345 @@
+---
+// Body composition ratios, rendered once per locale. The same numbers render on
+// the server and the bundled script recomputes them on input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '../../i18n';
+import {
+  calcWhr,
+  calcWhtr,
+  whrCategory,
+  whtrCategory,
+} from '../../lib/app-calculators/bodyComposition.ts';
+import type { Sex } from '../../lib/app-calculators/types.ts';
+import { breadcrumbList, organization, webApplication, webSite } from '../../lib/schema';
+import '../../styles/calculator.css';
+
+export function getStaticPaths() {
+  // The English page lives at its own slug in `src/pages/en/`.
+  return [{ params: { lang: 'es' } }];
+}
+
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+const c = t.calc.bodyComp;
+
+const GUIDE_SLUG = { es: 'enfermedades-exceso-grasa', en: 'diseases-from-excess-fat' };
+
+// Seed values, so the page answers something before the visitor types.
+const SEED_HEIGHT = 180;
+const SEED_WAIST = 90;
+const SEED_HIP = 100;
+const SEED_SEX: Sex = 'male';
+
+const seedWhtr = calcWhtr(SEED_WAIST, SEED_HEIGHT) ?? 0;
+const seedWhr = calcWhr(SEED_WAIST, SEED_HIP) ?? 0;
+// The domain returns snake_case keys; the dictionary uses camelCase for two of them.
+const WHTR_KEY = {
+  saludable: 'saludable',
+  riesgo_aumentado: 'riesgoAumentado',
+  riesgo_alto: 'riesgoAlto',
+} as const;
+const seedWhtrLabel = c.result.categories[WHTR_KEY[whtrCategory(seedWhtr)]];
+const fmt = (value: number): string =>
+  value.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      webSite(lang),
+      webApplication(lang, calcPath(lang, 'bodyComp'), c.title, c.meta.description),
+      breadcrumbList(lang, calcPath(lang, 'bodyComp'), c.title),
+    ]}
+  />
+  <section class="floor-section calc-page" aria-labelledby="calc-title">
+    <div class="frame">
+      <header class="section-frame">
+        <div class="section-frame__rule">
+          <span class="section-frame__label">{c.label}</span>
+          <span class="section-frame__meta">WHtR / WHR</span>
+        </div>
+        <h1 id="calc-title">{c.title}</h1>
+        <p class="calc-page__sub">{c.sub}</p>
+      </header>
+
+      <div class="calc-page__grid">
+        <form class="calc-form" id="bodycomp-form" novalidate>
+          <fieldset>
+            <legend>{c.form.legend}</legend>
+
+            <label for="bodycomp-sex">{c.form.sex}</label>
+            <div class="calc-form__field">
+              <select id="bodycomp-sex" name="sex" aria-describedby="bodycomp-sex-hint">
+                <option value="male" selected={SEED_SEX === 'male'}>{c.form.sexOptions.male}</option>
+                <option value="female" selected={SEED_SEX === 'female'}>{c.form.sexOptions.female}</option>
+              </select>
+            </div>
+            <p class="calc-form__hint" id="bodycomp-sex-hint">{c.form.sexHint}</p>
+
+            <label for="bodycomp-height">{c.form.height}</label>
+            <div class="calc-form__field">
+              <input
+                id="bodycomp-height"
+                name="height"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                value={SEED_HEIGHT}
+                aria-describedby="bodycomp-height-hint"
+              />
+              <span class="calc-form__unit">{c.form.heightUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="bodycomp-height-hint">{c.form.heightHint}</p>
+
+            <label for="bodycomp-waist">{c.form.waist}</label>
+            <div class="calc-form__field">
+              <input
+                id="bodycomp-waist"
+                name="waist"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WAIST}
+                aria-describedby="bodycomp-waist-hint"
+              />
+              <span class="calc-form__unit">{c.form.waistUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="bodycomp-waist-hint">{c.form.waistHint}</p>
+
+            <label for="bodycomp-hip">{c.form.hip}</label>
+            <div class="calc-form__field">
+              <input
+                id="bodycomp-hip"
+                name="hip"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_HIP}
+                aria-describedby="bodycomp-hip-hint"
+              />
+              <span class="calc-form__unit">{c.form.hipUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="bodycomp-hip-hint">{c.form.hipHint}</p>
+          </fieldset>
+        </form>
+
+        <aside class="calc-result" aria-labelledby="bodycomp-result-title">
+          <h2 id="bodycomp-result-title">{c.result.legend}</h2>
+
+          <dl class="calc-result__list" aria-live="polite">
+            <div class="calc-result__row calc-result__row--lead">
+              <dt>{c.result.whtr}</dt>
+              <dd>
+                <output
+                  id="bodycomp-whtr"
+                  data-saludable={c.result.categories.saludable}
+                  data-riesgo_aumentado={c.result.categories.riesgoAumentado}
+                  data-riesgo_alto={c.result.categories.riesgoAlto}
+                >{fmt(seedWhtr)}</output>
+                {' · '}
+                <output
+                  id="bodycomp-whtr-class"
+                  data-saludable={c.result.categories.saludable}
+                  data-riesgo_aumentado={c.result.categories.riesgoAumentado}
+                  data-riesgo_alto={c.result.categories.riesgoAlto}
+                >{seedWhtrLabel}</output>
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.whr}</dt>
+              <dd>
+                <output
+                  id="bodycomp-whr"
+                  data-bajo={c.result.categories.bajo}
+                  data-moderado={c.result.categories.moderado}
+                  data-alto={c.result.categories.alto}
+                >{fmt(seedWhr)}</output>
+                {' · '}
+                <output
+                  id="bodycomp-whr-class"
+                  data-bajo={c.result.categories.bajo}
+                  data-moderado={c.result.categories.moderado}
+                  data-alto={c.result.categories.alto}
+                >{c.result.categories[whrCategory(seedWhr, SEED_SEX)]}</output>
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            class="calc-result__note"
+            id="bodycomp-note"
+            role="status"
+            data-invalid={c.result.invalid}
+            hidden
+          ></p>
+        </aside>
+      </div>
+
+      <div class="calc-page__prose">
+        <section aria-labelledby="bodycomp-definition" data-calc-section="definition">
+          <h2 id="bodycomp-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
+        </section>
+
+        <section aria-labelledby="bodycomp-formula" data-calc-section="formula">
+          <h2 id="bodycomp-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="bodycomp-example" data-calc-section="example">
+          <h2 id="bodycomp-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="bodycomp-comparison" data-calc-section="comparison">
+          <h2 id="bodycomp-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="bodycomp-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="bodycomp-faq" data-calc-section="faqs">
+          <h2 id="bodycomp-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="bodycomp-limits" data-calc-section="limits">
+          <h2 id="bodycomp-limits">{c.limits.title}</h2>
+          <ul>
+            {c.limits.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="calc-page__actions">
+        <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
+        <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
+      </div>
+
+      <nav class="calc-page__related" aria-label={t.calculators.label}>
+        {
+          CALC_ROUTE_IDS.map((id, index) =>
+            id === 'bodyComp' ? null : (
+              <a href={localePath(lang, calcPath(lang, id))}>{t.calculators.items[index].title}</a>
+            ),
+          )
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    calcWhr,
+    calcWhtr,
+    whrCategory,
+    whtrCategory,
+  } from '../../lib/app-calculators/bodyComposition.ts';
+
+  const sexSelect = document.querySelector('#bodycomp-sex');
+  const heightInput = document.querySelector('#bodycomp-height');
+  const waistInput = document.querySelector('#bodycomp-waist');
+  const hipInput = document.querySelector('#bodycomp-hip');
+  const whtrOut = document.querySelector('#bodycomp-whtr');
+  const whtrClassOut = document.querySelector('#bodycomp-whtr-class');
+  const whrOut = document.querySelector('#bodycomp-whr');
+  const whrClassOut = document.querySelector('#bodycomp-whr-class');
+  const note = document.querySelector('#bodycomp-note');
+  const form = document.querySelector('#bodycomp-form');
+
+  const locale = document.documentElement.lang || 'es';
+  const fmt = (value) =>
+    value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const invalid = note?.getAttribute('data-invalid') ?? '';
+
+  const clear = () => {
+    for (const node of [whtrOut, whtrClassOut, whrOut, whrClassOut]) {
+      if (node) node.textContent = '—';
+    }
+    if (note) {
+      note.textContent = invalid;
+      note.hidden = false;
+    }
+  };
+
+  const update = () => {
+    if (!sexSelect || !heightInput || !waistInput || !hipInput) return;
+    if (!whtrOut || !whtrClassOut || !whrOut || !whrClassOut || !note) return;
+
+    const height = Number(heightInput.value);
+    const waist = Number(waistInput.value);
+    const hip = Number(hipInput.value);
+
+    if ([height, waist, hip].some((value) => !Number.isFinite(value) || value <= 0)) {
+      clear();
+      return;
+    }
+
+    const whtr = calcWhtr(waist, height);
+    const whr = calcWhr(waist, hip);
+    if (whtr === null || whr === null) {
+      clear();
+      return;
+    }
+
+    const whtrCat = whtrCategory(whtr);
+    const whrCat = whrCategory(whr, sexSelect.value);
+
+    whtrOut.textContent = fmt(whtr);
+    whtrClassOut.textContent = whtrClassOut.getAttribute(`data-${whtrCat}`) ?? '';
+    whrOut.textContent = fmt(whr);
+    whrClassOut.textContent = whrClassOut.getAttribute(`data-${whrCat}`) ?? '';
+    note.textContent = '';
+    note.hidden = true;
+  };
+
+  for (const input of [heightInput, waistInput, hipInput]) {
+    input?.addEventListener('input', update);
+  }
+  sexSelect?.addEventListener('change', update);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>
