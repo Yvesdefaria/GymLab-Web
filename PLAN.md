@@ -224,13 +224,15 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       pages. Evidence: `odd/tasks/app-calculators.md`.
 - [x] Add `scripts/check-calculators.mjs` with 63 web-owned vectors across the nine calculators and
       wire `check:calculators` into `npm run verify`. Evidence: `src/data/calculators.vectors.json`.
-- [ ] Build the content around the math for the six remaining calculators (`macros`, `navy`,
+- [x] Build the content around the math for the six remaining calculators (`macros`, `navy`,
       `bodyComposition`, `water`, `plates`, `converter`): explanation, formula, worked example, edge
-      cases and 4–6 FAQs. Water is done: `odd/tasks/water-calculator.md`, commit `df6e192`.
-- [ ] Add one static page per remaining calculator in both locales with the bilingual/canonical
+      cases and 4–6 FAQs. Each page ships 800+ prose words with the six section markers. Evidence:
+      `odd/tasks/water-calculator.md` (`df6e192`) and `odd/tasks/calculator-pages.md`
+      (`2fd5f8e`, `bde77f8`, `2096a71`, `2027b20`, `c100ed1`).
+- [x] Add one static page per remaining calculator in both locales with the bilingual/canonical
       contract and existing calculator JSON-LD; close when `npm run build` and `npm run check:i18n`
-      are green. Shipped: water, macros and navy
-      (`/es/calculadora-agua/`, `-macros/`, `-grasa-navy/` and their English slugs).
+      are green. All pairs shipped; the last `npm run verify` reads 1,604 pages, 41,350 i18n
+      assertions, 63 calculator vectors and 44 Astro files.
 
 ### Phase 10 — Coupling audit and themeability (2026-11-16)
 
