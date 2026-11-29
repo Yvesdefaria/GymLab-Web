@@ -143,7 +143,7 @@ for (const [lang, path] of PAGES) {
   for (const [code, url] of [
     ['es', expected.es],
     ['en', expected.en],
-    ['x-default', expected.es],
+    ['x-default', expected.en],
   ]) {
     check(
       `${path} alternate ${code}`,
@@ -186,9 +186,16 @@ for (const path of ['/', '/privacidad/', '/terminos/']) {
   check(`stub ${path} never canonicalises to itself`, !html.includes(`href="${ORIGIN}${path}"`));
 }
 
+// English is the default locale: the root hop must match `public/_redirects`.
+const rootStub = readFileSync(fileFor('/'), 'utf8');
+check(
+  'stub / sends the visitor to /en/',
+  rootStub.includes('url=/en/') && rootStub.includes("location.replace('/en/')"),
+);
+
 const redirects = readFileSync(join(DIST, '_redirects'), 'utf8');
 for (const rule of [
-  '/ /es/ 302',
+  '/ /en/ 302',
   '/privacidad /es/privacidad/ 301',
   '/terminos /es/terminos/ 301',
   '/sitemap.xml /sitemap-index.xml 301',

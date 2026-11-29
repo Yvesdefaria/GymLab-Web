@@ -347,8 +347,8 @@ analytics, not a technical debt.
       the current no-data-capture, cookieless-analytics rule.
 - **Verified, nothing to do:** slugs are already translated per locale in all 787 pairs (the `/content/`
       path is the hero folder, not a route); hreflang is reciprocal with `x-default` pointing at the
-      Spanish URL and `check:i18n` asserts it; `/` answers `302 → /es/` and every pair carries its
-      alternates in the sitemap.
+      English URL and `check:i18n` asserts it; `/` answers `302 → /en/` and every pair carries its
+      alternates in the sitemap. English became the default locale on 2026-11-29.
 - **Rejected:** one Search Console property per subdirectory (`/es/`, `/en/`). The Domain property
       already covers both; the language split is a filter or a regex in the Pages report, not a second
       property that needs its own verification and divides the data.

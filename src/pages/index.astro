@@ -1,23 +1,23 @@
 ---
 // Fallback for `/`. `public/_redirects` handles this in production with a 302,
 // but Cloudflare's `_redirects` is not applied by `astro dev`, so this static
-// stub performs the same hop in the browser.
-const target = 'https://gymlab.dev/es/';
+// stub performs the same hop in the browser. English is the default locale.
+const target = 'https://gymlab.dev/en/';
 ---
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>GymLab — App de entrenamiento y progreso</title>
+    <title>GymLab — Training and progress app</title>
     <link rel="canonical" href={target} />
-    <meta http-equiv="refresh" content="0; url=/es/" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
     <script is:inline>
-      location.replace('/es/');
+      location.replace('/en/');
     </script>
   </head>
   <body>
-    <p><a href="/es/">GymLab</a></p>
+    <p><a href="/en/">GymLab</a></p>
   </body>
 </html>

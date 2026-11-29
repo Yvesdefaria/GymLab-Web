@@ -53,7 +53,7 @@ export default defineConfig({
       // the markup (`es`, `en`, `x-default`). Region subtags would create a second,
       // competing set and the two methods would stop reinforcing each other.
       i18n: {
-        defaultLocale: 'es',
+        defaultLocale: 'en',
         locales: { es: 'es', en: 'en' },
       },
       // The unprefixed paths are redirect stubs, never content.
@@ -70,7 +70,7 @@ export default defineConfig({
           links: [
             { lang: 'es', url: withSlash('es', pair.es) },
             { lang: 'en', url: withSlash('en', pair.en) },
-            { lang: 'x-default', url: withSlash('es', pair.es) },
+            { lang: 'x-default', url: withSlash('en', pair.en) },
           ],
         };
       },
