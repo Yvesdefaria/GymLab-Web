@@ -1345,6 +1345,139 @@ export const en: Dict = {
       cta: 'Open the app',
       back: 'Back to home',
     },
+    converter: {
+      meta: {
+        title: 'Weight converter — GymLab',
+        description:
+          'Convert kilos to pounds and pounds to kilos, and round the weight to the nearest plate. Handy for moving a routine from pounds to kilos. Free, no account.',
+      },
+      label: 'Calculator',
+      title: 'Weight converter',
+      sub: 'Kilos to pounds and pounds to kilos, with the weight rounded to the nearest plate, with no account and no connection.',
+      form: {
+        legend: 'Your weight',
+        weight: 'Weight',
+        weightHint: 'The number you want to convert.',
+        unit: 'Unit',
+        unitHint: 'Pick the unit of the number you type.',
+        unitOptions: {
+          kg: 'Kilos (kg)',
+          lb: 'Pounds (lb)',
+        },
+        plate: 'Plate',
+        plateUnit: 'kg',
+        plateHint: 'The step to round to: 2.5 kg is usual on an Olympic bar.',
+        plateOptions: {
+          p125: '1.25 kg',
+          p25: '2.5 kg',
+          p5: '5 kg',
+        },
+      },
+      result: {
+        legend: 'Your conversion',
+        equivalent: 'Equivalent',
+        rounded: 'Rounded to the plate',
+        invalid: 'Enter a weight greater than zero.',
+      },
+      definition: {
+        title: 'What this page works out',
+        body: [
+          'The page converts a weight between kilos and pounds and also rounds it to the multiple of the plate you pick. It helps when a routine comes in pounds and the gym has kilo plates, or the other way round: the exact number says what it is, and the rounding says what you can actually load.',
+          'The conversion uses the exact factor of the international pound: 1 lb = 0.45359237 kg. The calculator rounds to one decimal, which is the precision of scales and plates. Plate rounding takes the weight to the nearest multiple of 1.25, 2.5 or 5 kg, depending on your choice.',
+          'The two numbers answer different questions. The equivalent is a reference; the rounding is a loading decision. If the equivalent is 20.4 kg and the plate is 2.5, rounding drops it to 20: the bar cannot sit at 20.4 with that set. The page shows both so you do not confuse what it weighs with what you can build.',
+        ],
+      },
+      guide: {
+        label: 'How much weight to lift',
+        text: 'explains how to pick the load for a set without going too light or too heavy.',
+      },
+      formula: {
+        title: 'The formula and its variables',
+        body: [
+          'To go from pounds to kilos, multiply by 0.45359237. To go from kilos to pounds, divide by the same factor. The calculator rounds the result to one decimal, so 100 kg is 220.5 lb and 45 lb is 20.4 kg.',
+          'Plate rounding always works in kilos: if the weight is in pounds, it is converted first. Then it divides the weight by the chosen step, rounds to the nearest whole number and multiplies back. With a 2.5 kg step, 20.4 becomes 20 and 21.3 becomes 21.25. The result can go up or down from the original: it is the nearest multiple, not the lowest.',
+        ],
+        expression:
+          'kg = lb × 0.45359237 · lb = kg / 0.45359237 · rounded = round(weight / plate) × plate',
+        variables: [
+          'weight: the number you type, in the unit you choose.',
+          'unit: kilos or pounds; it changes the direction of the conversion.',
+          'plate: the rounding step, 1.25, 2.5 or 5 kg.',
+          'factor: 0.45359237 kg per pound, the exact value of the international pound.',
+          'Unit check: 100 kg is 220.5 lb and rounding to 2.5 keeps 100 kg; 45 lb is 20.4 kg and rounding gives 20 kg.',
+        ],
+      },
+      example: {
+        title: 'A worked example',
+        body: [
+          'The example on the page is 100 kg. In pounds, 100 / 0.45359237 = 220.46, which rounds to one decimal as 220.5 lb. Rounding to 2.5 kg keeps the weight at 100 kg, because it is already an exact multiple.',
+          'The other way, 45 lb is 45 × 0.45359237 = 20.41 kg, read as 20.4. Rounded to a 2.5 kg plate, 20.4 becomes 20 kg: the nearest multiple below. With a 5 kg plate the same weight stays at 20; with a 1.25 plate it stays at 20.',
+          'A case with a bigger gap: 225 lb is 102.06 kg, read as 102.1. Rounded to 2.5 kg it becomes 102.5, because 102.1 is closer to 102.5 than to 100. The gap between the equivalent and the real load is 0.4 kg, and that is exactly what the page wants you to see.',
+        ],
+      },
+      comparison: {
+        title: 'Kilos, pounds and plates',
+        intro:
+          'Three numbers that often get mixed up when changing gyms or routines. Each answers a different question.',
+        head: ['Number', 'What it means', 'When it helps', 'Where it fails'],
+        rows: [
+          [
+            'Kilos',
+            'The metric unit most plates use.',
+            'Gyms with metric plates and scales in kg.',
+            'A routine in pounds needs conversion before loading.',
+          ],
+          [
+            'Pounds',
+            'The usual unit in US gyms and in many plans.',
+            'To read a plan or a record written in pounds.',
+            '45 lb is not exactly 20 kg: the gap adds up on heavy sets.',
+          ],
+          [
+            'Plate rounding',
+            'The plate multiple nearest the converted weight.',
+            'To know what you can build with the plates on hand.',
+            'It does not know the real inventory or pound plates.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'How many kilos is a pound?',
+            a: 'A pound is 0.45359237 kg. In practice, half a kilo is 1.1 lb and one kilo is 2.2 lb. The calculator uses the exact factor and rounds to one decimal, which is enough to read a scale or a plate.',
+          },
+          {
+            q: 'Why does the result have only one decimal?',
+            a: 'Because that is the useful precision in a gym. Plates and scales do not tell hundredths apart, and a number with five decimals gives a false sense of accuracy. If you need more precision for a calculation, multiply by the full factor.',
+          },
+          {
+            q: 'Which plate should I round to?',
+            a: '2.5 kg is usual on an Olympic bar with metric plates. 1.25 kg suits fine jumps, and 5 kg suits big loads or dumbbells. Pick the step your gym actually has: rounding to a plate you do not own is useless.',
+          },
+          {
+            q: 'Does the conversion work for pound plates?',
+            a: 'The numbers do, the plates do not. A 45 lb plate weighs 20.4 kg, not 20, and a bar loaded with pound plates does not match metric rounding. Convert the total and then check which plates the gym really has.',
+          },
+          {
+            q: 'Does rounding go up or down?',
+            a: 'To the nearest multiple, so it can go up or down. 102.1 kg rounded to 2.5 becomes 102.5 (up); 20.4 rounded to 2.5 becomes 20 (down). If you must not exceed a load, use the multiple below.',
+          },
+        ],
+      },
+      limits: {
+        title: 'When it does not apply',
+        items: [
+          'It rounds to one decimal: not a laboratory conversion and not for dosing.',
+          'It does not know your gym plates or whether they are metric or pounds.',
+          'It does not convert other units such as stones.',
+          'Plate rounding does not replace checking the bar before you lift.',
+        ],
+      },
+      cta: 'Open the app',
+      back: 'Back to home',
+    },
   },
 
   calculators: {
@@ -1385,6 +1518,10 @@ export const en: Dict = {
       {
         title: 'Plate calculator',
         text: 'Plates per side for a target weight.',
+      },
+      {
+        title: 'Weight converter',
+        text: 'Kilos, pounds and plate rounding.',
       },
     ],
   },

@@ -56,6 +56,7 @@ export type RouteId =
   | 'navy'
   | 'bodyComp'
   | 'plates'
+  | 'converter'
   | 'guides';
 
 export const ROUTES: Record<RouteId, Record<Lang, string>> = {
@@ -70,6 +71,7 @@ export const ROUTES: Record<RouteId, Record<Lang, string>> = {
   navy: { es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
   bodyComp: { es: '/composicion-corporal', en: '/body-composition-calculator' },
   plates: { es: '/calculadora-discos', en: '/plate-calculator' },
+  converter: { es: '/conversor-peso', en: '/weight-converter' },
   guides: { es: '/guias', en: '/guides' },
 };
 
@@ -83,6 +85,7 @@ export const CALC_ROUTE_IDS = [
   'navy',
   'bodyComp',
   'plates',
+  'converter',
 ] as const;
 export type CalcRouteId = (typeof CALC_ROUTE_IDS)[number];
 

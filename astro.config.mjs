@@ -23,6 +23,7 @@ const CORE_ROUTE_PAIRS = [
   ['/calculadora-grasa-navy', '/navy-body-fat-calculator'],
   ['/composicion-corporal', '/body-composition-calculator'],
   ['/calculadora-discos', '/plate-calculator'],
+  ['/conversor-peso', '/weight-converter'],
   ['/guias', '/guides'],
 ];
 

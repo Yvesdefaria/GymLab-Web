@@ -57,6 +57,7 @@ export const GET: APIRoute = async ({ params }) => {
     { title: t.calculators.items[5].title, href: localePath(lang, calcPath(lang, 'navy')) },
     { title: t.calculators.items[6].title, href: localePath(lang, calcPath(lang, 'bodyComp')) },
     { title: t.calculators.items[7].title, href: localePath(lang, calcPath(lang, 'plates')) },
+    { title: t.calculators.items[8].title, href: localePath(lang, calcPath(lang, 'converter')) },
     { title: t.footer.links.privacy, href: localePath(lang, ROUTES.privacy[lang]) },
     { title: t.footer.links.terms, href: localePath(lang, ROUTES.terms[lang]) },
     { title: t.header.contact, href: 'mailto:gymlab@gymlab.dev' },

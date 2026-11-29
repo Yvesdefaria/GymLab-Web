@@ -1345,6 +1345,139 @@ export const es = {
       cta: 'Abrir la app',
       back: 'Volver al inicio',
     },
+    converter: {
+      meta: {
+        title: 'Conversor de peso — GymLab',
+        description:
+          'Convierte kilos a libras y libras a kilos, y redondea el peso al disco disponible. Útil para pasar una rutina entera de libras a kilos. Gratis y sin cuenta.',
+      },
+      label: 'Calculadora',
+      title: 'Conversor de peso',
+      sub: 'Kilos a libras y libras a kilos, con el peso redondeado al disco disponible, sin cuenta y sin conexión.',
+      form: {
+        legend: 'Tu peso',
+        weight: 'Peso',
+        weightHint: 'El número que quieres convertir.',
+        unit: 'Unidad',
+        unitHint: 'Elige la unidad del número que escribes.',
+        unitOptions: {
+          kg: 'Kilos (kg)',
+          lb: 'Libras (lb)',
+        },
+        plate: 'Disco',
+        plateUnit: 'kg',
+        plateHint: 'El salto con el que redondear: 2,5 kg es lo habitual en una barra olímpica.',
+        plateOptions: {
+          p125: '1,25 kg',
+          p25: '2,5 kg',
+          p5: '5 kg',
+        },
+      },
+      result: {
+        legend: 'Tu conversión',
+        equivalent: 'Equivalencia',
+        rounded: 'Redondeado al disco',
+        invalid: 'Escribe un peso mayor que cero.',
+      },
+      definition: {
+        title: 'Qué calcula esta página',
+        body: [
+          'La página convierte un peso entre kilos y libras y, además, lo redondea al múltiplo del disco que elijas. Es útil cuando una rutina viene en libras y el gimnasio tiene discos en kilos, o al contrario: el número exacto dice cuánto es, y el redondeo dice qué puedes cargar de verdad.',
+          'La conversión usa el factor exacto de la libra internacional: 1 lb = 0,45359237 kg. La calculadora redondea a un decimal, que es la precisión con la que se leen las básculas y los discos. El redondeo al disco lleva el peso al múltiplo más cercano de 1,25, 2,5 o 5 kg, según lo que elijas.',
+          'Los dos números responden preguntas distintas. La equivalencia es una referencia; el redondeo es una decisión de carga. Si la equivalencia es 20,4 kg y el disco es de 2,5, el redondeo baja a 20: la barra no puede quedar en 20,4 con ese set. La página muestra ambos para que no confundas lo que pesa con lo que puedes montar.',
+        ],
+      },
+      guide: {
+        label: 'Cuánto peso cargar en el gimnasio',
+        text: 'explica cómo elegir la carga de una serie sin quedarte corto ni pasarte.',
+      },
+      formula: {
+        title: 'La fórmula y sus variables',
+        body: [
+          'Para pasar de libras a kilos se multiplica por 0,45359237. Para pasar de kilos a libras se divide por el mismo factor. La calculadora redondea el resultado a un decimal, así que 100 kg son 220,5 lb y 45 lb son 20,4 kg.',
+          'El redondeo al disco trabaja siempre en kilos: si el peso está en libras, primero se convierte. Después divide el peso entre el salto elegido, redondea al entero más cercano y vuelve a multiplicar. Con un salto de 2,5 kg, 20,4 queda en 20 y 21,3 queda en 21,25. El resultado puede subir o bajar respecto al original: es el múltiplo más cercano, no el más bajo.',
+        ],
+        expression:
+          'kg = lb × 0,45359237 · lb = kg / 0,45359237 · redondeado = round(peso / disco) × disco',
+        variables: [
+          'peso: el número que escribes, en la unidad que elijas.',
+          'unidad: kilos o libras; cambia el sentido de la conversión.',
+          'disco: el salto de redondeo, 1,25, 2,5 o 5 kg.',
+          'factor: 0,45359237 kg por libra, el valor exacto de la libra internacional.',
+          'Comprobación: 100 kg son 220,5 lb y el redondeo a 2,5 deja 100 kg; 45 lb son 20,4 kg y el redondeo deja 20 kg.',
+        ],
+      },
+      example: {
+        title: 'Un ejemplo paso a paso',
+        body: [
+          'El ejemplo que aparece al abrir la página es 100 kg. Al pasar a libras, 100 / 0,45359237 = 220,46, que redondeado a un decimal son 220,5 lb. El redondeo a 2,5 kg deja el peso en 100 kg, porque ya es múltiplo exacto.',
+          'En el otro sentido, 45 lb son 45 × 0,45359237 = 20,41 kg, que se redondea a 20,4. Al redondear al disco de 2,5 kg, 20,4 queda en 20 kg: el múltiplo más cercano por debajo. Con un disco de 5 kg, el mismo peso queda en 20; con uno de 1,25, en 20.',
+          'Un caso con más diferencia: 225 lb son 102,06 kg, que se leen como 102,1. Redondeado a 2,5 kg queda en 102,5, porque 102,1 está más cerca de 102,5 que de 100. La diferencia entre la equivalencia y la carga real es de 0,4 kg, y eso es exactamente lo que la página quiere que veas.',
+        ],
+      },
+      comparison: {
+        title: 'Kilos, libras y discos',
+        intro:
+          'Tres números que suelen confundirse al cambiar de gimnasio o de rutina. Cada uno responde a una pregunta distinta.',
+        head: ['Número', 'Qué significa', 'Cuándo ayuda', 'Dónde falla'],
+        rows: [
+          [
+            'Kilos',
+            'La unidad del sistema métrico que usan la mayoría de los discos.',
+            'Gimnasios con discos métricos y básculas en kg.',
+            'Una rutina en libras necesita conversión antes de cargar.',
+          ],
+          [
+            'Libras',
+            'La unidad habitual en gimnasios de Estados Unidos y en muchos planes.',
+            'Para leer un plan o un récord escrito en libras.',
+            '45 lb no son 20 kg exactos: la diferencia se acumula en series pesadas.',
+          ],
+          [
+            'Redondeo al disco',
+            'El múltiplo de disco más cercano al peso convertido.',
+            'Para saber qué puedes montar con los discos que hay.',
+            'No conoce el inventario real ni los discos de libra.',
+          ],
+        ],
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿Cuántos kilos tiene una libra?',
+            a: 'Una libra son 0,45359237 kg. En la práctica, medio kilo son 1,1 lb y un kilo son 2,2 lb. La calculadora usa el factor exacto y redondea a un decimal, que es suficiente para leer una báscula o un disco.',
+          },
+          {
+            q: '¿Por qué el resultado tiene solo un decimal?',
+            a: 'Porque es la precisión útil en el gimnasio. Los discos y las básculas no distinguen centésimas, y un número con cinco decimales da una falsa sensación de exactitud. Si necesitas más precisión para un cálculo, multiplica por el factor completo.',
+          },
+          {
+            q: '¿Qué disco elijo para redondear?',
+            a: '2,5 kg es lo habitual en una barra olímpica con discos métricos. 1,25 kg sirve para saltos finos, y 5 kg para cargas grandes o mancuernas. Elige el salto que exista en tu sala: redondear a un disco que no tienes no sirve de nada.',
+          },
+          {
+            q: '¿La conversión vale para discos de libra?',
+            a: 'Los números sí, los discos no. Un disco de 45 lb pesa 20,4 kg, no 20, y una barra cargada con discos de libra no coincide con el redondeo métrico. Convierte el total y luego comprueba qué discos hay realmente en la sala.',
+          },
+          {
+            q: '¿El redondeo sube o baja el peso?',
+            a: 'Al múltiplo más cercano, así que puede subir o bajar. 102,1 kg redondeado a 2,5 queda en 102,5 (sube); 20,4 redondeado a 2,5 queda en 20 (baja). Si necesitas no pasarte de una carga, usa el múltiplo por debajo.',
+          },
+        ],
+      },
+      limits: {
+        title: 'Cuándo no sirve',
+        items: [
+          'Redondea a un decimal: no es una conversión de laboratorio ni sirve para dosificación.',
+          'No conoce los discos de tu gimnasio ni si son métricos o de libra.',
+          'No convierte otras unidades, como stones o arrobas.',
+          'El redondeo al disco no sustituye la comprobación de la barra antes de levantar.',
+        ],
+      },
+      cta: 'Abrir la app',
+      back: 'Volver al inicio',
+    },
   },
 
   calculators: {
@@ -1385,6 +1518,10 @@ export const es = {
       {
         title: 'Calculadora de discos',
         text: 'Discos por lado para un peso objetivo.',
+      },
+      {
+        title: 'Conversor de peso',
+        text: 'Kilos, libras y redondeo al disco.',
       },
     ],
   },

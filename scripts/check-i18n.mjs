@@ -32,6 +32,8 @@ const PAGES = [
   ['en', '/en/body-composition-calculator/'],
   ['es', '/es/calculadora-discos/'],
   ['en', '/en/plate-calculator/'],
+  ['es', '/es/conversor-peso/'],
+  ['en', '/en/weight-converter/'],
   ['es', '/es/guias/'],
   ['en', '/en/guides/'],
   ...ARTICLE_PAIRS.flatMap(([es, en]) => [
@@ -56,6 +58,7 @@ const ROUTES = {
   navy: { es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
   bodyComp: { es: '/composicion-corporal', en: '/body-composition-calculator' },
   plates: { es: '/calculadora-discos', en: '/plate-calculator' },
+  converter: { es: '/conversor-peso', en: '/weight-converter' },
   guides: { es: '/guias', en: '/guides' },
   ...Object.fromEntries(
     ARTICLE_PAIRS.map(([es, en]) => [`article:${es.slice(1)}`, { es, en }]),
@@ -272,6 +275,7 @@ if (!existsSync(llmsFile)) {
     '/es/calculadora-grasa-navy/',
     '/es/composicion-corporal/',
     '/es/calculadora-discos/',
+    '/es/conversor-peso/',
     '/en/bmi-calculator/',
     '/en/one-rep-max-calculator/',
     '/en/calorie-calculator/',
@@ -280,6 +284,7 @@ if (!existsSync(llmsFile)) {
     '/en/navy-body-fat-calculator/',
     '/en/body-composition-calculator/',
     '/en/plate-calculator/',
+    '/en/weight-converter/',
     '/es/privacidad/',
     '/es/terminos/',
     '/en/privacidad/',
@@ -531,6 +536,16 @@ const CALC_PAGES = [
     term: 'plates',
     guide: '/en/six-week-strength-ramp/',
   },
+  {
+    path: '/es/conversor-peso/',
+    term: 'libras',
+    guide: '/es/cuanto-peso-cargar-en-el-gimnasio/',
+  },
+  {
+    path: '/en/weight-converter/',
+    term: 'pounds',
+    guide: '/en/how-much-weight-to-lift/',
+  },
 ];
 
 for (const { path, term, guide } of CALC_PAGES) {
@@ -656,6 +671,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
   'navy',
   'bodyComp',
   'plates',
+  'converter',
   'guides',
 ]);
 
@@ -800,6 +816,7 @@ const CALC_ROUTES = [
   { id: 'navy', es: '/calculadora-grasa-navy', en: '/navy-body-fat-calculator' },
   { id: 'bodyComp', es: '/composicion-corporal', en: '/body-composition-calculator' },
   { id: 'plates', es: '/calculadora-discos', en: '/plate-calculator' },
+  { id: 'converter', es: '/conversor-peso', en: '/weight-converter' },
 ];
 
 // The calculator pair only works both ways: each guide must open its calculator.

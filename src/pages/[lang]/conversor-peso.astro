@@ -1,0 +1,280 @@
+---
+// Weight converter, rendered once per locale. The same numbers render on the
+// server and the bundled script recomputes them on input.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '../../i18n';
+import { kgToLb, lbToKg, roundToNearestPlate } from '../../lib/app-calculators/converter.ts';
+import { breadcrumbList, organization, webApplication, webSite } from '../../lib/schema';
+import '../../styles/calculator.css';
+
+export function getStaticPaths() {
+  // The English page lives at its own slug in `src/pages/en/`.
+  return [{ params: { lang: 'es' } }];
+}
+
+const lang = getLang(Astro.url.pathname);
+const t = useTranslations(lang);
+const c = t.calc.converter;
+
+const GUIDE_SLUG = { es: 'cuanto-peso-cargar-en-el-gimnasio', en: 'how-much-weight-to-lift' };
+
+// Seed values, so the page answers something before the visitor types.
+const SEED_WEIGHT = 100;
+const SEED_UNIT = 'kg';
+const SEED_PLATE = 2.5;
+
+const PLATE_OPTIONS = [
+  { value: '1.25', label: c.form.plateOptions.p125 },
+  { value: '2.5', label: c.form.plateOptions.p25 },
+  { value: '5', label: c.form.plateOptions.p5 },
+];
+
+const seedEquivalent = kgToLb(SEED_WEIGHT);
+const seedRounded = roundToNearestPlate(SEED_WEIGHT, SEED_PLATE);
+const fmt = (value: number): string => value.toLocaleString(lang, { maximumFractionDigits: 1 });
+---
+
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      organization(lang),
+      webSite(lang),
+      webApplication(lang, calcPath(lang, 'converter'), c.title, c.meta.description),
+      breadcrumbList(lang, calcPath(lang, 'converter'), c.title),
+    ]}
+  />
+  <section class="floor-section calc-page" aria-labelledby="calc-title">
+    <div class="frame">
+      <header class="section-frame">
+        <div class="section-frame__rule">
+          <span class="section-frame__label">{c.label}</span>
+          <span class="section-frame__meta">kg / lb</span>
+        </div>
+        <h1 id="calc-title">{c.title}</h1>
+        <p class="calc-page__sub">{c.sub}</p>
+      </header>
+
+      <div class="calc-page__grid">
+        <form class="calc-form" id="converter-form" novalidate>
+          <fieldset>
+            <legend>{c.form.legend}</legend>
+
+            <label for="converter-weight">{c.form.weight}</label>
+            <div class="calc-form__field">
+              <input
+                id="converter-weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value={SEED_WEIGHT}
+                aria-describedby="converter-weight-hint"
+              />
+            </div>
+            <p class="calc-form__hint" id="converter-weight-hint">{c.form.weightHint}</p>
+
+            <label for="converter-unit">{c.form.unit}</label>
+            <div class="calc-form__field">
+              <select id="converter-unit" name="unit" aria-describedby="converter-unit-hint">
+                <option value="kg" selected={SEED_UNIT === 'kg'}>{c.form.unitOptions.kg}</option>
+                <option value="lb" selected={SEED_UNIT === 'lb'}>{c.form.unitOptions.lb}</option>
+              </select>
+            </div>
+            <p class="calc-form__hint" id="converter-unit-hint">{c.form.unitHint}</p>
+
+            <label for="converter-plate">{c.form.plate}</label>
+            <div class="calc-form__field">
+              <select id="converter-plate" name="plate" aria-describedby="converter-plate-hint">
+                {PLATE_OPTIONS.map((option) => (
+                  <option value={option.value} selected={String(SEED_PLATE) === option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <span class="calc-form__unit">{c.form.plateUnit}</span>
+            </div>
+            <p class="calc-form__hint" id="converter-plate-hint">{c.form.plateHint}</p>
+          </fieldset>
+        </form>
+
+        <aside class="calc-result" aria-labelledby="converter-result-title">
+          <h2 id="converter-result-title">{c.result.legend}</h2>
+
+          <dl class="calc-result__list" aria-live="polite">
+            <div class="calc-result__row calc-result__row--lead">
+              <dt>{c.result.equivalent}</dt>
+              <dd>
+                <output id="converter-equivalent">{fmt(seedEquivalent)}</output>
+                <span id="converter-equivalent-unit">lb</span>
+              </dd>
+            </div>
+            <div class="calc-result__row">
+              <dt>{c.result.rounded}</dt>
+              <dd>
+                <output id="converter-rounded">{fmt(seedRounded)}</output>
+                <span id="converter-rounded-unit">{SEED_UNIT}</span>
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            class="calc-result__note"
+            id="converter-note"
+            role="status"
+            data-invalid={c.result.invalid}
+            hidden
+          ></p>
+        </aside>
+      </div>
+
+      <div class="calc-page__prose">
+        <section aria-labelledby="converter-definition" data-calc-section="definition">
+          <h2 id="converter-definition">{c.definition.title}</h2>
+          {c.definition.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__guide">
+            <a href={localePath(lang, GUIDE_SLUG[lang])}>{c.guide.label}</a>
+            {' '}{c.guide.text}
+          </p>
+        </section>
+
+        <section aria-labelledby="converter-formula" data-calc-section="formula">
+          <h2 id="converter-formula">{c.formula.title}</h2>
+          {c.formula.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="calc-page__expression">{c.formula.expression}</p>
+          <ul>
+            {c.formula.variables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="converter-example" data-calc-section="example">
+          <h2 id="converter-example">{c.example.title}</h2>
+          {c.example.body.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+
+        <section aria-labelledby="converter-comparison" data-calc-section="comparison">
+          <h2 id="converter-comparison">{c.comparison.title}</h2>
+          <p>{c.comparison.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="converter-comparison" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.comparison.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="converter-faq" data-calc-section="faqs">
+          <h2 id="converter-faq">{c.faq.title}</h2>
+          <div class="faq-list">
+            {
+              c.faq.items.map((item) => (
+                <details class="faq-item" data-calc-faq>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span class="faq-mark" aria-hidden="true" />
+                  </summary>
+                  <p class="faq-item__answer">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+
+        <section aria-labelledby="converter-limits" data-calc-section="limits">
+          <h2 id="converter-limits">{c.limits.title}</h2>
+          <ul>
+            {c.limits.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="calc-page__actions">
+        <a href="https://app.gymlab.dev" class="btn btn--primary">{c.cta}</a>
+        <a href={localePath(lang)} class="btn btn--ghost">{c.back}</a>
+        <p class="app-trust">{t.appTrust}</p>
+      </div>
+
+      <nav class="calc-page__related" aria-label={t.calculators.label}>
+        {
+          CALC_ROUTE_IDS.map((id, index) =>
+            id === 'converter' ? null : (
+              <a href={localePath(lang, calcPath(lang, id))}>{t.calculators.items[index].title}</a>
+            ),
+          )
+        }
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { kgToLb, lbToKg, roundToNearestPlate } from '../../lib/app-calculators/converter.ts';
+
+  const weightInput = document.querySelector('#converter-weight');
+  const unitSelect = document.querySelector('#converter-unit');
+  const plateSelect = document.querySelector('#converter-plate');
+  const equivalentOut = document.querySelector('#converter-equivalent');
+  const equivalentUnit = document.querySelector('#converter-equivalent-unit');
+  const roundedOut = document.querySelector('#converter-rounded');
+  const roundedUnit = document.querySelector('#converter-rounded-unit');
+  const note = document.querySelector('#converter-note');
+  const form = document.querySelector('#converter-form');
+
+  const locale = document.documentElement.lang || 'es';
+  const fmt = (value) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
+  const invalid = note?.getAttribute('data-invalid') ?? '';
+
+  const clear = () => {
+    for (const node of [equivalentOut, roundedOut]) {
+      if (node) node.textContent = '—';
+    }
+    if (note) {
+      note.textContent = invalid;
+      note.hidden = false;
+    }
+  };
+
+  const update = () => {
+    if (!weightInput || !unitSelect || !plateSelect || !equivalentOut || !roundedOut) return;
+    if (!equivalentUnit || !roundedUnit || !note) return;
+
+    const weight = Number(weightInput.value);
+    if (!Number.isFinite(weight) || weight <= 0) {
+      clear();
+      return;
+    }
+
+    const unit = unitSelect.value === 'lb' ? 'lb' : 'kg';
+    const plate = Number(plateSelect.value);
+    const equivalent = unit === 'kg' ? kgToLb(weight) : lbToKg(weight);
+    // The plate step is metric, so the rounding always happens in kilos.
+    const kg = unit === 'kg' ? weight : lbToKg(weight);
+    const rounded = roundToNearestPlate(kg, plate > 0 ? plate : 2.5);
+
+    equivalentOut.textContent = fmt(equivalent);
+    equivalentUnit.textContent = unit === 'kg' ? 'lb' : 'kg';
+    roundedOut.textContent = fmt(rounded);
+    roundedUnit.textContent = 'kg';
+    note.textContent = '';
+    note.hidden = true;
+  };
+
+  weightInput?.addEventListener('input', update);
+  unitSelect?.addEventListener('change', update);
+  plateSelect?.addEventListener('change', update);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>
