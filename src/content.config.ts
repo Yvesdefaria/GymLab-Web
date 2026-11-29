@@ -24,6 +24,12 @@ const articles = defineCollection({
     /** The same article in the other locale. Drives canonical and hreflang. */
     alternate: z.string(),
     updated: z.string(),
+    /**
+     * Optional editorial override for the related-guides rail: same-locale slugs
+     * (without the locale prefix), in the order to show. When present it replaces
+     * the automatic selection; the automatic path needs no migration.
+     */
+    related: z.array(z.string()).max(6).optional(),
   }),
 });
 

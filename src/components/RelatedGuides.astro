@@ -8,7 +8,8 @@ interface Props {
 const { entry } = Astro.props;
 const { lang, block, section, tags } = entry.data;
 const tagSet = new Set(tags);
-const ranked = (await getCollection('articles'))
+const collection = await getCollection('articles');
+const ranked = collection
   .filter((candidate) => candidate.data.lang === lang && candidate.id !== entry.id)
   .map((candidate) => ({
     candidate,
@@ -24,30 +25,46 @@ const ranked = (await getCollection('articles'))
       a.candidate.id.localeCompare(b.candidate.id),
   );
 
-const selected = ranked
-  .filter(({ candidate }) => candidate.data.section === section)
-  .slice(0, 6);
-if (selected.length < 6) {
-  const selectedIds = new Set(selected.map(({ candidate }) => candidate.id));
-  selected.push(
-    ...ranked
-      .filter(
-        ({ candidate }) =>
-          candidate.data.block === block && !selectedIds.has(candidate.id),
-      )
-      .slice(0, 6 - selected.length),
+// An explicit list replaces the automatic selection and may be shorter than six.
+const override = entry.data.related;
+let selected: { candidate: CollectionEntry<'articles'> }[];
+if (override) {
+  const bySlug = new Map(
+    collection
+      .filter((candidate) => candidate.data.lang === lang)
+      .map((candidate) => [candidate.id.slice(lang.length + 1), candidate]),
   );
-}
-if (selected.length < 6) {
-  const selectedIds = new Set(selected.map(({ candidate }) => candidate.id));
-  selected.push(
-    ...ranked
-      .filter(({ candidate }) => !selectedIds.has(candidate.id))
-      .slice(0, 6 - selected.length),
-  );
-}
-if (selected.length !== 6) {
-  throw new Error(`Expected six related guides for ${entry.id}, got ${selected.length}.`);
+  selected = override.map((slug) => {
+    const candidate = bySlug.get(slug);
+    if (!candidate || candidate.id === entry.id) {
+      throw new Error(`related: "${slug}" in ${entry.id} is not a same-locale article.`);
+    }
+    return { candidate };
+  });
+} else {
+  selected = ranked.filter(({ candidate }) => candidate.data.section === section).slice(0, 6);
+  if (selected.length < 6) {
+    const selectedIds = new Set(selected.map(({ candidate }) => candidate.id));
+    selected.push(
+      ...ranked
+        .filter(
+          ({ candidate }) =>
+            candidate.data.block === block && !selectedIds.has(candidate.id),
+        )
+        .slice(0, 6 - selected.length),
+    );
+  }
+  if (selected.length < 6) {
+    const selectedIds = new Set(selected.map(({ candidate }) => candidate.id));
+    selected.push(
+      ...ranked
+        .filter(({ candidate }) => !selectedIds.has(candidate.id))
+        .slice(0, 6 - selected.length),
+    );
+  }
+  if (selected.length !== 6) {
+    throw new Error(`Expected six related guides for ${entry.id}, got ${selected.length}.`);
+  }
 }
 
 const heading = lang === 'es' ? `Más de ${section}` : `More on ${section}`;
