@@ -25,11 +25,9 @@ for (const file of files) {
   });
 }
 
-// Page-level styles are coupling: a page should compose global stylesheets.
-// These two predate the rule and keep their block until a separate pass.
-const PAGE_STYLES_ALLOWED = new Set(['pages/404.astro', 'pages/[lang]/guias.astro']);
+// Page-level styles are coupling: a page composes global stylesheets.
 for (const file of files) {
-  if (!file.startsWith('pages/') || PAGE_STYLES_ALLOWED.has(file)) continue;
+  if (!file.startsWith('pages/')) continue;
   if (readFileSync(new URL(file, SRC), 'utf8').includes('<style')) {
     failures.push(`${file} has a page-level <style> block; use a stylesheet in src/styles/`);
   }
