@@ -81,7 +81,7 @@ for (const file of walk(ROOT)) {
   const updated = grab(fm, 'updated');
 
   if (lang === 'es' && hero !== '') {
-    check(`${rel} hero file exists`, existsSync(join('public', hero.replace(/^\/+/, ''))), hero);
+    check(`${rel} hero file exists`, existsSync(join('src', 'assets', hero.replace(/^\/+/, ''))), hero);
     check(`${rel} hero has alt`, grab(fm, 'heroAlt') !== '');
     if (!heroPaths.has(hero)) heroPaths.set(hero, []);
     heroPaths.get(hero).push(rel);

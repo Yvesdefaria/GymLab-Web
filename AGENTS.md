@@ -16,10 +16,10 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 
 - `npm run dev` — dev server (regenerates missing image derivatives first)
 - `npm run build` — production build → `dist/` (same prebuild step)
-- `npm run build:images` — generate the 787 `card.webp` + `og.jpg` derivatives by hand
+- `npm run build:images` — generate the card, og and responsive hero variants from `src/assets/content`
 - `npm run preview` — preview the build
-- `npm run check:images` — hero, card and og exist; new articles carry the attribution fields
-- `npm run check:i18n` — post-build gate, 42,960 assertions: routes, canonical/hreflang agreement, redirects, sitemap alternates, the JSON-LD shape, the search index and the header hooks. Run it **after** `npm run build`.
+- `npm run check:images` — hero, responsive variants, card and og exist; new articles carry the attribution fields
+- `npm run check:i18n` — post-build gate, 46,108 assertions: routes, canonical/hreflang agreement, redirects, sitemap alternates, the JSON-LD shape, the search index and the header hooks. Run it **after** `npm run build`.
 
 ## Structure
 
@@ -28,12 +28,13 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 - `src/pages/search/[lang].json.ts` — build-time search index per locale
 - `src/pages/` — `404.astro` (served through `not_found_handling`) and the redirect stubs for `/`, `/privacidad`, `/terminos`
 - `src/content/articles/{es,en}/` — 787 guides per locale; schema in `src/content.config.ts`
+- `src/assets/content/<slug>/hero.jpg` — the 787 original hero JPGs, never served; `scripts/build-images.mjs` derives every size from them
 - `src/components/Header.astro` + `Search.astro` — global bar, Explorar panel and search
 - `src/lib/guides-nav.ts` — derives blocks, sections and counts; `src/data/guides-nav.ts` is the taxonomy
 - `src/lib/search.ts` — search scoring
 - `src/lib/schema.ts` — JSON-LD builders; `src/components/StructuredData.astro` renders one `@graph` per page
 - `src/styles/global.css` — Tailwind entry + brand tokens (ported from the app)
-- `public/` — fonts, `favicon.svg`, `site.webmanifest`, static assets. `public/brand/logo_marca.svg` is the emblem cropped to its content: use it for small marks, never the 600×600 source. `public/content/` holds the 787 legacy hero JPGs plus the generated `card.webp`/`og.jpg` (gitignored, built by `scripts/build-images.mjs`).
+- `public/` — fonts, `favicon.svg`, `site.webmanifest`, static assets. `public/brand/logo_marca.svg` is the emblem cropped to its content: use it for small marks, never the 600×600 source. `public/content/` holds the generated derivatives (`card.webp`, `og.jpg`, `hero-{480,768,1200}.{avif,webp}`), gitignored and built by `scripts/build-images.mjs` from the originals in `src/assets/content/`.
 - `odd/tasks/` — ODD feature docs
 
 ## Brand system (source of truth: app `gymlab-app/src/index.css` @theme)

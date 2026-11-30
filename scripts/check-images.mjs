@@ -43,7 +43,7 @@ for (const lang of ['es', 'en']) {
       failures.push(`${id}: hero is not under /content/ (${hero || 'empty'})`);
       continue;
     }
-    const publicPath = join(ROOT, 'public', hero);
+    const publicPath = join(ROOT, 'src', 'assets', hero.replace(/^\/+/, ''));
     if (!existsSync(publicPath) || statSync(publicPath).size === 0) {
       failures.push(`${id}: hero file missing (${hero})`);
     }
@@ -51,7 +51,12 @@ for (const lang of ['es', 'en']) {
     // ES and EN share the same hero directory, so derivatives come from the hero
     // path, not from the article slug.
     const heroDir = hero.replace(/^\/content\//, '').replace(/\/hero\.jpg$/, '');
-    for (const derived of ['card.webp', 'og.jpg']) {
+    const derivatives = [
+      'card.webp',
+      'og.jpg',
+      ...[480, 768, 1200].flatMap((width) => [`hero-${width}.avif`, `hero-${width}.webp`]),
+    ];
+    for (const derived of derivatives) {
       const path = join(ROOT, 'public', 'content', heroDir, derived);
       if (!existsSync(path) || statSync(path).size === 0) {
         failures.push(`${id}: ${derived} missing for ${heroDir}; run npm run build:images`);
@@ -67,5 +72,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `check:images passed — ${legacy + added} articles (${legacy} legacy, ${added} new) with hero, card and og`,
+  `check:images passed — ${legacy + added} articles (${legacy} legacy, ${added} new) with hero, responsive variants, card and og`,
 );

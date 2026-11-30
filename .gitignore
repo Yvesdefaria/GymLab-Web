@@ -6,6 +6,8 @@ dist/
 # generated article image derivatives (built by scripts/build-images.mjs)
 public/content/**/card.webp
 public/content/**/og.jpg
+public/content/**/hero-*.avif
+public/content/**/hero-*.webp
 
 # dependencies
 node_modules/
