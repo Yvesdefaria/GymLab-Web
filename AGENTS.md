@@ -14,10 +14,12 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 
 ## Commands
 
-- `npm run dev` — dev server
-- `npm run build` — production build → `dist/`
+- `npm run dev` — dev server (regenerates missing image derivatives first)
+- `npm run build` — production build → `dist/` (same prebuild step)
+- `npm run build:images` — generate the 787 `card.webp` + `og.jpg` derivatives by hand
 - `npm run preview` — preview the build
-- `npm run check:i18n` — post-build gate, 26,373 assertions: routes, canonical/hreflang agreement, redirects, sitemap alternates, the JSON-LD shape, the search index and the header hooks. Run it **after** `npm run build`.
+- `npm run check:images` — hero, card and og exist; new articles carry the attribution fields
+- `npm run check:i18n` — post-build gate, 42,960 assertions: routes, canonical/hreflang agreement, redirects, sitemap alternates, the JSON-LD shape, the search index and the header hooks. Run it **after** `npm run build`.
 
 ## Structure
 
@@ -31,7 +33,7 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 - `src/lib/search.ts` — search scoring
 - `src/lib/schema.ts` — JSON-LD builders; `src/components/StructuredData.astro` renders one `@graph` per page
 - `src/styles/global.css` — Tailwind entry + brand tokens (ported from the app)
-- `public/` — fonts, `favicon.svg`, `site.webmanifest`, static assets. `public/brand/logo_marca.svg` is the emblem cropped to its content: use it for small marks, never the 600×600 source.
+- `public/` — fonts, `favicon.svg`, `site.webmanifest`, static assets. `public/brand/logo_marca.svg` is the emblem cropped to its content: use it for small marks, never the 600×600 source. `public/content/` holds the 787 legacy hero JPGs plus the generated `card.webp`/`og.jpg` (gitignored, built by `scripts/build-images.mjs`).
 - `odd/tasks/` — ODD feature docs
 
 ## Brand system (source of truth: app `gymlab-app/src/index.css` @theme)
@@ -43,8 +45,9 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 ## Conventions
 
 - Conventional Commits; no AI attribution in commits; work-unit commits
+- New articles must declare `heroSource`, `heroLicense` and `heroAuthor`; `npm run check:images` enforces it outside the 787-page legacy baseline
 - Work-unit pushes to `main` are standing-authorized by the repo owner (announced per push); force-push, PRs, and merges remain owner decisions
-- Feature plan + evidence: `odd/tasks/web-landing-legales.md`, `odd/tasks/header-search.md`; session handoff: `odd/tasks/header-search-session.md`
+- Feature plan + evidence: `odd/tasks/web-landing-legales.md`, `odd/tasks/header-search.md`, `odd/tasks/image-pipeline.md`; session handoff: `odd/tasks/header-search-session.md`
 - Engram: project `webgymlab`
 
 ## Roadmap

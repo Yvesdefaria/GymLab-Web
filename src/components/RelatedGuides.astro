@@ -104,9 +104,22 @@ const nextLabel = lang === 'es' ? 'Guías siguientes' : 'Next guides';
     {
       selected.map(({ candidate }) => (
         <a class="related-guides__card" href={`/${candidate.id}/`}>
-          <span class="related-guides__section">{candidate.data.section}</span>
-          <span class="related-guides__title">{candidate.data.h1}</span>
-          <span class="related-guides__arrow" aria-hidden="true">↗</span>
+          {candidate.data.hero && (
+            <img
+              class="related-guides__image"
+              src={candidate.data.hero.replace(/\/hero\.jpg$/, '/card.webp')}
+              width="480"
+              height="270"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          )}
+          <span class="related-guides__body">
+            <span class="related-guides__section">{candidate.data.section}</span>
+            <span class="related-guides__title">{candidate.data.h1}</span>
+            <span class="related-guides__arrow" aria-hidden="true">↗</span>
+          </span>
         </a>
       ))
     }
@@ -218,14 +231,31 @@ const nextLabel = lang === 'es' ? 'Guías siguientes' : 'Next guides';
     min-width: 0;
     min-height: 8.5rem;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0;
     border: 1px solid var(--floor-rule);
     background: color-mix(in srgb, var(--color-bg-elevated) 74%, transparent);
-    padding: 1rem 2.6rem 1rem 1rem;
+    padding: 0;
     color: var(--color-fg);
     scroll-snap-align: start;
     text-decoration: none;
     transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .related-guides__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--color-bg);
+  }
+
+  .related-guides__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem 2.6rem 1rem 1rem;
   }
 
   .related-guides__card:hover {

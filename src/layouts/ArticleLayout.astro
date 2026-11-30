@@ -37,6 +37,10 @@ const guidesHub = {
   en: { path: '/guides/', name: 'Guides' },
 }[lang];
 
+// English and Spanish share the same hero directory (787 unique heroes for 1,574
+// articles), so derivative URLs come from the hero path, never from the slug.
+const ogImagePath = data.hero?.replace(/\/hero\.jpg$/, '/og.jpg');
+
 const toc = headings.filter((heading) => heading.depth === 2);
 // The lead lives in the frontmatter as plain text; only bold survives as markup.
 const leadHtml = data.lead.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -57,6 +61,8 @@ const copy = {
   canonicalPath={path}
   alternates={{ es: esPath, en: enPath }}
   ogType="article"
+  ogImage={ogImagePath}
+  ogImageAlt={heroAltText}
 >
   <StructuredData
     slot="head"

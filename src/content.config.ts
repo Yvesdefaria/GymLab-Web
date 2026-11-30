@@ -15,6 +15,10 @@ const articles = defineCollection({
     hero: z.string().optional(),
     heroAlt: z.string().optional(),
     heroCredit: z.string().optional(),
+    /** Required for articles added after the legacy baseline; a gate enforces it. */
+    heroSource: z.string().optional(),
+    heroLicense: z.string().optional(),
+    heroAuthor: z.string().optional(),
     /** First paragraph, rendered as the editorial lead above the body. */
     lead: z.string(),
     /** Editorial tags shown as stencil chips under the lead. */

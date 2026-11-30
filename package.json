@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:images": "node scripts/build-images.mjs",
     "preview": "astro preview",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:copy": "node scripts/check-copy.mjs",
     "check:routes": "node scripts/generate-article-pairs.mjs --check",
     "check:design": "node scripts/check-design.mjs",
     "check:calculators": "node scripts/check-calculators.mjs",
-    "verify": "npm run check:copy && npm run check:routes && npm run check:design && npm run check:calculators && npm run build && npm run check:i18n",
+    "check:images": "node scripts/check-images.mjs",
+    "verify": "npm run check:copy && npm run check:routes && npm run check:design && npm run check:calculators && npm run build && npm run check:images && npm run check:i18n",
     "astro": "astro"
   },
   "dependencies": {
@@ -21,5 +23,8 @@
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.0",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
   }
 }

@@ -3,9 +3,29 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const ORIGIN = 'https://gymlab.dev';
+
+// Runs the image derivatives whether the project is built with `npm run build`
+// or `astro build` directly, so a deploy cannot reference missing card/og files.
+const articleImages = () => ({
+  name: 'article-image-derivatives',
+  hooks: {
+    'astro:build:start': () => {
+      execFileSync(process.execPath, [fileURLToPath(new URL('./scripts/build-images.mjs', import.meta.url))], {
+        stdio: 'inherit',
+      });
+    },
+    'astro:server:setup': () => {
+      execFileSync(process.execPath, [fileURLToPath(new URL('./scripts/build-images.mjs', import.meta.url))], {
+        stdio: 'inherit',
+      });
+    },
+  },
+});
 
 const ARTICLE_PAIRS = JSON.parse(
   readFileSync(new URL('./src/data/article-pairs.json', import.meta.url), 'utf8'),
@@ -48,6 +68,7 @@ export default defineConfig({
   // Directory output with an explicit slash, so a page never answers to two URLs.
   trailingSlash: 'always',
   integrations: [
+    articleImages(),
     mdx(),
     sitemap({
       // The hreflang codes here must be the same annotations BaseLayout writes in

@@ -46,7 +46,7 @@ if (process.argv.includes('--check')) {
   if (!existsSync(MANIFEST)) {
     fail(`src/data/article-pairs.json is missing; run \`${REGENERATE}\``);
   }
-  if (readFileSync(MANIFEST, 'utf8') !== serialized) {
+  if (readFileSync(MANIFEST, 'utf8').replace(/\r\n/g, '\n') !== serialized) {
     fail(`src/data/article-pairs.json is stale; run \`${REGENERATE}\``);
   }
   console.log(`article-pairs manifest is current (${pairs.length} pairs)`);

@@ -93,9 +93,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       content schema needs no expansion. Verified on the feature branch; pending delivery.
       Evidence: commit `b2a2cb9`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
       27,947 i18n assertions).
-- [ ] 1200×630 per-article OG image; keep pending until Phase 5 produces accurate per-article image
-      derivatives. The `og:type=article` half shipped in `78694ca`; articles still share the site
-      card, which is valid while the image derivative does not exist.
+- [x] 1200×630 per-article OG image and `og:type=article`. Every article points `og:image` and
+      `twitter:image` at its hero folder's `og.jpg`; the `og:type` half shipped in `78694ca` and the
+      images in the 2026-11-30 image pipeline. Non-article pages keep the site card.
 - [x] Extend `check:i18n` to assert each locale's article graph, source `updated`, Organization author,
       and localized canonical breadcrumb. Verified on the feature branch; pending delivery.
 - [x] Fix the voseo in the article CTA ("Llevá" → "Lleva"); `ArticleLayout` currently uses neutral
@@ -159,13 +159,16 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 
 ### Phase 5 — Images
 
-- [ ] **Deferred until a new content/image surface is authorized:** build the image pipeline for that
-      surface and per-article OG derivatives: move those heroes to `src/assets`, render `<Picture>` with
-      AVIF/WebP at 480/768/1200 px, quality ~80, budget ≤150 KB at 1200 px. The 787 published heroes are
-      legacy and are not retrofitted by this task.
-- [ ] **Deferred with the same new-image surface:** make `heroSource`, `heroLicense` and `heroAuthor`
-      **required** frontmatter for new entries. The existing 787 bilingual guides keep their legacy
-      hero paths and credits; no content migration is authorized here.
+- [x] **Article derivatives shipped (2026-11-30):** `scripts/build-images.mjs` generates
+      `card.webp` (480×270) and `og.jpg` (1200×630) for the 787 hero folders, run from Astro's
+      build/start hooks and gated by `check:images`. The related rail and the per-article social card
+      use them. Evidence: `odd/tasks/image-pipeline.md`.
+- [ ] **Deferred:** the responsive hero migration (move heroes to `src/assets`, `<Picture>` with
+      AVIF/WebP at 480/768/1200, ≤150 KB at 1200 px). The 787 published heroes keep their current
+      JPG; only the two derivatives above were retrofitted.
+- [x] `heroSource`, `heroLicense` and `heroAuthor` are **required for articles outside the 787-page
+      baseline**: optional in the schema so legacy entries build, enforced by `check:images` for new
+      ones. Legacy guides keep their `heroCredit`; the three values cannot be reconstructed.
 - [x] Add `/content/*` to `public/_headers`; heroes carry no cache rule today. Implemented branch-only
       with a seven-day public cache and a build-output assertion. Evidence: `npm run verify` passed
       40,684/40,684 i18n checks.
@@ -305,8 +308,9 @@ frontmatter carries `block`, `section` and 3-5 `tags`, and relevance can be comp
 - [x] Render a `<section>` with a heading ("Más de <section>", EN "More on <section>") and a horizontal
       scroller with `scroll-snap-type: x mandatory`; cards show the section label, the title and an
       arrow. No autoplay, no infinite loop, no framework.
-- [x] Text cards first. Do not put the 1280 px hero inside a 300 px card before Phase 5 produces
-      thumbnails; the waste is 40-250 KB per card.
+- [x] Text cards first. Do not put the 1280 px hero inside a 300 px card. Since 2026-11-30 the cards
+      use the generated 480×270 `card.webp` (~16 KB), lazy loaded, so the rail never ships the
+      original hero.
 - [x] Arrows as `<button>` with `aria-label`, shown only when the scroller overflows, plus
       `prefers-reduced-motion`; keyboard users get the native scroller and focus-visible rings.
 - [x] Clamp titles to two lines and size cards so a 45-60 character title does not overflow at 360 px.

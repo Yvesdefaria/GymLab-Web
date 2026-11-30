@@ -3,6 +3,10 @@ dist/
 .astro/
 .wrangler/
 
+# generated article image derivatives (built by scripts/build-images.mjs)
+public/content/**/card.webp
+public/content/**/og.jpg
+
 # dependencies
 node_modules/
 

@@ -269,7 +269,7 @@ if (!existsSync(llmsFile)) {
   check('llms.txt exists', false);
 } else {
   check('llms.txt exists', true);
-  const llms = readFileSync(llmsFile, 'utf8');
+  const llms = readFileSync(llmsFile, 'utf8').replace(/\r\n/g, '\n');
   check(
     'llms.txt has one exact "# GymLab" H1',
     llms.startsWith('# GymLab\n') && (llms.match(/^# /gm) ?? []).length === 1,
