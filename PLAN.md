@@ -35,17 +35,17 @@ Last updated: 2026-11-28.
   The five settled rows are the only unchecked boxes and they never publish.
 - **Batches 33 to 79 are built, green, committed and pushed.** The build has **1,592 pages** and
   **1,588 sitemap URLs** (the two hubs and two search endpoints included).
-- Gates: `npm run verify` = `check:copy` **40,137/40,137** + build **1,592 pages** + `check:i18n`
-  **26,373/26,373** (1,588 sitemap URLs). The batches 78-79 render pass covered 224 page/width pairs
+- Gates: `npm run verify` = `check:copy` **40,137/40,137** + build **1,606 pages** + `check:i18n`
+  **42,960/42,960** (1,602 sitemap URLs). The batches 78-79 render pass covered 224 page/width pairs
   with 0 clipped cells.
 - Docs: `odd/tasks/content-library-session.md` (the handoff), `odd/tasks/content-pages.md` (the closed
   checklist), `odd/tasks/content-library-batch-79.md` (the last batch) and
   `odd/tasks/guides-page-contract.md` (the page contract and copy gate).
 - **No content rows are pending.** The article schema, breadcrumb, RelatedGuides and route-manifest
-  changes are implemented on the feature branch and still need delivery. Remaining planned work
-  includes per-article OG images, confirmed legacy-URL migration, Phase 3 CTA, Phase 5 image pipeline
-  and the current Search Console review. `llms.txt` is implemented on the feature branch and only
-  needs delivery.
+  changes are delivered: `main` fast-forwarded to `7d68cc9` on 2026-11-30 and the Cloudflare
+  Workers Build deployed it; production checks passed 17/17. Remaining planned work includes
+  per-article OG images, confirmed legacy-URL migration, Phase 3 CTA, Phase 5 image pipeline and the
+  current Search Console review. `llms.txt` is live.
 - **Follow-up:** ten hero pairs score 6 or less: the pre-existing exact duplicate
   (`remo-polea-sentado` with `superserie-de-espalda-para-terminar-tu-rutina`), and nine near pairs at
   3-6 (`aperturas-mancuernas-banco-inclinado` vs `press-inclinado-barra` at 3;
