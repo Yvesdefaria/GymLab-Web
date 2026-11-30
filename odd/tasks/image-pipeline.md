@@ -52,6 +52,10 @@ the 787 legacy heroes into a responsive `<Picture>` pipeline.
   `check:images` 1,574 articles, 42,960 i18n checks.
 - Line-ending hardening: `check:routes` and `llms.txt` now normalize CRLF, because a Windows
   checkout rewrote both files after the merge.
+- Deploy failure (first push): Workers Builds runs `npm ci` with npm 10.9.2, which rejected the
+  lockfile for missing optional `@emnapi/core`/`@emnapi/runtime` 1.11.3 entries. Sharp also moved
+  to `dependencies` because the build hook needs it when devDependencies are omitted. The lock now
+  validates under npm 10.9.2 (`npm ci --dry-run` in a clean temp dir).
 
 ## Next step
 
