@@ -804,7 +804,23 @@ for (const [id, route] of Object.entries(ROUTES)) {
     const relatedPaths = [...relatedSection.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
       .map((match) => match[1]);
     check(`article ${path} has RelatedGuides`, relatedSection.length > 0);
-    check(`article ${path} has six related links`, relatedPaths.length === 6, `got ${relatedPaths.length}`);
+    check(`article ${path} has eight related links`, relatedPaths.length === 8, `got ${relatedPaths.length}`);
+    check(
+      `article ${path} related links are unique`,
+      new Set(relatedPaths).size === relatedPaths.length,
+      relatedPaths.join(', '),
+    );
+    const currentSection = /^section:\s*"([^"]*)"/m.exec(source)?.[1] ?? '';
+    const relatedSections = [
+      ...relatedSection.matchAll(/class="related-guides__section"[^>]*>([^<]*)</g),
+    ].map((match) => match[1]);
+    const hasOverride = /^related:\s*\[/m.test(source);
+    const otherTopics = relatedSections.filter((name) => name !== currentSection).length;
+    check(
+      `article ${path} recommends at least four other topics`,
+      hasOverride || otherTopics >= 4,
+      `got ${otherTopics} of ${relatedSections.length}`,
+    );
     check(
       `article ${path} related links stay in ${lang}`,
       relatedPaths.every((relatedPath) => relatedPath.startsWith(`/${lang}/`)),

@@ -40,12 +40,13 @@ Articles currently provide a route back to the guides hub but no links to relate
 ## Checklist
 
 - [x] **RG-1** — Implement the six-card related-guides component, localized layout integration, build gate, and documentation. Verification passed; task commit is deferred to the parent.
-- [x] **RG-2** — Optional editorial override: `related: []` (same-locale slugs, max 6) replaces the automatic selection when present; the automatic path ships without content migration.
+- [x] **RG-2** — Optional editorial override: `related: []` (same-locale slugs, max 8) replaces the automatic selection when present; the automatic path ships without content migration.
+- [x] **RG-3** — Grow the rail to eight cards: four same-section neighbours plus four other-section cards (one per section where possible, seeded by article id) so recommendations stop looping on the same topic.
 
 ## Acceptance criteria
 
-- Every built article has exactly six recommendations from its own locale, with no self-link and only built destinations.
-- Selection follows the section/block/tag scoring and same-block fallback.
+- Every built article has exactly eight recommendations from its own locale, with no self-link and only built destinations.
+- At least four of the eight belong to a different section than the article; the other four follow the section/block/tag scoring.
 - The scroller and conditional controls meet Phase 11 keyboard, reduced-motion, and responsive requirements.
 - Visual QA covers one article per block at 360, 390, 768, and 1280 pixels, including an article title exactly 60 characters long.
 - No content files are edited; `npm run verify` passes.
@@ -88,3 +89,10 @@ RG-1 and RG-2 are implemented, verified, documented, and committed on
 - GREEN: with two real slugs the built page rendered exactly those two cards in order; after
   reverting the article, the same page returned six automatic cards and the build stayed at 1,604
   pages.
+- RG-3 (2026-11-30): owner asked for more variety after seeing the same-topic loop. The rail now
+  renders eight cards: four same-section (block and ranked fallbacks preserved) plus four from other
+  sections, one per section, chosen from a shuffle seeded by `entry.id`. The heading changed to
+  “También te puede interesar” / “You may also like”. `check:i18n` now asserts eight unique links and
+  at least four other-section labels per article (editorial overrides exempt). Runtime: 38/38 at
+  360/1280 in both locales, including scroller controls and images; entering a recommended guide
+  returns a different rail. Verify: 46,108 i18n checks, 1,606 pages.

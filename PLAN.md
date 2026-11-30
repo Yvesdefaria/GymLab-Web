@@ -110,10 +110,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       delivery: homepage → localized guides hub → current article, with localized labels. Evidence:
       commit `d3bec34`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
       29,521 i18n assertions).
-- [x] Add six same-locale RelatedGuides cards to each article, following Phase 11's scoring, fallback,
-      accessibility and responsive requirements. The owner selected six on 2026-11-27. Implemented
-      and verified on the feature branch; pending delivery. Evidence: commit `e9701d7`;
-      `npm run verify` passed (40,137 copy assertions, 1,592 pages, 37,391 i18n assertions).
+- [x] Add same-locale RelatedGuides cards to each article, following Phase 11's scoring, fallback,
+      accessibility and responsive requirements. The owner selected six on 2026-11-27; RG-3 grew the
+      rail to eight with four other-topic cards on 2026-11-30. Evidence: commit `e9701d7` and RG-3.
       Do not add a separate 2–3 link list. Per-section hubs remain optional.
 - [x] Publish `llms.txt` (currently `404`) while AI Search already makes ~1,770 requests/30 d.
       Implemented on the feature branch as commit `bc41bba`; pending delivery. `public/llms.txt` is a
@@ -301,13 +300,13 @@ shared `ArticleLayout.astro`, so the section can be added once without per-artic
 frontmatter carries `block`, `section` and 3-5 `tags`, and relevance can be computed at build time.
 
 - [x] Build `src/components/RelatedGuides.astro`: `getCollection('articles')`, keep the same `lang`,
-      exclude the current entry, score same `section` +3, same `block` +1, each shared tag +1, take six,
-      break ties by title. If the section has fewer than six, fill from the same block; if that still
-      leaves fewer than six, fill from ranked same-locale results. The collection is cached by Astro,
-      so build time does not grow per page.
-- [x] Render a `<section>` with a heading ("Más de <section>", EN "More on <section>") and a horizontal
-      scroller with `scroll-snap-type: x mandatory`; cards show the section label, the title and an
-      arrow. No autoplay, no infinite loop, no framework.
+      exclude the current entry, score same `section` +3, same `block` +1, each shared tag +1. Since
+      RG-3 (2026-11-30) the rail has eight cards: four from the same section (falling back to the same
+      block, then ranked), plus four from **other sections**, one per section, picked from a shuffle
+      seeded by the article id. The collection is cached by Astro, so build time does not grow per page.
+- [x] Render a `<section>` with the generic heading ("También te puede interesar", EN "You may also
+      like") and a horizontal scroller with `scroll-snap-type: x mandatory`; cards show the section
+      label, the title and an arrow. No autoplay, no infinite loop, no framework.
 - [x] Text cards first. Do not put the 1280 px hero inside a 300 px card. Since 2026-11-30 the cards
       use the generated 480×270 `card.webp` (~16 KB), lazy loaded, so the rail never ships the
       original hero.
@@ -316,15 +315,21 @@ frontmatter carries `block`, `section` and 3-5 `tags`, and relevance can be comp
 - [x] Clamp titles to two lines and size cards so a 45-60 character title does not overflow at 360 px.
       The page itself must never gain horizontal scroll.
 - [x] Optional editorial override as a later step: `related: []` in the frontmatter schema, used only
-      when present. The automatic path ships without any content migration. Done in `2052965`: max
-      six same-locale slugs replace the automatic selection in the listed order; an unknown or self
+      when present. The automatic path ships without any content migration. Done in `2052965`: up to
+      eight same-locale slugs replace the automatic selection in the listed order; an unknown or self
       slug fails the build. Evidence: `odd/tasks/related-guides.md` RG-2.
+- [x] **RG-3:** grow the rail to eight cards and guarantee variety. Four come from the same section
+      and four from other sections, one per section where possible, so entering a recommendation no
+      longer returns the same topic loop. `check:i18n` asserts eight unique links and at least four
+      other-section labels per article (except editorial overrides).
 - [x] QA with the render pass on one page per block at 360/390/768/1280, including a page whose title
-      is exactly 60 characters.
-- **Decisions:** six cards, automatic relevance by default, manual override optional, no autoplay,
-  text-first. The section does not go on the landing, the calculators or the legal pages in this phase.
-- **Acceptance:** every article ends with six working links to same-locale pages, no content file is
-  edited, `check:copy` / build / `check:i18n` stay green, and no page overflows horizontally.
+      is exactly 60 characters. RG-3 rechecked eight-card rails at 360/1280 in both locales.
+- **Decisions:** eight cards with at least four other topics, automatic relevance by default, manual
+  override optional, no autoplay, text-first. The section does not go on the landing, the calculators
+  or the legal pages in this phase.
+- **Acceptance:** every article ends with eight working links to same-locale pages, at least four from
+  other sections, no content file is edited, `check:copy` / build / `check:i18n` stay green, and no
+  page overflows horizontally.
 - **Evidence:** commit `e9701d7`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,
   37,391 i18n assertions). Implemented and verified on the feature branch; pending delivery. The
   optional editorial override remains deferred.

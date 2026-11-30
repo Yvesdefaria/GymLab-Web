@@ -31,9 +31,9 @@ const articles = defineCollection({
     /**
      * Optional editorial override for the related-guides rail: same-locale slugs
      * (without the locale prefix), in the order to show. When present it replaces
-     * the automatic selection; the automatic path needs no migration.
+     * the automatic selection of eight; the automatic path needs no migration.
      */
-    related: z.array(z.string()).max(6).optional(),
+    related: z.array(z.string()).max(8).optional(),
   }),
 });
 
