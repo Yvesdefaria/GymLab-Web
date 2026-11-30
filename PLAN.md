@@ -44,8 +44,8 @@ Last updated: 2026-11-28.
 - **No content rows are pending.** The article schema, breadcrumb, RelatedGuides and route-manifest
   changes are delivered: `main` fast-forwarded to `7d68cc9` on 2026-11-30 and the Cloudflare
   Workers Build deployed it; production checks passed 17/17. Remaining planned work includes
-  per-article OG images, confirmed legacy-URL migration, Phase 3 CTA, Phase 5 image pipeline and the
-  current Search Console review. `llms.txt` is live.
+  per-article OG images, Phase 3 CTA, Phase 5 image pipeline and the current Search Console review.
+  `llms.txt` is live.
 - **Follow-up:** ten hero pairs score 6 or less: the pre-existing exact duplicate
   (`remo-polea-sentado` with `superserie-de-espalda-para-terminar-tu-rutina`), and nine near pairs at
   3-6 (`aperturas-mancuernas-banco-inclinado` vs `press-inclinado-barra` at 3;
@@ -120,9 +120,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       curated static file at the site root, and `check:i18n` asserts the H1, the required hub,
       calculator and legal URLs, and that every listed site URL resolves in `dist/`. Evidence:
       `npm run verify` passed (40,137 copy checks, 1,592 pages, 37,443 i18n checks).
-- [ ] Plan a follow-up legacy-URL migration using the archive manifest as the source: validate a
-      sample before release, then map confirmed old slugs to their current routes with `301`s.
-      URL mapping gaps remain for an owner/content decision; do not infer or invent mappings.
+- **Legacy-URL migration: dropped.** The item was added by a plan audit (`9ae8987`), never requested
+  by the owner, and the archive domain is not ours, so no 301 is possible. Do not re-add it unless
+  the owner asks and controls the old domain.
 
 ### Phase 3 — Conversion
 
@@ -698,15 +698,14 @@ to inform any further scaling rather than assuming indexation.
 2. Optional memory context: Engram project `webgymlab`.
 3. `npm install` if `node_modules` is missing → `npm run dev` to preview.
 4. The content library (787 bilingual pages), guides hub, header and search are deployed
-   (`odd/tasks/header-search-session.md`). The current `feat/article-structured-data` branch contains
-   the article schema, visible breadcrumbs, RelatedGuides, `llms.txt`, CTA clarity, calculator depth,
-   route manifest, design tokens/CSS extraction and overflow recheck; **none of it is deployed**.
-   Do not describe it as live.
-5. Resolve a blocker before picking its item. Remaining open work is owner/external:
-   Legal data and controller identity; live Search Console review; app Fase 146 vectors for new
-   calculators; legacy-URL/domain mapping; the chooser scope; and the optional calculator chrome,
-   page-level-style gate and RelatedGuides editorial override. Owner-gated actions remain subject to
-   owner authorization.
+   (`odd/tasks/header-search-session.md`). The `feat/article-structured-data` work was merged into
+   `main` and deployed on 2026-11-30 (`7d68cc9`): article schema, visible breadcrumbs, RelatedGuides,
+   `llms.txt`, CTA clarity, nine calculators, route manifest, design tokens/CSS extraction, English
+   default and the language cookie. Production checks passed 17/17.
+5. Resolve a blocker before picking its item. Remaining open work is owner/external: legal data and
+   controller identity; live Search Console review; the app beacon decision; Cloudflare/Search
+   Console access; image-pipeline authorization; and the parked routine pages and chooser scope.
+   Owner-gated actions remain subject to owner authorization.
 6. Verify with `npm run verify` (`check:copy`, `check:routes`, `check:design`, build, `check:i18n`).
 
 ## Useful commands
