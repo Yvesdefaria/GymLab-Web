@@ -70,6 +70,7 @@ h1 {
   font-weight: 600;
   letter-spacing: 0.005em;
   line-height: 0.94;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
@@ -310,7 +311,7 @@ h1 {
 
 .article-body table {
   width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
   margin: 1.6rem 0 0;
   border: 1px solid var(--floor-rule);
   border-collapse: collapse;
@@ -323,21 +324,39 @@ h1 {
   font-size: 0.95rem;
 }
 
+/* Fixed columns still need to break long words and headers: without this, a
+   header like "Grupos musculares entrenados" spills outside its cell and the
+   page scrolls sideways on phones. */
+.article-body th,
+.article-body td {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+
 /* Every routine table shares the same three column widths, so Series and Reps
-   land on the same x across all eleven tables. */
-.article-body th:nth-child(1),
-.article-body td:nth-child(1) {
-  width: var(--article-col-1);
-}
+   land on the same x across all eleven tables. On phones the fixed geometry is
+   what broke text-heavy tables (a 21% column shreds "Pecho, espalda, hombros"),
+   so it only applies from tablet width up. */
+@media (min-width: 768px) {
+  .article-body table {
+    table-layout: fixed;
+  }
 
-.article-body th:nth-child(2),
-.article-body td:nth-child(2) {
-  width: var(--article-col-2);
-}
+  .article-body th:nth-child(1),
+  .article-body td:nth-child(1) {
+    width: var(--article-col-1);
+  }
 
-.article-body th:nth-child(3),
-.article-body td:nth-child(3) {
-  width: var(--article-col-3);
+  .article-body th:nth-child(2),
+  .article-body td:nth-child(2) {
+    width: var(--article-col-2);
+  }
+
+  .article-body th:nth-child(3),
+  .article-body td:nth-child(3) {
+    width: var(--article-col-3);
+  }
 }
 
 .article-body thead th {
@@ -351,7 +370,7 @@ h1 {
   line-height: 1.3;
   text-align: left;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .article-body thead th:not(:first-child) {

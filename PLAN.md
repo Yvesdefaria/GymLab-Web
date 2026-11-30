@@ -409,6 +409,10 @@ The rest of the audit below still applies.
 
 ### T17 — Layout, open items
 
+- [x] **Mobile table overflow fixed (2026-11-30):** the 58/21/21 fixed geometry and `nowrap` headers
+      now apply only from 768 px; on phones tables use auto layout, cells wrap/hyphenate and headers
+      break at spaces. Long H1 words also break. Scan: 467 ES + 466 EN table pages at 320 and 360 px,
+      zero page or table overflows. Desktop keeps the fixed columns.
 - [x] **Rechecked site-wide horizontal overflow at 768-820 px** (2026-11-28): not reproducible in the
       current build. Chromium reported `documentElement.scrollWidth === clientWidth` (768/768 and
       820/820) on `/es/`, `/en/`, `/es/dominadas/` and `/es/guias/`; the only wide elements were the
