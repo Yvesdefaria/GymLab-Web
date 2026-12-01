@@ -76,7 +76,7 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - T1 · S2-S3, S5 · Shared localized route map, static block/section routes, page metadata/schema, and route-pair gates · inline · done · commit: e8f2b9d
 - T2 · S1-S3, S5 · Build the selected hub, block, and section mosaics on the route model; verify responsive/accessibility behavior · inline · done · commit: 0e5ca86
 - T3 · S4-S6 · Improve search discovery and complete cross-locale/SEO regression coverage · inline · done · commit: 108fd8b
-- T4 · S2, S5 · Internal-link integrity gate and localized href fixes · inline · done · commit: pending
+- T4 · S2, S5 · Internal-link integrity gate and localized href fixes · inline · done · commit: 0edc3ad
 
 ## Log
 
@@ -102,3 +102,4 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - L20 · 2026-12-01 · Fix: added `guidePageHref` for locale-prefixed trailing-slash links across hub, block, section, pagination, search and 404 language switch; corrected one legacy article link. Added `npm run check:links` to `verify`; it now proves every internal href in all 1,720 built pages resolves.
 - L21 · 2026-12-01 · Verification after the fix: `npm run verify` green — 1,720 pages, `check:links` passed, 47,874 i18n checks. Deployment remains blocked pending owner approval.
 - L22 · 2026-12-01 · Delivery status: production serves the pre-redesign version; the redesign is complete locally but not deployed.
+- L23 · 2026-12-01 · Workers-runtime crawl: `/es/guias/` and `/en/guides/` expose 61 guide links each; all resolve 200 under `wrangler dev`, and no guide href is missing its trailing slash. Section and paginated pages also resolve.
