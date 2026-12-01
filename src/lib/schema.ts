@@ -129,6 +129,57 @@ export function breadcrumbList(
   };
 }
 
+/** Breadcrumb with any number of ancestors; each item carries a locale-neutral path. */
+export function breadcrumbTrail(
+  lang: Lang,
+  trail: Array<{ path: string; name: string }>,
+): SchemaNode {
+  const current = trail[trail.length - 1];
+  const url = pageUrl(lang, current.path);
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: trail.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: pageUrl(lang, item.path),
+    })),
+  };
+}
+
+/** Collection page for a guides block or section, with its visible item list. */
+export function collectionPage(
+  lang: Lang,
+  path: string,
+  name: string,
+  description: string,
+  items: Array<{ path: string; name: string }>,
+): SchemaNode {
+  const url = pageUrl(lang, path);
+
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${url}#collection`,
+    url,
+    name,
+    description,
+    inLanguage: inLanguage(lang),
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: pageUrl(lang, item.path),
+      })),
+    },
+  };
+}
+
 const isIsoDate = (value: string): boolean => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);

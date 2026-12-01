@@ -1,0 +1,120 @@
+---
+// Shared block/section page for the guides cascade. Route files only provide
+// getStaticPaths; this component resolves the taxonomy, copy and structured data.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StructuredData from './StructuredData.astro';
+import { useTranslations } from '../i18n';
+import { glossary } from '../lib/guides-copy';
+import { guideLanding, guidePagePath, guideRoutePair } from '../lib/guide-routes';
+import { breadcrumbTrail, collectionPage } from '../lib/schema';
+import '../styles/guides.css';
+
+interface Props {
+  blockId: string;
+  sectionId?: string;
+  page?: number;
+}
+
+const { blockId, sectionId, page = 1 } = Astro.props;
+const lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const t = useTranslations(lang);
+const h = t.guidesHub;
+const copy = glossary[lang];
+const data = await guideLanding(lang, blockId, sectionId, page);
+const { block, section, pair, pages } = data;
+const hubPath = lang === 'es' ? '/guias' : '/guides';
+const blockPath = guideRoutePair(blockId)[lang];
+const currentPath = guidePagePath(lang, pair, page);
+const heading = section?.label ?? block.label;
+const count = section ? section.articles.length : block.total;
+const unit = count === 1 ? h.unitOne : h.unitMany;
+const description = section
+  ? copy.sectionDescription(section.label, count, unit, pages, page)
+  : copy.blockDescription(block.label, block.sections.length, block.total, unit);
+const title = `${heading} — ${h.label} — GymLab`;
+
+const trail = [
+  { path: '/', name: 'GymLab' },
+  { path: hubPath, name: h.label },
+  { path: blockPath, name: block.label },
+  ...(section ? [{ path: currentPath, name: section.label }] : []),
+];
+
+const items = section
+  ? data.articles.map((article) => ({ path: article.href, name: article.title }))
+  : data.sections.map((candidate) => ({ path: candidate.href, name: candidate.label }));
+
+const nodes = [
+  breadcrumbTrail(lang, trail),
+  collectionPage(lang, currentPath, heading, description, items),
+];
+
+const pageHref = (target: number) =>
+  target === 1
+    ? guidePagePath(lang, pair)
+    : `${guidePagePath(lang, pair)}/${lang === 'es' ? 'pagina' : 'page'}/${target}`;
+---
+
+<BaseLayout title={title} description={description} alternates={data.alternates}>
+  <section class="floor-section guides-library">
+    <div class="frame">
+      <nav class="guides-library__crumbs" aria-label={copy.breadcrumbs}>
+        {
+          trail.map((crumb, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {index === trail.length - 1 ? (
+                <span aria-current="page">{crumb.name}</span>
+              ) : (
+                <a href={`/${lang}${crumb.path === '/' ? '/' : `${crumb.path}/`}`}>{crumb.name}</a>
+              )}
+            </>
+          ))
+        }
+      </nav>
+
+      <header class="guides-library__head">
+        <h1>{heading}</h1>
+        <span>{count} {unit}</span>
+      </header>
+
+      {
+        section ? (
+          <>
+            <p class="guides-library__intro">{copy.sectionIntro(section.label)}</p>
+            <ul class="guides-library__grid">
+              {data.articles.map((article) => (
+                <li>
+                  <a href={article.href}>
+                    <img src={article.image} alt="" loading="lazy" decoding="async" />
+                    <span>{article.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {pages > 1 && (
+              <nav class="guides-library__pager" aria-label={copy.pagination}>
+                {page > 1 && <a href={pageHref(page - 1)}>← {copy.previous}</a>}
+                <span>{copy.pageOf(page, pages)}</span>
+                {page < pages && <a href={pageHref(page + 1)}>{copy.next} →</a>}
+              </nav>
+            )}
+          </>
+        ) : (
+          <ul class="guides-library__grid">
+            {data.sections.map((candidate) => (
+              <li>
+                <a href={candidate.href}>
+                  <img src={candidate.image} alt="" loading="lazy" decoding="async" />
+                  <span>{candidate.label}</span>
+                  <small>{candidate.articles.length} {candidate.articles.length === 1 ? h.unitOne : h.unitMany}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+  <StructuredData nodes={nodes} />
+</BaseLayout>

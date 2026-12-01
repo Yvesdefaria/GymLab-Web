@@ -9,6 +9,33 @@ const ORIGIN = 'https://gymlab.dev';
 // Article entries come from the generated manifest; core pages stay explicit.
 const ARTICLE_PAIRS = JSON.parse(readFileSync(join('src', 'data', 'article-pairs.json'), 'utf8'));
 
+const GUIDE_ROUTE_MAP_PATH = join('src', 'data', 'guide-route-pairs.json');
+const GUIDE_ROUTE_MAP = existsSync(GUIDE_ROUTE_MAP_PATH)
+  ? JSON.parse(readFileSync(GUIDE_ROUTE_MAP_PATH, 'utf8'))
+  : null;
+const GUIDE_ROUTE_SMOKE = [
+  { id: 'guide-block:entrenamiento', es: '/guias/entrenamiento', en: '/guides/training' },
+  {
+    id: 'guide-section:ejercicios:ejercicios-de-pecho',
+    es: '/guias/ejercicios/ejercicios-de-pecho',
+    en: '/guides/exercises/chest-exercises',
+  },
+];
+const GUIDE_ROUTE_ENTRIES = GUIDE_ROUTE_MAP
+  ? GUIDE_ROUTE_MAP.blocks.flatMap((block) => [
+      { id: `guide-block:${block.id}`, es: block.es, en: block.en, kind: 'block', blockId: block.id },
+      ...block.sections.map((section) => ({
+        id: `guide-section:${block.id}:${section.id}`,
+        es: section.es,
+        en: section.en,
+        kind: 'section',
+        blockId: block.id,
+        sectionId: section.id,
+      })),
+    ])
+  : [];
+const GUIDE_ROUTE_EXPECTATIONS = GUIDE_ROUTE_ENTRIES.length ? GUIDE_ROUTE_ENTRIES : GUIDE_ROUTE_SMOKE;
+
 const PAGES = [
   ['es', '/es/'],
   ['en', '/en/'],
@@ -38,6 +65,10 @@ const PAGES = [
   ['en', '/en/weight-converter/'],
   ['es', '/es/guias/'],
   ['en', '/en/guides/'],
+  ...GUIDE_ROUTE_EXPECTATIONS.flatMap((route) => [
+    ['es', `/es${route.es}/`],
+    ['en', `/en${route.en}/`],
+  ]),
   ...ARTICLE_PAIRS.flatMap(([es, en]) => [
     ['es', `/es${es}/`],
     ['en', `/en${en}/`],
@@ -63,6 +94,7 @@ const ROUTES = {
   plates: { es: '/calculadora-discos', en: '/plate-calculator' },
   converter: { es: '/conversor-peso', en: '/weight-converter' },
   guides: { es: '/guias', en: '/guides' },
+  ...Object.fromEntries(GUIDE_ROUTE_ENTRIES.map(({ id, es, en }) => [id, { es, en }])),
   ...Object.fromEntries(
     ARTICLE_PAIRS.map(([es, en]) => [`article:${es.slice(1)}`, { es, en }]),
   ),
@@ -115,6 +147,28 @@ const checks = [];
 function check(name, ok, detail = '') {
   checks.push({ name, ok, detail });
   if (!ok) failures.push(`${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+check('localized guide route map exists', GUIDE_ROUTE_MAP !== null);
+if (GUIDE_ROUTE_MAP) {
+  const sections = GUIDE_ROUTE_MAP.blocks.flatMap((block) => block.sections);
+  const allRoutes = [...GUIDE_ROUTE_ENTRIES];
+  const allLocalizedPaths = allRoutes.flatMap(({ es, en }) => [es, en]);
+  check('guide route map has 6 blocks', GUIDE_ROUTE_MAP.blocks.length === 6);
+  check('guide route map has 47 sections', sections.length === 47);
+  check('guide route map has unique localized paths', new Set(allLocalizedPaths).size === allLocalizedPaths.length);
+  check(
+    'guide route map uses localized roots',
+    allRoutes.every(({ es, en }) => es.startsWith('/guias/') && en.startsWith('/guides/')),
+  );
+  for (const sample of GUIDE_ROUTE_SMOKE) {
+    const route = allRoutes.find(({ id }) => id === sample.id);
+    check(
+      `${sample.id} keeps its public path pair`,
+      route?.es === sample.es && route?.en === sample.en,
+      `expected ${sample.es} ↔ ${sample.en}`,
+    );
+  }
 }
 
 const fileFor = (path) => join(DIST, path.replace(/^\/|\/$/g, ''), 'index.html');
@@ -246,7 +300,9 @@ if (existsSync(sitemapFile)) {
   });
 
   for (const [lang, path] of PAGES) {
-    const html = readFileSync(fileFor(path), 'utf8');
+    const file = fileFor(path);
+    if (!existsSync(file)) continue; // The page-existence check above already records this failure.
+    const html = readFileSync(file, 'utf8');
     const htmlLinks = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
       .map((link) => `${link[1]}=${link[2]}`)
       .sort();
@@ -690,7 +746,7 @@ const NON_ARTICLE_ROUTE_IDS = new Set([
 ]);
 
 for (const [id, route] of Object.entries(ROUTES)) {
-  if (NON_ARTICLE_ROUTE_IDS.has(id)) continue;
+  if (NON_ARTICLE_ROUTE_IDS.has(id) || id.startsWith('guide-')) continue;
 
   for (const lang of ['es', 'en']) {
     const path = `/${lang}${route[lang]}/`;

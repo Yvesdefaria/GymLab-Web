@@ -1,0 +1,13 @@
+---
+// Spanish guides cascade: one static route per block, section and section page.
+import GuideLanding from '../../../components/GuideLanding.astro';
+import { guideStaticPaths } from '../../../lib/guide-routes';
+
+export function getStaticPaths() {
+  return guideStaticPaths('es', true);
+}
+
+const { blockId, sectionId, page } = Astro.props;
+---
+
+<GuideLanding blockId={blockId} sectionId={sectionId} page={page} />

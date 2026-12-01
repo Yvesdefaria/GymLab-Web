@@ -31,6 +31,16 @@ const ARTICLE_PAIRS = JSON.parse(
   readFileSync(new URL('./src/data/article-pairs.json', import.meta.url), 'utf8'),
 );
 
+// Localized block and section paths for the guides cascade. The route pages,
+// page alternates and the i18n gate read the same map.
+const GUIDE_ROUTE_MAP = JSON.parse(
+  readFileSync(new URL('./src/data/guide-route-pairs.json', import.meta.url), 'utf8'),
+);
+const GUIDE_ROUTE_PAIRS = GUIDE_ROUTE_MAP.blocks.flatMap((block) => [
+  [block.es, block.en],
+  ...block.sections.map((section) => [section.es, section.en]),
+]);
+
 const CORE_ROUTE_PAIRS = [
   ['/', '/'],
   ['/privacidad', '/privacidad'],
@@ -52,13 +62,22 @@ const CORE_ROUTE_PAIRS = [
 // alternate by swapping the locale prefix. Core pages are fixed here; the 787
 // article pairs come from the manifest generated from each ES article's
 // `alternate` frontmatter. Each pair is listed once.
-const ROUTE_PAIRS = [...CORE_ROUTE_PAIRS, ...ARTICLE_PAIRS];
+const ROUTE_PAIRS = [...CORE_ROUTE_PAIRS, ...GUIDE_ROUTE_PAIRS, ...ARTICLE_PAIRS];
+
+// A paginated section keeps the pair of its base route and swaps only the page
+// segment, so `pagina/N` and `page/N` stay reciprocal.
+const PAGE_SEGMENT = /\/(pagina|page)\/(\d+)$/;
 
 const pairFor = (pathname) => {
   const [locale, ...rest] = pathname.replace(/^\/+|\/+$/g, '').split('/');
   const bare = `/${rest.join('/')}`;
-  const pair = ROUTE_PAIRS.find((candidate) => candidate[locale === 'en' ? 1 : 0] === bare);
-  return pair ? { es: pair[0], en: pair[1] } : null;
+  const pageMatch = PAGE_SEGMENT.exec(bare);
+  const base = pageMatch ? bare.replace(PAGE_SEGMENT, '') : bare;
+  const page = pageMatch?.[2];
+  const pair = ROUTE_PAIRS.find((candidate) => candidate[locale === 'en' ? 1 : 0] === base);
+  if (!pair) return null;
+  if (!page) return { es: pair[0], en: pair[1] };
+  return { es: `${pair[0]}/pagina/${page}`, en: `${pair[1]}/page/${page}` };
 };
 
 const withSlash = (lang, slug) => `${ORIGIN}/${lang}${slug === '/' ? '/' : `${slug}/`}`;

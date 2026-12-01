@@ -1,0 +1,14 @@
+---
+// English guides cascade. The hub wrapper lives at /en/guides/; this route adds
+// the localized block, section and section-page paths below it.
+import GuideLanding from '../../../components/GuideLanding.astro';
+import { guideStaticPaths } from '../../../lib/guide-routes';
+
+export function getStaticPaths() {
+  return guideStaticPaths('en', false);
+}
+
+const { blockId, sectionId, page } = Astro.props;
+---
+
+<GuideLanding blockId={blockId} sectionId={sectionId} page={page} />
