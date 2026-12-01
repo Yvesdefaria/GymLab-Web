@@ -1,0 +1,34 @@
+{
+  "es": [
+    ["pectoral", "pectorales", "pecho"],
+    ["dorsal", "dorsales", "espalda", "lat", "lats"],
+    ["deltoides", "hombro", "hombros"],
+    ["biceps", "bicipital"],
+    ["triceps"],
+    ["gluteo", "gluteos"],
+    ["cuadriceps", "quadriceps"],
+    ["femoral", "femorales", "isquios", "isquiotibiales"],
+    ["abdomen", "abdominales", "core"],
+    ["rutina", "rutinas", "plan", "planes"],
+    ["proteina", "proteinas"],
+    ["definicion", "perder grasa", "quemar grasa"],
+    ["volumen", "masa muscular", "ganar musculo"],
+    ["suplemento", "suplementos", "creatina", "whey"]
+  ],
+  "en": [
+    ["pectoral", "pectorals", "chest"],
+    ["lat", "lats", "back"],
+    ["delt", "delts", "shoulder", "shoulders"],
+    ["bicep", "biceps"],
+    ["tricep", "triceps"],
+    ["glute", "glutes"],
+    ["quad", "quads", "quadriceps"],
+    ["hamstring", "hamstrings"],
+    ["ab", "abs", "core", "abdominals"],
+    ["routine", "routines", "plan", "plans"],
+    ["protein", "proteins"],
+    ["cut", "cutting", "fat loss", "lose fat"],
+    ["bulk", "bulking", "muscle gain", "gain muscle"],
+    ["supplement", "supplements", "creatine", "whey"]
+  ]
+}

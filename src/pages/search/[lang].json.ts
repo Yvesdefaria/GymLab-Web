@@ -3,6 +3,7 @@
 // client never ships the taxonomy in JavaScript.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { calcPath, localePath, ROUTES, useTranslations, type Lang } from '../../i18n';
+import { guidePagePath, guideRoutePair } from '../../lib/guide-routes';
 import { getGuideNav } from '../../lib/guides-nav';
 import type { SearchEntry } from '../../lib/search';
 
@@ -14,8 +15,12 @@ export const GET: APIRoute = async ({ params }) => {
   const t = useTranslations(lang);
   const guidesPath = localePath(lang, ROUTES.guides[lang]);
 
-  const unit = (count: number) =>
-    `${count} ${count === 1 ? t.guidesHub.unitOne : t.guidesHub.unitMany}`;
+  const viewGuides = (count: number) =>
+    lang === 'es'
+      ? `Ver ${count === 1 ? 'la guía' : `las ${count} guías`}`
+      : `View the ${count === 1 ? 'guide' : `${count} guides`}`;
+  const guideHref = (blockId: string, sectionId?: string) =>
+    `/${lang}${guidePagePath(lang, guideRoutePair(blockId, sectionId))}`;
 
   const entries: SearchEntry[] = [];
   const blocks = await getGuideNav(lang);
@@ -23,25 +28,26 @@ export const GET: APIRoute = async ({ params }) => {
   for (const block of blocks) {
     entries.push({
       title: block.label,
-      meta: unit(block.total),
-      href: `${guidesPath}#${block.id}`,
+      meta: viewGuides(block.total),
+      href: guideHref(block.id),
       group: 'section',
     });
 
     for (const section of block.sections) {
       entries.push({
         title: section.label,
-        meta: unit(section.articles.length),
-        href: `${guidesPath}#s-${section.id}`,
+        meta: viewGuides(section.articles.length),
+        href: guideHref(block.id, section.id),
         group: 'section',
       });
 
       for (const article of section.articles) {
         entries.push({
           title: article.title,
-          meta: block.label,
+          meta: section.label,
           href: article.href,
           group: 'guide',
+          keywords: article.keywords,
         });
       }
     }

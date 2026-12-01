@@ -317,11 +317,44 @@ if (existsSync(sitemapFile)) {
   }
 }
 
+// Search discovery contract: article entries carry hidden matching text, and
+// section results land on static section pages with a "view N guides" action.
+const SEARCH_SYNONYMS = JSON.parse(
+  readFileSync(join('src', 'data', 'search-synonyms.json'), 'utf8'),
+);
+for (const lang of ['es', 'en']) {
+  const file = join(DIST, 'search', `${lang}.json`);
+  if (!existsSync(file)) {
+    check(`search ${lang} index exists`, false);
+    continue;
+  }
+  const index = JSON.parse(readFileSync(file, 'utf8'));
+  const guides = index.filter((entry) => entry.group === 'guide');
+  const sections = index.filter((entry) => entry.group === 'section');
+  const root = `/${lang}/${lang === 'en' ? 'guides' : 'guias'}/`;
+  const action = lang === 'es' ? 'Ver la' : 'View the';
+
+  check(`search ${lang} guide entries carry keywords`, guides.every((entry) => typeof entry.keywords === 'string' && entry.keywords.length > 20));
+  check(`search ${lang} section entries land on section pages`, sections.every((entry) => entry.href.startsWith(root)));
+  check(`search ${lang} section entries name the guide count`, sections.every((entry) => entry.meta.startsWith(action)));
+  check(
+    `search ${lang} has no duplicate targets`,
+    new Set(index.map((entry) => entry.href)).size === index.length,
+  );
+  check(
+    `search ${lang} synonyms include bodybuilding terms`,
+    SEARCH_SYNONYMS[lang].some((group) =>
+      (lang === 'es' ? ['pectoral', 'pecho'] : ['lat', 'back']).every((term) =>
+        group.includes(term),
+      ),
+    ),
+  );
+}
+
 // llms.txt is the machine-facing map of the public site. Every absolute site URL
 // in it must open a built file, or the crawler learns a 404 from the file that
 // exists to prevent them.
-const llmsFile = join(DIST, 'llms.txt');
-if (!existsSync(llmsFile)) {
+const llmsFile = join(DIST, 'llms.txt');if (!existsSync(llmsFile)) {
   check('llms.txt exists', false);
 } else {
   check('llms.txt exists', true);
