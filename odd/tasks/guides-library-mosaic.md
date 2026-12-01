@@ -96,3 +96,4 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - L15 · 2026-12-01 · Verification: `npm run verify` green — build 1,720 pages; check:i18n 47,874/47,874; check:design passed; check:images 1,574 articles.
 - L16 · 2026-12-01 · Render evidence: hub 47 tiles, block 12, section 28, paginated page 40; 1440px and 390px captures had no horizontal overflow. Section JSON-LD had `BreadcrumbList` + `CollectionPage`, four breadcrumb levels and a 28-item `ItemList`. Search checks for `pectoral`, `dorsales`, `rutinas` and `lats` returned article hits and section results linking to `/es/guias/...` or `/en/guides/...`.
 - L17 · 2026-12-01 · Next: delivery decision remains with the owner; no push or deploy was made.
+- L18 · 2026-12-01 · Native review assessment over `main..HEAD`: medium risk (`executable_change` in `astro.config.mjs`), `review_due=false` (`under_budget`); no native review started.
