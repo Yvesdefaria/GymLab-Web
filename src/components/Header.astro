@@ -4,6 +4,7 @@
 // scrolling, never from here. The landing uses the transparent overlay variant
 // over the hero atmosphere; legal and content pages keep the solid variant.
 import { calcPath, getLang, localePath, localeSwitchPath, ROUTES, useTranslations } from '../i18n';
+import { guidePageHref, guideRoutePair } from '../lib/guide-routes';
 import { getGuideNav } from '../lib/guides-nav';
 import Search from './Search.astro';
 
@@ -131,7 +132,7 @@ const pages = [
       <p class="explore__label">{s.library}</p>
       {
         guideBlocks.map((block) => (
-          <a class="explore__row" href={`${guidesPath}#${block.id}`}>
+          <a class="explore__row" href={guidePageHref(lang, guideRoutePair(block.id))}>
             <b>{block.label}</b>
             <span>{block.total}</span>
           </a>

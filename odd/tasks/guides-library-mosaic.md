@@ -77,6 +77,7 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - T2 · S1-S3, S5 · Build the selected hub, block, and section mosaics on the route model; verify responsive/accessibility behavior · inline · done · commit: 0e5ca86
 - T3 · S4-S6 · Improve search discovery and complete cross-locale/SEO regression coverage · inline · done · commit: 108fd8b
 - T4 · S2, S5 · Internal-link integrity gate and localized href fixes · inline · done · commit: 0edc3ad
+- T5 · S2, S4 · Header block links and full hub-to-guide reachability gate · inline · done · commit: pending
 
 ## Log
 
@@ -103,3 +104,4 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - L21 · 2026-12-01 · Verification after the fix: `npm run verify` green — 1,720 pages, `check:links` passed, 47,874 i18n checks. Deployment remains blocked pending owner approval.
 - L22 · 2026-12-01 · Delivery status: production serves the pre-redesign version; the redesign is complete locally but not deployed.
 - L23 · 2026-12-01 · Workers-runtime crawl: `/es/guias/` and `/en/guides/` expose 61 guide links each; all resolve 200 under `wrangler dev`, and no guide href is missing its trailing slash. Section and paginated pages also resolve.
+- L24 · 2026-12-01 · T5: the Explorar menu now opens block pages, and `check:links` BFS-proves that all 6 blocks, 47 sections and 787 guides per locale are reachable from each localized hub, including paginated pages. `npm run verify` green.

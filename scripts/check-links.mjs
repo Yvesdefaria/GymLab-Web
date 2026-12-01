@@ -5,6 +5,8 @@ import { join } from 'node:path';
 
 const DIST = 'dist';
 const ASSET = /\.(?:css|js|mjs|json|xml|txt|webp|avif|jpg|jpeg|png|svg|gif|ico|woff2?|pdf|zip)$/i;
+const ROUTE_MAP = JSON.parse(readFileSync(join('src', 'data', 'guide-route-pairs.json'), 'utf8'));
+const ARTICLE_PAIRS = JSON.parse(readFileSync(join('src', 'data', 'article-pairs.json'), 'utf8'));
 
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -49,4 +51,66 @@ if (broken.size > 0) {
   process.exit(1);
 }
 
-console.log(`check:links passed — ${files.length} pages, every internal href resolves`);
+// Reachability: every block, section and article must be discoverable by following
+// links from the localized guides hub, including paginated section pages.
+const LOCALES = ['es', 'en'];
+const pageFile = (path) => join(DIST, path.replace(/^\/|\/$/g, ''), 'index.html');
+const pageHrefs = (path) => {
+  const file = pageFile(path);
+  if (!existsSync(file)) return [];
+  const html = readFileSync(file, 'utf8');
+  return [...html.matchAll(/\shref="(\/[^"]*)"/g)].map((match) =>
+    match[1].replace(/[?#].*$/, ''),
+  );
+};
+
+const expectedGuides = new Set();
+for (const block of ROUTE_MAP.blocks) {
+  for (const route of [block, ...block.sections]) {
+    for (const lang of LOCALES) expectedGuides.add(`/${lang}${route[lang]}/`);
+  }
+}
+
+const unreachable = [];
+for (const lang of LOCALES) {
+  const start = lang === 'es' ? '/es/guias/' : '/en/guides/';
+  const guidePrefix = start;
+  const articles = new Set(
+    ARTICLE_PAIRS.map(([es, en]) => `/${lang}${lang === 'es' ? es : en}/`),
+  );
+  const reachedArticles = new Set();
+  const visited = new Set([start]);
+  const queue = [start];
+
+  while (queue.length > 0) {
+    const path = queue.shift();
+    for (const href of pageHrefs(path)) {
+      if (href.startsWith(guidePrefix)) {
+        if (!visited.has(href)) {
+          visited.add(href);
+          queue.push(href);
+        }
+      } else if (articles.has(href)) {
+        reachedArticles.add(href);
+      }
+    }
+  }
+
+  for (const route of expectedGuides) {
+    if (route.startsWith(`/${lang}/`) && !visited.has(route)) unreachable.push(route);
+  }
+  for (const article of articles) {
+    if (!reachedArticles.has(article)) unreachable.push(article);
+  }
+}
+
+if (unreachable.length > 0) {
+  console.error(`check:links failed — ${unreachable.length} pages unreachable from the guides hub`);
+  for (const path of unreachable.slice(0, 30)) console.error(`  ${path}`);
+  if (unreachable.length > 30) console.error(`  … and ${unreachable.length - 30} more`);
+  process.exit(1);
+}
+
+console.log(
+  `check:links passed — ${files.length} pages, every internal href resolves; ${ARTICLE_PAIRS.length} guides per locale reachable from the hub`,
+);
