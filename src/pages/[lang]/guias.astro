@@ -4,7 +4,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLang, useTranslations } from '../../i18n';
 import { getGuideNav } from '../../lib/guides-nav';
-import { guidePagePath, guideRoutePair } from '../../lib/guide-routes';
+import { guidePageHref, guidePagePath, guideRoutePair } from '../../lib/guide-routes';
 import '../../styles/guides.css';
 
 export function getStaticPaths() {
@@ -20,9 +20,9 @@ const total = blocks.reduce((sum, block) => sum + block.total, 0);
 const unit = (count: number): string =>
   `${count} ${count === 1 ? h.unitOne : h.unitMany}`;
 const blockHref = (blockId: string): string =>
-  guidePagePath(lang, guideRoutePair(blockId));
+  guidePageHref(lang, guideRoutePair(blockId));
 const sectionHref = (blockId: string, sectionId: string): string =>
-  guidePagePath(lang, guideRoutePair(blockId, sectionId));
+  guidePageHref(lang, guideRoutePair(blockId, sectionId));
 ---
 
 <BaseLayout title={h.meta.title} description={h.meta.description}>

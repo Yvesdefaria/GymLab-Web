@@ -3,7 +3,7 @@
 // client never ships the taxonomy in JavaScript.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { calcPath, localePath, ROUTES, useTranslations, type Lang } from '../../i18n';
-import { guidePagePath, guideRoutePair } from '../../lib/guide-routes';
+import { guidePageHref, guidePagePath, guideRoutePair } from '../../lib/guide-routes';
 import { getGuideNav } from '../../lib/guides-nav';
 import type { SearchEntry } from '../../lib/search';
 
@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ params }) => {
       ? `Ver ${count === 1 ? 'la guía' : `las ${count} guías`}`
       : `View the ${count === 1 ? 'guide' : `${count} guides`}`;
   const guideHref = (blockId: string, sectionId?: string) =>
-    `/${lang}${guidePagePath(lang, guideRoutePair(blockId, sectionId))}`;
+    guidePageHref(lang, guideRoutePair(blockId, sectionId));
 
   const entries: SearchEntry[] = [];
   const blocks = await getGuideNav(lang);

@@ -108,8 +108,9 @@ JSON-LD work is branch-only and pending delivery; it is not live.
       `GUIDES_ENABLED` are gone. Evidence: `odd/tasks/header-search-session.md`.
 - [x] Image-led guides cascade implemented on `feat/guides-library-mosaic` (2026-12-01): hub mosaic,
       6 block pages, 47 section pages, static pagination, `CollectionPage`/`ItemList` JSON-LD and
-      search improvements. Pending delivery. Evidence: commits `e8f2b9d`, `0e5ca86`, `108fd8b`;
-      `npm run verify` green (1,720 pages, 47,874 i18n checks).
+      search improvements. **Production was rolled back after localized links 404'd; do not redeploy
+      until the owner approves the finished redesign.** Evidence: commits `e8f2b9d`, `0e5ca86`,
+      `108fd8b`, link fixes and `npm run verify` (1,720 pages, `check:links` passed, 47,874 i18n checks).
 - [x] Visible article → hub breadcrumbs implemented and verified on the feature branch; pending
       delivery: homepage → localized guides hub → current article, with localized labels. Evidence:
       commit `d3bec34`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,

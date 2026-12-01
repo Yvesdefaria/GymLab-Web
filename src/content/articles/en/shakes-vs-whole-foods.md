@@ -72,4 +72,4 @@ There is no need to change all three meals on the same day. Start with the one t
 
 The professional who adjusts a diet is a registered dietitian, and they should see the whole plan before you change half the meals. For the rest, the guide to [meal replacements](/en/meal-replacement-shakes/) and the one on [muscle-gain shakes](/en/muscle-gain-shakes/) give recipes and proportions. If what you want is protein powder, the guide to [protein supplements](/en/protein-supplements/) explains what to expect and what not to.
 
-Eating real food is also a pantry question: [nuts](/en/nuts-nutrition/), [legumes](/en/legumes-in-your-diet/) and [beans](/en/beans-for-muscle) cover protein and fibre for little money, and they work as a base for all three meals.
+Eating real food is also a pantry question: [nuts](/en/nuts-nutrition/), [legumes](/en/legumes-in-your-diet/) and [beans](/en/beans-for-muscle/) cover protein and fibre for little money, and they work as a base for all three meals.

@@ -30,6 +30,10 @@ const pageSuffix = (lang: Lang, page: number): string =>
 export const guidePagePath = (lang: Lang, pair: GuideRoutePair, page = 1): string =>
   `${pair[lang]}${pageSuffix(lang, page)}`;
 
+/** Locale-prefixed, trailing-slash href for links inside pages. */
+export const guidePageHref = (lang: Lang, pair: GuideRoutePair, page = 1): string =>
+  `/${lang}${guidePagePath(lang, pair, page)}/`;
+
 /** Localized alternates for BaseLayout; locale-prefixed paths resolve against the site. */
 export const guidePageAlternates = (pair: GuideRoutePair, page = 1) => ({
   es: `/es${guidePagePath('es', pair, page)}/`,
@@ -84,7 +88,7 @@ export async function guideLanding(
     articles,
     sections: block.sections.map((candidate) => ({
       ...candidate,
-      href: guidePagePath(lang, guideRoutePair(block.id, candidate.id)),
+      href: guidePageHref(lang, guideRoutePair(block.id, candidate.id)),
       image: candidate.articles[0].image,
     })),
     alternates: guidePageAlternates(pair, page),

@@ -76,6 +76,7 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - T1 · S2-S3, S5 · Shared localized route map, static block/section routes, page metadata/schema, and route-pair gates · inline · done · commit: e8f2b9d
 - T2 · S1-S3, S5 · Build the selected hub, block, and section mosaics on the route model; verify responsive/accessibility behavior · inline · done · commit: 0e5ca86
 - T3 · S4-S6 · Improve search discovery and complete cross-locale/SEO regression coverage · inline · done · commit: 108fd8b
+- T4 · S2, S5 · Internal-link integrity gate and localized href fixes · inline · done · commit: pending
 
 ## Log
 
@@ -97,3 +98,7 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - L16 · 2026-12-01 · Render evidence: hub 47 tiles, block 12, section 28, paginated page 40; 1440px and 390px captures had no horizontal overflow. Section JSON-LD had `BreadcrumbList` + `CollectionPage`, four breadcrumb levels and a 28-item `ItemList`. Search checks for `pectoral`, `dorsales`, `rutinas` and `lats` returned article hits and section results linking to `/es/guias/...` or `/en/guides/...`.
 - L17 · 2026-12-01 · Next: delivery decision remains with the owner; no push or deploy was made.
 - L18 · 2026-12-01 · Native review assessment over `main..HEAD`: medium risk (`executable_change` in `astro.config.mjs`), `review_due=false` (`under_budget`); no native review started.
+- L19 · 2026-12-01 · Incident: production deploy exposed localized guide links without locale prefix or trailing slash, causing 404s. Rolled production back to Worker version `56ffa6f6-c91d-4e66-aa1f-858ddff35390` and purged the zone cache. **Do not deploy again until the owner approves the finished redesign.**
+- L20 · 2026-12-01 · Fix: added `guidePageHref` for locale-prefixed trailing-slash links across hub, block, section, pagination, search and 404 language switch; corrected one legacy article link. Added `npm run check:links` to `verify`; it now proves every internal href in all 1,720 built pages resolves.
+- L21 · 2026-12-01 · Verification after the fix: `npm run verify` green — 1,720 pages, `check:links` passed, 47,874 i18n checks. Deployment remains blocked pending owner approval.
+- L22 · 2026-12-01 · Delivery status: production serves the pre-redesign version; the redesign is complete locally but not deployed.

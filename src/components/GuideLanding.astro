@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import StructuredData from './StructuredData.astro';
 import { useTranslations } from '../i18n';
 import { glossary } from '../lib/guides-copy';
-import { guideLanding, guidePagePath, guideRoutePair } from '../lib/guide-routes';
+import { guideLanding, guidePageHref, guidePagePath, guideRoutePair } from '../lib/guide-routes';
 import { breadcrumbTrail, collectionPage } from '../lib/schema';
 import '../styles/guides.css';
 
@@ -49,10 +49,7 @@ const nodes = [
   collectionPage(lang, currentPath, heading, description, items),
 ];
 
-const pageHref = (target: number) =>
-  target === 1
-    ? guidePagePath(lang, pair)
-    : `${guidePagePath(lang, pair)}/${lang === 'es' ? 'pagina' : 'page'}/${target}`;
+const pageHref = (target: number) => guidePageHref(lang, pair, target);
 ---
 
 <BaseLayout title={title} description={description} alternates={data.alternates}>
