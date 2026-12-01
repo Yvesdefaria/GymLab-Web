@@ -77,7 +77,7 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - T2 · S1-S3, S5 · Build the selected hub, block, and section mosaics on the route model; verify responsive/accessibility behavior · inline · done · commit: 0e5ca86
 - T3 · S4-S6 · Improve search discovery and complete cross-locale/SEO regression coverage · inline · done · commit: 108fd8b
 - T4 · S2, S5 · Internal-link integrity gate and localized href fixes · inline · done · commit: 0edc3ad
-- T5 · S2, S4 · Header block links and full hub-to-guide reachability gate · inline · done · commit: pending
+- T5 · S2, S4 · Header block links and full hub-to-guide reachability gate · inline · done · commit: e3f7493
 
 ## Log
 
