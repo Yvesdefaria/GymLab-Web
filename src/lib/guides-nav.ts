@@ -9,6 +9,10 @@ export type GuideLink = {
   /** Public article path, trailing slash included. */
   href: string;
   title: string;
+  /** Public card derivative of the article hero; the same asset in both locales. */
+  image: string;
+  /** Hidden search text: H1, description and tags. */
+  keywords: string;
 };
 
 export type GuideNavSection = {
@@ -94,6 +98,10 @@ async function build(lang: Lang): Promise<GuideNavBlock[]> {
     section.articles.push({
       href: `/${lang}/${entry.id.split('/').slice(1).join('/')}/`,
       title: entry.data.h1,
+      image: entry.data.hero
+        ? entry.data.hero.replace(/\/hero\.jpg$/, '/card.webp')
+        : '/brand/logo_marca.svg',
+      keywords: [entry.data.h1, entry.data.description, ...entry.data.tags].join(' '),
     });
   }
 

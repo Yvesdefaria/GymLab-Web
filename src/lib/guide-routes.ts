@@ -36,12 +36,6 @@ export const guidePageAlternates = (pair: GuideRoutePair, page = 1) => ({
   en: `/en${guidePagePath('en', pair, page)}/`,
 });
 
-/** Public card derivative generated for every article hero. */
-export const guideCardImage = (articleHref: string): string => {
-  const slug = articleHref.replace(/^\/|\/$/g, '').split('/').slice(1).join('/');
-  return `/content/${slug}/card.webp`;
-};
-
 export type GuideLandingData = {
   lang: Lang;
   block: GuideNavBlock;
@@ -78,9 +72,7 @@ export async function guideLanding(
   }
 
   const start = (page - 1) * GUIDE_PAGE_SIZE;
-  const articles = (section?.articles ?? [])
-    .slice(start, start + GUIDE_PAGE_SIZE)
-    .map((article) => ({ ...article, image: guideCardImage(article.href) }));
+  const articles = (section?.articles ?? []).slice(start, start + GUIDE_PAGE_SIZE);
 
   return {
     lang,
@@ -93,7 +85,7 @@ export async function guideLanding(
     sections: block.sections.map((candidate) => ({
       ...candidate,
       href: guidePagePath(lang, guideRoutePair(block.id, candidate.id)),
-      image: guideCardImage(candidate.articles[0].href),
+      image: candidate.articles[0].image,
     })),
     alternates: guidePageAlternates(pair, page),
   };

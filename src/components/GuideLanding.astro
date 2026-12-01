@@ -81,13 +81,20 @@ const pageHref = (target: number) =>
       {
         section ? (
           <>
-            <p class="guides-library__intro">{copy.sectionIntro(section.label)}</p>
-            <ul class="guides-library__grid">
-              {data.articles.map((article) => (
+            <ul class="guides-mosaic guides-mosaic--articles">
+              {data.articles.map((article, index) => (
                 <li>
                   <a href={article.href}>
-                    <img src={article.image} alt="" loading="lazy" decoding="async" />
-                    <span>{article.title}</span>
+                    <img
+                      src={article.image}
+                      alt=""
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                    <span class="guides-mosaic__copy">
+                      <strong>{article.title}</strong>
+                      <small>{lang === 'es' ? 'Guía' : 'Guide'}</small>
+                    </span>
                   </a>
                 </li>
               ))}
@@ -101,13 +108,15 @@ const pageHref = (target: number) =>
             )}
           </>
         ) : (
-          <ul class="guides-library__grid">
+          <ul class="guides-mosaic guides-mosaic--sections">
             {data.sections.map((candidate) => (
               <li>
                 <a href={candidate.href}>
                   <img src={candidate.image} alt="" loading="lazy" decoding="async" />
-                  <span>{candidate.label}</span>
-                  <small>{candidate.articles.length} {candidate.articles.length === 1 ? h.unitOne : h.unitMany}</small>
+                  <span class="guides-mosaic__copy">
+                    <strong>{candidate.label}</strong>
+                    <small>{candidate.articles.length} {candidate.articles.length === 1 ? h.unitOne : h.unitMany}</small>
+                  </span>
                 </a>
               </li>
             ))}

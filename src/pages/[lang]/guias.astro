@@ -1,10 +1,10 @@
 ---
-// Guides hub: the index of the whole article library, grouped by block and
-// section. It is the link target of the header cascade. The English URL lives in
-// `src/pages/en/guides.astro`; this route only emits the Spanish page.
+// Guides hub: the visual index of the article library. Sections are the unit of
+// navigation; each block keeps its own mosaic and a link to its block page.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLang, useTranslations } from '../../i18n';
 import { getGuideNav } from '../../lib/guides-nav';
+import { guidePagePath, guideRoutePair } from '../../lib/guide-routes';
 import '../../styles/guides.css';
 
 export function getStaticPaths() {
@@ -19,6 +19,10 @@ const blocks = await getGuideNav(lang);
 const total = blocks.reduce((sum, block) => sum + block.total, 0);
 const unit = (count: number): string =>
   `${count} ${count === 1 ? h.unitOne : h.unitMany}`;
+const blockHref = (blockId: string): string =>
+  guidePagePath(lang, guideRoutePair(blockId));
+const sectionHref = (blockId: string, sectionId: string): string =>
+  guidePagePath(lang, guideRoutePair(blockId, sectionId));
 ---
 
 <BaseLayout title={h.meta.title} description={h.meta.description}>
@@ -47,30 +51,33 @@ const unit = (count: number): string =>
       {
         blocks.map((block) => (
           <section class="guides-hub__block" id={block.id}>
-            <h2>
-              {block.label}
+            <div class="guides-library__block-head">
+              <h2>{block.label}</h2>
               <span>{unit(block.total)}</span>
-            </h2>
+              <a href={blockHref(block.id)}>{h.openBlock} →</a>
+            </div>
 
-            {block.sections.map((section) => (
-              <section class="guides-hub__section" id={`s-${section.id}`}>
-                <h3>
-                  {section.label}
-                  <span>{unit(section.articles.length)}</span>
-                </h3>
-                <ul class="guides-hub__list">
-                  {section.articles.map((article) => (
-                    <li>
-                      <a href={article.href}>{article.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            <ul class="guides-mosaic guides-mosaic--sections">
+              {block.sections.map((section) => (
+                <li>
+                  <a href={sectionHref(block.id, section.id)}>
+                    <img
+                      src={section.articles[0].image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="guides-mosaic__copy">
+                      <strong>{section.label}</strong>
+                      <small>{unit(section.articles.length)}</small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
         ))
       }
     </div>
   </section>
 </BaseLayout>
-

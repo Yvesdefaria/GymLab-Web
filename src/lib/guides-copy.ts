@@ -16,7 +16,6 @@ type GuideCopy = {
     pages: number,
     page: number,
   ) => string;
-  sectionIntro: (label: string) => string;
 };
 
 export const glossary: Record<Lang, GuideCopy> = {
@@ -32,7 +31,6 @@ export const glossary: Record<Lang, GuideCopy> = {
       `${total} ${unit} de ${label} en GymLab, con imagen y acceso directo a cada guía.${
         pages > 1 ? ` Página ${page} de ${pages}.` : ''
       }`,
-    sectionIntro: (label) => `Todas las guías de ${label}, en un solo lugar.`,
   },
   en: {
     breadcrumbs: 'Breadcrumb',
@@ -46,6 +44,5 @@ export const glossary: Record<Lang, GuideCopy> = {
       `${total} ${unit} on ${label} at GymLab, each with an image and a direct link.${
         pages > 1 ? ` Page ${page} of ${pages}.` : ''
       }`,
-    sectionIntro: (label) => `Every ${label} guide in one place.`,
   },
 };
