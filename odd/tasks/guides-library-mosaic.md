@@ -73,9 +73,9 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 
 ## Tasks
 
-- T1 · S2-S3, S5 · Shared localized route map, static block/section routes, page metadata/schema, and route-pair gates · inline · in progress · commit: pending
-- T2 · S1-S3, S5 · Build the selected hub, block, and section mosaics on the route model; verify responsive/accessibility behavior · inline · pending · commit: pending
-- T3 · S4-S6 · Improve search discovery and complete cross-locale/SEO regression coverage · inline · pending · commit: pending
+- T1 · S2-S3, S5 · Shared localized route map, static block/section routes, page metadata/schema, and route-pair gates · inline · done · commit: e8f2b9d
+- T2 · S1-S3, S5 · Build the selected hub, block, and section mosaics on the route model; verify responsive/accessibility behavior · inline · done · commit: 0e5ca86
+- T3 · S4-S6 · Improve search discovery and complete cross-locale/SEO regression coverage · inline · done · commit: 108fd8b
 
 ## Log
 
@@ -90,3 +90,9 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - L9 · 2026-12-01 · Route integration map: `BaseLayout` accepts explicit alternates; the sitemap and `check-i18n` maintain separate pair tables. Use one localized route map keyed by block/section identity and share it across route generation, language switching, sitemap, and gate.
 - L10 · 2026-12-01 · Split route infrastructure from visual composition so T1 has a testable route/metadata deliverable before T2 applies the selected mosaic to all three levels.
 - L11 · 2026-12-01 · T1 started: define the shared localized route map and add RED coverage for new block/section routes before route implementation.
+- L12 · 2026-12-01 · T1 done in e8f2b9d: one 53-entry localized route map feeds static routes, alternates, sitemap pairs and the gate; 114 new guide pages, including static pagination for the two sections over 40 guides.
+- L13 · 2026-12-01 · T2 done in 0e5ca86: the hub, 6 block pages and 47 section pages use the selected image mosaic; article cards reuse the existing `card.webp` derivative, English pages included.
+- L14 · 2026-12-01 · T3 done in 108fd8b: search indexes H1/description/tags as hidden matching text, section and block results open the new routes, and synonym groups plus the gate cover the contract.
+- L15 · 2026-12-01 · Verification: `npm run verify` green — build 1,720 pages; check:i18n 47,874/47,874; check:design passed; check:images 1,574 articles.
+- L16 · 2026-12-01 · Render evidence: hub 47 tiles, block 12, section 28, paginated page 40; 1440px and 390px captures had no horizontal overflow. Section JSON-LD had `BreadcrumbList` + `CollectionPage`, four breadcrumb levels and a 28-item `ItemList`. Search checks for `pectoral`, `dorsales`, `rutinas` and `lats` returned article hits and section results linking to `/es/guias/...` or `/en/guides/...`.
+- L17 · 2026-12-01 · Next: delivery decision remains with the owner; no push or deploy was made.
