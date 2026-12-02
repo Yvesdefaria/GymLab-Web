@@ -106,11 +106,11 @@ JSON-LD work is branch-only and pending delivery; it is not live.
 - [x] Guides hub and global discovery shipped 2026-11-26: `/es/guias/` + `/en/guides/` with
       block/section anchors, the Explorar header panel and the site search. The cascade and
       `GUIDES_ENABLED` are gone. Evidence: `odd/tasks/header-search-session.md`.
-- [x] Image-led guides cascade implemented on `feat/guides-library-mosaic` (2026-12-01): hub mosaic,
-      6 block pages, 47 section pages, static pagination, `CollectionPage`/`ItemList` JSON-LD and
-      search improvements. **Production was rolled back after localized links 404'd; do not redeploy
-      until the owner approves the finished redesign.** Evidence: commits `e8f2b9d`, `0e5ca86`,
-      `108fd8b`, link fixes and `npm run verify` (1,720 pages, `check:links` passed, 47,874 i18n checks).
+- [x] Image-led guides cascade implemented on `feat/guides-library-mosaic` (2026-12-01) and deployed
+      2026-12-02 (Worker version `e03e5f2f`): hub mosaic, 6 block pages, 47 section pages, static
+      pagination, `CollectionPage`/`ItemList` JSON-LD and search improvements. Production crawl
+      confirmed 55 guide links per hub all 200. Evidence: commits `e8f2b9d`, `0e5ca86`, `108fd8b`,
+      link fixes; `npm run verify` (1,720 pages, `check:links`, 47,874 i18n checks).
 - [x] Visible article → hub breadcrumbs implemented and verified on the feature branch; pending
       delivery: homepage → localized guides hub → current article, with localized labels. Evidence:
       commit `d3bec34`; `npm run verify` passed (40,137 copy assertions, 1,592 pages,

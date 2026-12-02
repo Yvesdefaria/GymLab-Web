@@ -105,3 +105,4 @@ Risk: none — additive guide routes and search indexing changes; existing stati
 - L22 · 2026-12-01 · Delivery status: production serves the pre-redesign version; the redesign is complete locally but not deployed.
 - L23 · 2026-12-01 · Workers-runtime crawl: `/es/guias/` and `/en/guides/` expose 61 guide links each; all resolve 200 under `wrangler dev`, and no guide href is missing its trailing slash. Section and paginated pages also resolve.
 - L24 · 2026-12-01 · T5: the Explorar menu now opens block pages, and `check:links` BFS-proves that all 6 blocks, 47 sections and 787 guides per locale are reachable from each localized hub, including paginated pages. `npm run verify` green.
+- L25 · 2026-12-02 · Deployed Worker version `e03e5f2f`. Production crawl: 55 guide links per localized hub all 200, no missing trailing slashes; English section, paginated page and search index 200. An aggressive parallel crawl hit Cloudflare 429 temporarily; sequential checks passed.
