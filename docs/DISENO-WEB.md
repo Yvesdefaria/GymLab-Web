@@ -287,6 +287,13 @@ Y la transición de un overlay con el header se resuelve con un degradado puente
 en el borde superior (fondo al 88 % → 45 % → transparente en el 16 % del alto), no
 con un filete.
 
+## 11.3 Límite conocido del cristal anidado
+
+Un `backdrop-filter` dentro de otro (`backdrop-filter`) no compone: el panel de resultados del
+buscador vive dentro del header, que ya tiene el suyo, así que su blur no muestrea la página. Por eso
+ese panel usa relleno al 92 % y el vidrio se lee por borde, brillo y esquinas, no por refracción.
+Los paneles que sí cuelgan fuera del header (Explorar) pueden bajar al 70 %.
+
 ## 12. Estado de implementación
 
 | Pieza | Estado |
@@ -299,7 +306,10 @@ con un filete.
 | Skip link, foco, objetivos táctiles, reduce | **implementada** |
 | Artículo: atmósfera propia y relacionados de cristal | **implementado** |
 | 404 rediseñada (número héroe, un CTA, dos salidas) | **implementado** |
-| Hub de guías, calculadoras (páginas), legales, búsqueda | **pendiente** |
+| Hub de guías: atmósfera y contadores en teal | **implementado** |
+| Legales: atmósfera, sin cristal | **implementado** |
+| Búsqueda: campo de 44 px, panel pegado al header y cristal denso (92 %) | **implementado** |
+| Calculadoras (páginas): atmósfera propia + resultado de cristal | **implementado** |
 
 Los mockups aprobados viven en `odd/mockups/` (`atmosfera.css`, `calculadoras-cards.css`,
 `funciones-inpage.css`) y en `Desktop/GymLab-mockups/` (imágenes).
