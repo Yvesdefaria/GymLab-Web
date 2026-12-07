@@ -1,0 +1,53 @@
+/* Mockup — índice del artículo en cristal.
+   El índice es sticky: hoy es transparente y el texto del cuerpo le pasa por
+   detrás. El cristal resuelve justo eso: separa sin convertirse en tarjeta dura. */
+
+.article-index {
+  padding: 0.95rem 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent);
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--color-white) 8%, transparent) 0%,
+      color-mix(in srgb, var(--color-white) 2.5%, transparent) 40%,
+      transparent 72%),
+    color-mix(in srgb, var(--color-bg-panel) 68%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-white) 24%, transparent),
+    0 24px 48px -30px rgb(0 0 0 / 0.85);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+/* Dentro del panel el filete superior sobra: lo pone el borde del cristal. */
+.article-index__head {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.article-index__head span:last-child {
+  color: var(--color-data);
+}
+
+.article-index li {
+  border-bottom-color: color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+
+.article-index a {
+  color: color-mix(in srgb, var(--color-fg) 78%, var(--color-muted));
+}
+
+.article-index a:hover,
+.article-index a:focus-visible {
+  color: var(--color-accent-soft);
+}
+
+.article-index .idx {
+  color: color-mix(in srgb, var(--color-accent) 78%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .article-index {
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--color-bg-elevated) 92%, transparent);
+  }
+}
