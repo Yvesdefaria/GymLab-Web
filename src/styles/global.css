@@ -342,13 +342,15 @@
   }
 
   /* Atmósfera de las páginas legales: misma luz, sin tarjetas ni cristal. */
-  .legal-page {
+  /* El resplandor vive en un contenedor de ancho completo: si se pone en el
+     artículo (max-w-3xl) su caja lo recorta y se ve el corte. */
+  .legal-shell {
     position: relative;
     isolation: isolate;
     overflow: clip;
   }
 
-  .legal-page::before {
+  .legal-shell::before {
     content: "";
     position: absolute;
     inset: 0;
