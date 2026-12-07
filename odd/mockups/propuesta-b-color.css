@@ -1,0 +1,61 @@
+/* Propuesta B — la A más un acento frío de dato.
+   Teal = `--color-data-legs` de la app (#4fa8a0). Nunca es superficie y nunca
+   sustituye al verde: solo marca dato pequeño (contadores de captura, flechas
+   de calculadora, etiquetas del stat row). Máximo 3 marcas por viewport. */
+
+/* 1. El metal como superficie: el cierre es el único bloque dorado. */
+.closing {
+  background-image: linear-gradient(135deg, #fdddb4 0%, #d9b384 58%, #b99050 100%);
+  border-top: 0;
+  padding-block: clamp(3rem, 6vw, 4.25rem);
+  color: #121214;
+}
+.closing .section-frame__rule { border-bottom-color: rgba(18, 18, 20, 0.26); }
+.closing .section-frame__label,
+.closing .section-frame__meta { color: #3b2f1d; }
+.closing h2 { color: #121214; }
+.closing p { color: #453722; }
+.closing .btn--primary { background-image: none; background: #121214; color: #fdddb4; box-shadow: none; }
+
+/* 2. Ritmo de superficies: datos y capturas dejan de ser negro sobre negro. */
+.stat-row {
+  border-block: 1px solid var(--floor-rule);
+  background-image: linear-gradient(180deg, #1c1c1b, #121214 72%);
+}
+#capturas {
+  border-block: 1px solid var(--floor-rule);
+  background-image: linear-gradient(180deg, #242422, #1a1a19 58%, var(--color-bg));
+}
+
+/* 3. Verde = disponible / logro cumplido; ámbar = en preparación. */
+.status-cell { position: relative; padding-left: 1.1rem; }
+.status-cell:first-child { padding-left: 1.1rem; }
+.status-cell b::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.28rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.status-cell:nth-child(2) b::before,
+.status-cell:nth-child(3) b::before { background: #f59e0b; }
+
+.privacy__facts dt::before { content: "✓ "; color: #22c55e; }
+
+/* 4. Atmósfera y producto. */
+body {
+  background-image:
+    radial-gradient(1100px 520px at 88% -12%, color-mix(in srgb, var(--color-cta) 15%, transparent), transparent 60%),
+    radial-gradient(900px 480px at -12% 28%, color-mix(in srgb, var(--color-cta) 10%, transparent), transparent 55%),
+    radial-gradient(720px 520px at 50% 118%, color-mix(in srgb, var(--color-cta) 8%, transparent), transparent 60%);
+}
+.hero__app { width: min(100%, 23rem); }
+
+/* 5. Acento frío de dato (solo B). */
+.calc i { color: #4fa8a0; }
+.shot figcaption span { color: #4fa8a0; }
+.stat__label { color: #4fa8a0; }
+.section-frame__meta { color: #4fa8a0; }
