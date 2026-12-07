@@ -79,8 +79,8 @@ export const es = {
       },
       {
         n: '04',
-        title: '9 calculadoras donde entrenas',
-        text: 'IMC, calorías y macros, 1RM, grasa corporal, agua y medidas. Los cálculos resueltos en la misma app.',
+        title: 'Calculadoras con las cuentas de la app',
+        text: 'IMC, calorías y macros, 1RM, grasa corporal, agua y medidas. Las mismas fórmulas, en la web y dentro de la app.',
       },
       {
         n: '05',

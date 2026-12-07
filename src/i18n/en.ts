@@ -80,8 +80,8 @@ export const en: Dict = {
       },
       {
         n: '04',
-        title: '9 calculators where you train',
-        text: 'BMI, calories and macros, 1RM, body fat, water and measurements. Every calculation done in the same app.',
+        title: 'Calculators with the app’s numbers',
+        text: 'BMI, calories and macros, 1RM, body fat, water and measurements. The same formulas, on the web and inside the app.',
       },
       {
         n: '05',

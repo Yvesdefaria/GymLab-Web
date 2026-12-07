@@ -32,7 +32,7 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
 | T1 | S1 | inline | done | mockup `Desktop/GymLab-mockups/01-tablas.html` aprobado; commit `809b437` (hairline, sin guionado, layout natural <768) |
 | T2 | S2 | inline | done | mockup aprobado; commit `c658b41` |
 | T3 | S3 | inline | done | capturas 2026-10-30 por idioma; commit `c658b41` |
-| T4 | S4 | inline | pending | censo de cifras 873/821 en curso |
+| T4 | S4 | inline | done | auditoría de 12 afirmaciones contra el repo de la app; 1 sobreestimación corregida |
 
 ## Log
 
@@ -67,3 +67,26 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
   47874/47874, check:links, check:images, check:calculators, check:copy 40137/40137. Visual a 1280 y
   390 px en /es/, /en/, /es/guias/, /es/calculadora-imc/, /es/triseries/: 0 px de desborde.
 - L9 (nota): check:i18n se ajustó al markup nuevo (fila de disponibilidad, mailto único en el cierre).
+
+- T4 (auditoría, 2026-12-07). Fuente: `ProyectoGymLab/gymlab-app` (código y tests, no solo el JSON).
+
+  | Afirmación de la web | Evidencia en la app | Veredicto |
+  | --- | --- | --- |
+  | 873 ejercicios con foto | `tests/unit/data/catalogRuntime.test.ts` fija `toHaveLength(873)` = 52 semilla + 821 extra; `public/exercises/` tiene 873 carpetas con `0.jpg` | exacto |
+  | 68 plantillas | `src/data/seed/routines/routines.ts`: 68 entradas `slug:` | exacto |
+  | 9 calculadoras | hub con 8 tiles (`components/calculators/catalog.ts`); `/calculadoras/macros` redirige a `/calculadoras/calorias`; discos es `PlateCalculatorModal` dentro de la sesión | **sobreestimado**: 8 pantallas |
+  | Funciona sin conexión | `vite-plugin-pwa` + `workbox` precache | exacto |
+  | Sin cuenta | 0 archivos de auth/login | exacto |
+  | Es gratis | sin IAP ni suscripciones | exacto |
+  | Fotos de progreso y comparar | `ProgressPhotosPage` + `ProgressPhotosComparePage` | exacto |
+  | Pasos y widgets (Android) | `widgetBridge.ts`: solo nativo Android, no-op en web/PWA | exacto |
+  | Sincronización con dispositivos | `healthBridge.ts`: HealthKit (iOS) / Health Connect (Android), muestras de pasos | matiz: son plataformas de salud, no "dispositivos" |
+  | Rachas, objetivos y logros | `achievements/` + medallas | exacto |
+  | Temporizador de descanso | `RestTimer.tsx` + `restAlert` | exacto |
+  | Filtros músculo/equipo/categoría | `ExerciseFilterBar` + `EquipmentFilter` | exacto |
+
+- L10 (corrección aplicada): "9 calculadoras donde entrenas ... resueltos en la misma app" pasó a
+  "Calculadoras con las cuentas de la app / Las mismas fórmulas, en la web y dentro de la app" (es y en).
+  El "9" del proof band y de la sección de calculadoras se mantiene: cuenta las 9 páginas del sitio.
+- L11 (pendiente de decisión): "sincronización con tus dispositivos" describe HealthKit/Health Connect;
+  si el dueño quiere precisión, ahí hay una frase para ajustar.
