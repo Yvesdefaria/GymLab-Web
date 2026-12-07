@@ -1,0 +1,96 @@
+/* Calculadoras como tarjetas del hub de la app.
+   Receta sancionada: `rounded-xl border border-border/40 bg-bg-elevated/20`
+   (CalculatorCard de la app). El teal entra como única cifra: el dato de ejemplo
+   que cada tarjeta produce, etiquetado "ej.". */
+
+#calculadoras .calc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#calculadoras .calc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 100%;
+  min-height: 8.5rem;
+  padding: 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--color-bg-elevated) 20%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s var(--floor-ease);
+}
+
+#calculadoras .calc-card:hover,
+#calculadoras .calc-card:focus-visible {
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+#calculadoras .calc-card__icon { color: var(--color-accent); }
+
+#calculadoras .calc-card__name {
+  margin-top: 0.15rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#calculadoras .calc-card__desc {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+#calculadoras .calc-card__figure {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--floor-rule);
+}
+
+#calculadoras .calc-fig {
+  color: #4fa8a0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+#calculadoras .calc-fig small {
+  margin-left: 0.15rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+}
+
+#calculadoras .calc-ej {
+  color: var(--color-muted);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  #calculadoras .calc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* En un teléfono la tarjeta pierde altura mínima: sin descripción sobraba un
+   hueco bajo el título. La descripción se queda, más chica. */
+@media (max-width: 420px) {
+  #calculadoras .calc-card { padding: 0.7rem; min-height: 0; }
+  #calculadoras .calc-card__name { font-size: 0.76rem; }
+  #calculadoras .calc-card__desc { font-size: 0.68rem; line-height: 1.4; }
+  #calculadoras .calc-fig { font-size: 0.92rem; }
+}
