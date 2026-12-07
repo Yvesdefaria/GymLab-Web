@@ -5,28 +5,25 @@
 .calc-page {
   position: relative;
   isolation: isolate;
+  /* el resplandor vive dentro de la página: nunca desborda ni se recorta a mitad */
+  overflow: clip;
 }
 
-/* Detrás hace falta luz: sin fondo vibrante el cristal no se ve. */
-.calc-page__grid {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Detrás de la columna del resultado: es lo que el cristal tiene que refractar. */
-.calc-page__grid::before {
+/* La luz va en el contenedor exterior: cubre toda la página, con caídas largas
+   que terminan lejos de cualquier caja. Ningún borde cruza el panel. */
+.calc-page::before {
   content: "";
   position: absolute;
-  inset: -14% 0 -10% 52%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(58% 42% at 62% 22%,
-      color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 70%),
-    radial-gradient(52% 40% at 34% 86%,
-      color-mix(in srgb, var(--color-data) 12%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 50% 50%,
-      color-mix(in srgb, var(--color-bg-elevated) 45%, transparent), transparent 78%);
+    radial-gradient(70% 26% at 74% 12%,
+      color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 72%),
+    radial-gradient(64% 22% at 22% 26%,
+      color-mix(in srgb, var(--color-data) 9%, transparent), transparent 72%),
+    radial-gradient(80% 30% at 60% 34%,
+      color-mix(in srgb, var(--color-bg-elevated) 34%, transparent), transparent 78%);
   background-repeat: no-repeat;
 }
 
@@ -46,6 +43,26 @@
     inset 0 -1px 0 color-mix(in srgb, var(--color-white) 5%, transparent),
     0 24px 48px -30px rgb(0 0 0 / 0.9);
   backdrop-filter: blur(18px) saturate(1.25);
+}
+
+/* Brillo propio del cristal: vive DENTRO del panel, así termina en su borde y
+   nunca aparece un escalón contra el fondo. */
+.calc-page .calc-result::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(110% 70% at 14% -18%,
+      color-mix(in srgb, var(--color-white) 9%, transparent), transparent 62%),
+    linear-gradient(156deg,
+      color-mix(in srgb, var(--color-white) 6%, transparent) 0%,
+      transparent 42%);
+}
+
+.calc-page .calc-result > * {
+  position: relative;
 }
 
 .calc-page .calc-result h2 {
@@ -79,13 +96,12 @@
 }
 
 @media (max-width: 767px) {
-  .calc-page__grid::before {
-    inset: 2% 0 6%;
+  .calc-page::before {
     background-image:
-      radial-gradient(70% 34% at 78% 8%,
-        color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%),
-      radial-gradient(60% 30% at 16% 62%,
-        color-mix(in srgb, var(--color-data) 16%, transparent), transparent 70%);
+      radial-gradient(110% 14% at 72% 10%,
+        color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 74%),
+      radial-gradient(100% 12% at 26% 22%,
+        color-mix(in srgb, var(--color-data) 9%, transparent), transparent 74%);
   }
 }
 
