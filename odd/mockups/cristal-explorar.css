@@ -4,13 +4,20 @@
 
 #explore-menu {
   border: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+  border-top-color: color-mix(in srgb, var(--color-white) 8%, transparent);
   border-radius: 1rem;
   background:
+    /* puente con el header: el borde superior arranca con su tono y se disuelve
+       en el cristal, así no se ve el escalón entre la barra y el panel */
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--color-bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 45%, transparent) 7%,
+      transparent 16%),
     linear-gradient(158deg,
       color-mix(in srgb, var(--color-white) 9%, transparent) 0%,
       color-mix(in srgb, var(--color-white) 3%, transparent) 38%,
       transparent 72%),
-    color-mix(in srgb, var(--color-bg-panel) 58%, transparent);
+    color-mix(in srgb, var(--color-bg-panel) 70%, transparent);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--color-white) 26%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--color-white) 5%, transparent),
@@ -42,9 +49,11 @@
   color: var(--color-accent-soft);
 }
 
-/* El contador de guías es dato. */
+/* El contador de guías es dato. Sobre cristal el teal puro cae a 4,38:1 cuando
+   detrás pasa el CTA del hero, así que se usa un escalón más claro — la misma
+   regla que el dorado con accent-soft. */
 #explore-menu .explore__row span {
-  color: var(--color-data);
+  color: color-mix(in srgb, var(--color-data) 85%, var(--color-fg));
 }
 
 #explore-menu .explore__label {

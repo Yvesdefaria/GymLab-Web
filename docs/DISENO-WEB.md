@@ -245,6 +245,21 @@ Auditoría de UI/contraste: scripts de Playwright y la tabla de `odd/tasks/redis
   (`.landing-section--features`, `--screens`, `--calculators`, `--faq`), nunca ids: los anchors cambian
   entre `/es/` y `/en/`.
 
+## 11.2 Dato sobre cristal
+
+Sobre vidrio el fondo sube y las tintas se comen margen. Reglas medidas:
+
+| Tinta | Sobre fondo normal | Sobre cristal |
+|---|---|---|
+| `--color-data` (teal) | `#4fa8a0` | `color-mix(--color-data 85%, --color-fg)` → 5,14:1 en el peor punto |
+| Dorado | `#d9b384` | `--color-accent-soft` `#fdddb4` |
+| Texto secundario | `--color-muted` | `color-mix(--color-fg 72-88%, --color-muted)` |
+| Cifra grande | teal | teal (válido por ser texto grande, 3:1) |
+
+Y la transición de un overlay con el header se resuelve con un degradado puente
+en el borde superior (fondo al 88 % → 45 % → transparente en el 16 % del alto), no
+con un filete.
+
 ## 12. Estado de implementación
 
 | Pieza | Estado |
