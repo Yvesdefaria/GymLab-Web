@@ -36,9 +36,9 @@ const inline = (text: string): string =>
     .join('');
 ---
 <BaseLayout title={`${doc.title} — GymLab`} description={doc.description}>
-  <article class="mx-auto max-w-3xl px-6 py-16">
+  <article class="legal-page mx-auto max-w-3xl px-6 py-16">
     <p class="kicker">{chrome.kicker}</p>
-    <h1 class="mt-3 text-3xl font-bold md:text-4xl">{doc.title}</h1>
+    <h1 class="mt-3 text-3xl font-medium md:text-4xl">{doc.title}</h1>
     <p class="mt-3 text-sm text-muted">{chrome.updated}: {doc.updated}</p>
     <div class="legal-prose">
       {

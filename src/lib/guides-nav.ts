@@ -1,6 +1,8 @@
 // Builds the guides navigation from the article collection. Counts, labels and
 // links are derived at build time, so publishing an article updates the menu and
 // the hub without editing this file. An unmapped section fails the build.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection } from 'astro:content';
 import { GUIDE_BLOCKS } from '../data/guides-nav';
 import type { Lang } from '../i18n';
@@ -87,6 +89,14 @@ async function build(lang: Lang): Promise<GuideNavBlock[]> {
     for (const section of block.sections) sectionById.set(section.id, section);
   }
 
+  // The card derivative is generated from a hero; if an article has no hero, or
+  // the derivative is missing, the UI shows its empty state instead of a broken
+  // image box.
+  // `import.meta.url` apunta al chunk compilado en dist/, así que la ruta se
+  // resuelve desde la raíz del proyecto.
+  const cardExists = (url: string): boolean =>
+    existsSync(join(process.cwd(), 'public', url));
+
   for (const entry of entries) {
     const sectionId = resolveSectionId(lang, entry.data.section);
     const section = sectionId ? sectionById.get(sectionId) : undefined;
@@ -98,9 +108,11 @@ async function build(lang: Lang): Promise<GuideNavBlock[]> {
     section.articles.push({
       href: `/${lang}/${entry.id.split('/').slice(1).join('/')}/`,
       title: entry.data.h1,
-      image: entry.data.hero
-        ? entry.data.hero.replace(/\/hero\.jpg$/, '/card.webp')
-        : '/brand/logo_marca.svg',
+      image: (() => {
+        if (!entry.data.hero) return '';
+        const card = entry.data.hero.replace(/\/hero\.jpg$/, '/card.webp');
+        return cardExists(card) ? card : '';
+      })(),
       keywords: [entry.data.h1, entry.data.description, ...entry.data.tags].join(' '),
     });
   }

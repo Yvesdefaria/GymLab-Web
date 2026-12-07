@@ -413,3 +413,21 @@
     gap: 0.8rem;
   }
 }
+
+/* Portada ausente: estado vacío sancionado (borde punteado + etiqueta),
+   así la tarjeta no se lee como una caja rota. */
+.guides-mosaic__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 7rem;
+  border: 1px dashed var(--floor-rule-strong);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 45%, transparent);
+  color: var(--color-muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

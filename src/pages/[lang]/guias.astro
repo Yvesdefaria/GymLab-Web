@@ -61,12 +61,18 @@ const sectionHref = (blockId: string, sectionId: string): string =>
               {block.sections.map((section) => (
                 <li>
                   <a href={sectionHref(block.id, section.id)}>
-                    <img
-                      src={section.articles[0].image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {section.articles[0].image ? (
+                      <img
+                        src={section.articles[0].image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <span class="guides-mosaic__placeholder">
+                        {lang === 'es' ? 'Sin portada' : 'No cover'}
+                      </span>
+                    )}
                     <span class="guides-mosaic__copy">
                       <strong>{section.label}</strong>
                       <small>{unit(section.articles.length)}</small>

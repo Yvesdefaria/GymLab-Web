@@ -341,6 +341,27 @@
     mix-blend-mode: soft-light;
   }
 
+  /* Atmósfera de las páginas legales: misma luz, sin tarjetas ni cristal. */
+  .legal-page {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .legal-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(60% 26% at 86% 4%,
+        color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 72%),
+      radial-gradient(46% 20% at 4% 30%,
+        color-mix(in srgb, var(--color-data) 7%, transparent), transparent 72%);
+    background-repeat: no-repeat;
+  }
+
   /* Legal pages typography ("legal prose"): documents read like documents —
      display font headings with the soft-gold accent, muted body text. */
   .legal-prose h2 {
@@ -1521,14 +1542,14 @@
    fondo vibrante detrás —sin fondo vibrante el cristal no se ve—.
    El texto se mantiene por encima de AA sobre la zona más clara. */
 
-{
+.landing-section--calculators {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
 
 /* Fondo vibrante: dos resplandores fuertes detrás de la grilla. */
-#calculadoras::before {
+.landing-section--calculators::before {
   content: "";
   position: absolute;
   inset: 24% 0 4%;

@@ -82,12 +82,18 @@ const pageHref = (target: number) => guidePageHref(lang, pair, target);
               {data.articles.map((article, index) => (
                 <li>
                   <a href={article.href}>
-                    <img
-                      src={article.image}
-                      alt=""
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
+                    {article.image ? (
+                      <img
+                        src={article.image}
+                        alt=""
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    ) : (
+                      <span class="guides-mosaic__placeholder">
+                        {lang === 'es' ? 'Sin portada' : 'No cover'}
+                      </span>
+                    )}
                     <span class="guides-mosaic__copy">
                       <strong>{article.title}</strong>
                       <small>{lang === 'es' ? 'Guía' : 'Guide'}</small>
@@ -109,7 +115,13 @@ const pageHref = (target: number) => guidePageHref(lang, pair, target);
             {data.sections.map((candidate) => (
               <li>
                 <a href={candidate.href}>
-                  <img src={candidate.image} alt="" loading="lazy" decoding="async" />
+                  {candidate.image ? (
+                    <img src={candidate.image} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <span class="guides-mosaic__placeholder">
+                      {lang === 'es' ? 'Sin portada' : 'No cover'}
+                    </span>
+                  )}
                   <span class="guides-mosaic__copy">
                     <strong>{candidate.label}</strong>
                     <small>{candidate.articles.length} {candidate.articles.length === 1 ? h.unitOne : h.unitMany}</small>
