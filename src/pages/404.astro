@@ -15,26 +15,21 @@ import '../styles/notfound.css';
 >
   <section class="floor-section notfound" aria-labelledby="notfound-title">
     <div class="frame">
-      <div class="section-frame">
-        <div class="section-frame__rule">
-          <span class="section-frame__label">Error 404</span>
-          <span class="section-frame__meta">GymLab</span>
-        </div>
+      <p class="notfound__code" aria-hidden="true">404</p>
+      <h1 id="notfound-title">This page does not exist</h1>
+      <p class="notfound__text">
+        The address you are looking for is not on GymLab. The link may be misspelled or the
+        page may have moved.
+      </p>
+
+      <div class="notfound__actions">
+        <a class="btn btn--primary" href="/en/">Back to home</a>
       </div>
 
-      <div class="notfound__panel">
-        <p class="notfound__code" aria-hidden="true">404</p>
-        <h1 id="notfound-title">This page does not exist</h1>
-        <p class="notfound__text">
-          The address you are looking for is not on GymLab. The link may be misspelled or the
-          page may have moved.
-        </p>
-
-        <div class="notfound__actions">
-          <a class="btn btn--primary" href="/en/">Back to home</a>
-          <a class="btn btn--ghost" href="/en/#calculadoras">See the calculators</a>
-        </div>
-      </div>
+      <nav class="notfound__exits" aria-label="Where to go next">
+        <a href="/en/guides/">Guides <span aria-hidden="true">→</span></a>
+        <a href="/en/#calculadoras">Calculators <span aria-hidden="true">→</span></a>
+      </nav>
 
       <p class="notfound__alt">
         ¿Buscas el sitio en español? <a href="/es/">Ir a gymlab.dev/es</a>

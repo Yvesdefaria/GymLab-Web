@@ -188,10 +188,18 @@ litros, etc.) va en `--color-data` a 2,4 rem con `tabular-nums`; la etiqueta del
 `accent-soft` porque el dorado sobre cristal cálido cae a 3,5:1. La luz de la página vive en
 `.calc-page` (contenedor exterior) para que ningún borde cruce el panel.
 
-### 6.8b 404 (cristal)
+### 6.8b 404
 
-Único caso decorativo admitido: un panel de cristal con el número en teal, el mensaje y dos CTAs.
-El `404` es dato y va con `tabular-nums`.
+Sin tarjeta y sin kicker: el número es el héroe en teal (`--color-data`, `tabular-nums`), debajo el
+título y el texto, **un** CTA primario y dos salidas en fila hairline (Guías, Calculadoras). La línea
+de cambio de idioma queda como cierre. Regla que fijó la playbook de craft: nada de eyebrows sobre el
+título y una sola acción principal.
+
+### 6.8c Relacionados (cristal oscuro)
+
+Carrusel con ocho tarjetas de cristal oscuro (blur 18, blanco 7→2 %, borde hairline 16 %, radio 14,
+sombra), controles circulares de cristal y la flecha en su propio círculo. Hover: sube 3 px y el borde
+se calienta a dorado.
 
 ### 6.9 Footer
 
@@ -289,7 +297,9 @@ con un filete.
 | Cristal: tarjetas de calculadora, resultado de calculadora, overlay Explorar, header, 404 | **implementado** |
 | Header (barra sólida, sin banderas, 44 px) | **implementada** |
 | Skip link, foco, objetivos táctiles, reduce | **implementada** |
-| Hub de guías, artículo, calculadoras, legales, 404, búsqueda | **pendiente** |
+| Artículo: atmósfera propia y relacionados de cristal | **implementado** |
+| 404 rediseñada (número héroe, un CTA, dos salidas) | **implementado** |
+| Hub de guías, calculadoras (páginas), legales, búsqueda | **pendiente** |
 
 Los mockups aprobados viven en `odd/mockups/` (`atmosfera.css`, `calculadoras-cards.css`,
 `funciones-inpage.css`) y en `Desktop/GymLab-mockups/` (imágenes).

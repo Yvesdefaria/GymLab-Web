@@ -1,5 +1,29 @@
 .article-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding-block: clamp(3rem, 6vw, 4.75rem) var(--floor-section);
+}
+
+/* Misma atmósfera que la landing: la luz vive en la página y muere antes del
+   borde, así no hay escalón entre secciones. */
+.article-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(58% 22% at 82% 4%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 72%),
+    radial-gradient(46% 16% at 8% 26%,
+      color-mix(in srgb, var(--color-data) 8%, transparent), transparent 72%),
+    radial-gradient(52% 18% at 70% 52%,
+      color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 74%),
+    radial-gradient(44% 16% at 16% 78%,
+      color-mix(in srgb, var(--color-data) 6%, transparent), transparent 74%);
+  background-repeat: no-repeat;
 }
 
 .article-breadcrumb {
