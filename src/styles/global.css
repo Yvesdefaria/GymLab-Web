@@ -1449,6 +1449,91 @@
 
 
   /* ============================================================
+     Movimiento — un solo gesto de entrada y un reveal al scrollear.
+     El hero entra enmascarado; las secciones aparecen una vez, sin repetir
+     el mismo efecto en cada tarjeta.
+     ============================================================ */
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes line-mask {
+    from {
+      clip-path: inset(-30% -6% 100% -6%);
+      transform: translateY(0.14em);
+    }
+    to {
+      clip-path: inset(-30% -6% -30% -6%);
+      transform: translateY(0);
+    }
+  }
+
+  /* El héroe: las dos líneas suben tras la máscara y el resto llega escalonado. */
+  .hero__title span {
+    animation: line-mask 0.9s var(--floor-ease) both;
+  }
+
+  .hero__title span + span {
+    animation-delay: 0.1s;
+  }
+
+  .hero__kicker {
+    animation: rise 0.7s var(--floor-ease) 0.12s both;
+  }
+
+  .hero__sub {
+    animation: rise 0.7s var(--floor-ease) 0.28s both;
+  }
+
+  .hero__actions {
+    animation: rise 0.7s var(--floor-ease) 0.4s both;
+  }
+
+  .hero__app {
+    animation: rise 0.9s var(--floor-ease) 0.24s both;
+  }
+
+  /* Reveal al scrollear: el estado inicial lo pone el script, así sin JS se ve
+     todo. Una sola vez por elemento. */
+  [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s var(--floor-ease),
+      transform 0.55s var(--floor-ease);
+  }
+
+  [data-reveal='pending'].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__title span,
+    .hero__kicker,
+    .hero__sub,
+    .hero__actions,
+    .hero__app {
+      animation: none;
+    }
+
+    [data-reveal='pending'],
+    [data-reveal='pending'].is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ============================================================
      Atmósfera, instrumentos y cristal — sistema aprobado 2026-12-07.
      Documento: docs/DISENO-WEB.md
      ============================================================ */

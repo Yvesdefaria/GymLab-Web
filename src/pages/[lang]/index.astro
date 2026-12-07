@@ -33,4 +33,30 @@ const lang = getLang(Astro.url.pathname);
   <PrivacyBand />
   <Faq />
   <ClosingBand />
+
+  <script>
+    // Reveal al scrollear. El estado inicial sólo se aplica si hay observer y si
+    // el visitante no pidió menos movimiento: sin JS, todo queda visible.
+    const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const wantsLess = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealTargets.length && 'IntersectionObserver' in window && !wantsLess) {
+      revealTargets.forEach((el) => {
+        el.dataset.reveal = 'pending';
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px', threshold: 0.15 },
+      );
+
+      revealTargets.forEach((el) => observer.observe(el));
+    }
+  </script>
 </BaseLayout>
