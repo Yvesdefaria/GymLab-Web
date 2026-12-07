@@ -583,10 +583,11 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    min-height: 2.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 1px solid var(--floor-rule-strong);
     color: var(--color-accent);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     line-height: 1.4;
@@ -595,6 +596,28 @@
     transition:
       color 0.3s var(--floor-ease),
       border-color 0.3s var(--floor-ease);
+  }
+
+  /* Skip link: invisible hasta el foco, y luego un botón real. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 0.5rem;
+    background: var(--color-bg-elevated);
+    color: var(--color-fg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform 0.2s var(--floor-ease);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
   }
 
   .text-link:hover {
@@ -660,6 +683,7 @@
   .site-header__brand {
     display: inline-flex;
     align-items: center;
+    min-height: 2.75rem;
     gap: 0.65rem;
     color: var(--color-fg);
     text-decoration: none;
@@ -1232,6 +1256,7 @@
   .site-footer__brand {
     display: inline-flex;
     align-items: center;
+    min-height: 2.75rem;
     gap: 0.65rem;
     color: var(--color-fg);
     text-decoration: none;
@@ -1270,6 +1295,9 @@
   }
 
   .site-footer__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--color-muted);
     font-size: 0.66rem;
     font-weight: 600;
@@ -1387,6 +1415,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .btn,
+    .skip-link,
     .text-link,
     .site-header__link,
     .site-footer__nav a,

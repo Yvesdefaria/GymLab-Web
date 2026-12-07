@@ -101,8 +101,9 @@ const isLanding = /^\/(?:es|en)\/?$/.test(Astro.url.pathname);
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <Header alternates={alternates} />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

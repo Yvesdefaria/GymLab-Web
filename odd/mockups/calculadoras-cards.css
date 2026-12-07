@@ -94,7 +94,7 @@
    y se queda en 5,1:1 incluso en la zona más clara de la tarjeta. */
 #calculadoras .calc-card__desc {
   color: #d6d3cc;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   line-height: 1.45;
 }
 
@@ -105,7 +105,7 @@
 @media (max-width: 420px) {
   #calculadoras .calc-card { padding: 0.75rem; min-height: 0; }
   #calculadoras .calc-card__name { font-size: 0.78rem; }
-  #calculadoras .calc-card__desc { font-size: 0.7rem; }
+  #calculadoras .calc-card__desc { font-size: 0.75rem; }
   #calculadoras::before {
     inset: 30% 0 2%;
     background:
@@ -113,5 +113,25 @@
         color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%),
       radial-gradient(60% 46% at 10% 80%,
         color-mix(in srgb, #4fa8a0 16%, transparent), transparent 70%);
+  }
+}
+
+/* El cristal también se apaga para quien pide menos movimiento/transparencia. */
+@media (prefers-reduced-motion: reduce) {
+  #calculadoras .calc-card {
+    transition: none;
+  }
+
+  #calculadoras .calc-card:hover,
+  #calculadoras .calc-card:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #calculadoras .calc-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
   }
 }

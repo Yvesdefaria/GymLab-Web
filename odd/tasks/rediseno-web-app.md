@@ -122,3 +122,32 @@ Movimiento (`prefers-reduced-motion: reduce`, medido con Playwright sobre la lan
 propuestas): 0 animaciones y 0 transiciones activas; sin texto invisible. Sin `reduce`: 0 animaciones,
 31 transiciones. El footer tenía 4 transiciones sin cubrir (`.site-footer__nav a`) y se agregó al bloque.
 El mockup de funciones no anima nada por construcción.
+
+## Auditoría previa (skill ui-ux-pro-max, checklist de pre-entrega)
+
+Corrida automática con Playwright sobre la landing + propuesta de atmósfera, más las tablas de contraste.
+
+| Comprobación | Antes | Ahora |
+| --- | --- | --- |
+| Desborde horizontal (320/360/390/768/1024/1280) | 0 | 0 |
+| Objetivos táctiles < 44 px | 11 | **0** |
+| Skip link al contenido | ausente | **presente** (aparece al foco) |
+| Texto < 12 px (cuerpo) | 24 nodos | 15, todos etiquetas del sistema (8,8-10,5 px); tarjeta y CTA del header subieron a 12-12,5 |
+| `prefers-reduced-motion`: transiciones activas | 9 | **0** |
+| Animaciones | 0 | 0 |
+| Foco visible | 2 px dorado, offset 3 px | igual |
+| Imágenes con alt y dimensiones | sí | sí |
+| Orden de títulos H1→H2→H3 | correcto | correcto |
+| `lang`, ids duplicados | ok / ninguno | igual |
+| Pares de contraste medidos | 26 (0 fallas) | 26 (0 fallas) |
+
+Arreglos aplicados:
+- `.site-header__brand` y `.site-footer__brand` con 44 px de alto; `.site-bar__trigger` y `.lang-switch__link`
+  con 44 px; CTA del header con 44 px de ancho mínimo y texto a 12 px; `.text-link` a 44 px y 12 px;
+  enlaces del footer a 44 px.
+- Skip link con estilo propio en `global.css` y `main` con `id`/`tabindex`.
+- `calc-card__desc` a 12,5 px; `.calc-card` dentro del bloque de `prefers-reduced-motion`;
+  fallback `prefers-reduced-transparency` que apaga el `backdrop-filter`.
+
+Pendiente conocido (no bloquea): 10 capas con `backdrop-filter` en la propuesta. En móvil de gama baja
+conviene bajar el blur a 8-10 px o dejar el cristal solo en escritorio.
