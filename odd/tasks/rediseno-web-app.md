@@ -30,8 +30,8 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
 | ID | Spec | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | T1 | S1 | inline | done | mockup `Desktop/GymLab-mockups/01-tablas.html` aprobado; commit `809b437` (hairline, sin guionado, layout natural <768) |
-| T2 | S2 | inline | mockup | `Desktop/GymLab-mockups/02-landing.html` + PNG escritorio/móvil, esperando aprobación |
-| T3 | S3 | inline | pending | capturas app 2026-10-30 (750×1334, es/en) disponibles |
+| T2 | S2 | inline | done | mockup aprobado; commit `c658b41` |
+| T3 | S3 | inline | done | capturas 2026-10-30 por idioma; commit `c658b41` |
 | T4 | S4 | inline | pending | censo de cifras 873/821 en curso |
 
 ## Log
@@ -58,3 +58,12 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
   de la fase 132 (2026-10-26). Existen capturas del 2026-10-30 de la app actual en
   `ProyectoGymLab/gymlab-app/release/play-store/raw/{es,en}/`, 6 pantallas por idioma.
 - E4 (evidencia): `public/catalog/exercises-v10.json` = 821 ejercicios; la web afirma 873.
+
+- L6 (usuario, verbatim): "bien, muy estetico todo, bien, solo recuerda que las capturas en caso de solo
+  poder poner una version, debe ser en ingles" — aprueba el mockup 02; regla de fallback: inglés.
+- L7 (decisión): las capturas se publican por idioma (es/en) porque el set existe en ambos; el fallback
+  a inglés queda escrito en `assets/screens/PROVENANCE.md` y en el comentario de `Showcase.astro`.
+- L8 (evidencia): T2+T3 cerrados en `c658b41`. Gates: check:design, build 1720 páginas, check:i18n
+  47874/47874, check:links, check:images, check:calculators, check:copy 40137/40137. Visual a 1280 y
+  390 px en /es/, /en/, /es/guias/, /es/calculadora-imc/, /es/triseries/: 0 px de desborde.
+- L9 (nota): check:i18n se ajustó al markup nuevo (fila de disponibilidad, mailto único en el cierre).
