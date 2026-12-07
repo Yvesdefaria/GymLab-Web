@@ -1,0 +1,85 @@
+/* Funciones con miniaturas, dentro de la landing real.
+   Reutiliza .feature / .feature__icon / .feature h3 / .feature p de global.css y
+   sólo agrega el instrumento debajo del texto. --data-ink cambia la tinta de dato. */
+
+:root { --data-ink: var(--color-accent); }
+#features.v-teal { --data-ink: #4fa8a0; }
+
+#features .feature { flex-direction: column; gap: 0; }
+#features .feature__head { display: flex; gap: 0.85rem; align-items: flex-start; }
+#features .feature__mini {
+  margin-top: 0.85rem;
+  height: 4.6rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+#features .mini-week { display: flex; gap: 0.35rem; align-items: flex-end; width: 100%; max-width: 13rem; height: 100%; }
+#features .mini-week div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.3rem; height: 100%; }
+#features .mini-week .bar { display: block; width: 100%; max-width: 18px; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-fg) 10%, transparent); }
+#features .mini-week .bar.on { background: var(--data-ink); }
+#features .mini-week i { font-style: normal; font-size: 0.5rem; letter-spacing: 0.08em; color: var(--color-muted); text-transform: uppercase; }
+
+#features .mini-sets { width: 100%; max-width: 15rem; font-family: var(--font-display);
+  font-variant-numeric: tabular-nums; font-size: 0.72rem; }
+#features .mini-sets .head,
+#features .mini-sets .row { display: grid; grid-template-columns: 1fr 0.8fr 0.8fr; gap: 0.4rem; align-items: baseline; }
+#features .mini-sets .head { color: var(--color-muted); font-family: var(--font-body); font-size: 0.5rem;
+  letter-spacing: 0.16em; text-transform: uppercase; padding-bottom: 0.25rem; border-bottom: 1px solid var(--floor-rule); }
+#features .mini-sets .head span:not(:first-child),
+#features .mini-sets .row span:not(:first-child) { text-align: right; }
+#features .mini-sets .row { padding: 0.22rem 0; color: var(--color-muted); }
+#features .mini-sets .row.now { color: var(--color-fg);
+  background: color-mix(in srgb, var(--data-ink) 10%, transparent);
+  border-left: 2px solid var(--data-ink); padding-left: 0.3rem; }
+
+#features .mini-bars { display: flex; align-items: flex-end; gap: 0.3rem; width: 100%; max-width: 13rem; height: 100%; }
+#features .mini-bars span { flex: 1; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+#features .mini-bars span.on { background: var(--data-ink); }
+
+#features .mini-calcs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 14rem;
+  font-size: 0.6rem; color: var(--color-muted); }
+#features .mini-calcs span { padding: 0.28rem 0; border-top: 1px solid var(--floor-rule); }
+#features .mini-calcs span:nth-child(3n+2),
+#features .mini-calcs span:nth-child(3n) { text-align: right; }
+
+#features .mini-catalog { width: 100%; max-width: 15rem; }
+#features .mini-catalog .filters { display: flex; gap: 0.6rem; font-size: 0.5rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.4rem; }
+#features .mini-catalog .grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.22rem; }
+#features .mini-catalog .grid span { display: grid; place-items: center; height: 1.6rem;
+  border: 1px solid var(--floor-rule); font-family: var(--font-display); font-size: 0.55rem; color: var(--color-muted); }
+#features .mini-catalog .grid span:first-child { border-color: var(--data-ink); color: var(--data-ink); }
+
+#features .mini-compare { display: flex; gap: 0.4rem; width: 100%; max-width: 11rem; align-items: flex-end; }
+#features .mini-compare span { flex: 1; border: 1px dashed color-mix(in srgb, var(--color-muted) 45%, transparent);
+  border-radius: 4px; height: 3.6rem; position: relative; }
+#features .mini-compare span::after { content: ""; position: absolute; inset: auto 0.4rem 0.4rem; height: 1px;
+  background: var(--floor-rule-strong); }
+#features .mini-compare span.now { border-style: solid;
+  border-color: color-mix(in srgb, var(--data-ink) 60%, transparent);
+  background: color-mix(in srgb, var(--data-ink) 8%, transparent); }
+
+#features .mini-steps { display: flex; gap: 0.5rem; align-items: flex-end; width: 100%; max-width: 13rem; height: 100%; }
+#features .mini-steps .bars { display: flex; gap: 0.3rem; align-items: flex-end; flex: 1; height: 100%; max-height: 3.6rem; }
+#features .mini-steps .bars span { flex: 1; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+#features .mini-steps .bars span.on { background: var(--data-ink); }
+#features .mini-steps .phone { flex: none; width: 1.7rem; height: 3.1rem;
+  border: 1px solid var(--floor-rule-strong); border-radius: 0.35rem; position: relative; }
+#features .mini-steps .phone::after { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 0.55rem;
+  height: 0.9rem; background: repeating-linear-gradient(180deg, var(--floor-rule-strong) 0 1px, transparent 1px 0.3rem); }
+
+#features .mini-streak { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.34rem; width: 100%; max-width: 9rem; }
+#features .mini-streak span { aspect-ratio: 1; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+#features .mini-streak span.on { background: var(--data-ink); }
+#features .mini-streak span.ring { box-shadow: inset 0 0 0 1px var(--data-ink); }
+
+@media (max-width: 767px) {
+  #features .feature__mini { height: 4.2rem; }
+}
