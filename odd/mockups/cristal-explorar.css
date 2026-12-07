@@ -18,6 +18,16 @@
   backdrop-filter: blur(26px) saturate(1.35);
 }
 
+/* Un poco más de aire arriba y a los lados: las etiquetas quedaban pegadas al
+   borde y parecían cortadas. */
+#explore-menu .explore__col {
+  padding: 1.5rem 1.45rem 1.5rem;
+}
+
+#explore-menu .explore__label {
+  margin-bottom: 0.6rem;
+}
+
 #explore-menu .explore__col + .explore__col {
   border-left-color: color-mix(in srgb, var(--color-white) 12%, transparent);
 }
