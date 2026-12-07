@@ -39,30 +39,22 @@ export const en: Dict = {
     sub: 'GymLab organises your routine, logs every set as you train and shows your progress in graphs. It works offline, even where there’s no signal.',
     primaryCta: 'Try it in the browser',
     secondaryCta: 'See the features',
+    kicker: 'No account · Offline · In the browser',
+    caption: 'Real app, today',
     statusLabel: 'Availability',
-    status: [
-      'Available now in the browser',
-      'Coming soon to Google Play',
-      'Coming soon to the App Store',
+    availability: [
+      { label: 'Available', detail: 'Web app, no install' },
+      { label: 'In preparation', detail: 'Google Play' },
+      { label: 'In preparation', detail: 'App Store' },
     ],
-    railLabel: 'Training stations',
-    railHeading: 'Stations',
-    stations: [
-      { n: '01', name: 'Warm-up' },
-      { n: '02', name: 'Strength' },
-      { n: '03', name: 'Logging' },
-      { n: '04', name: 'Progress' },
-    ],
-    railFoot: 'Training app · Floor 1 · 873 exercises',
   },
 
   proof: {
     label: 'GymLab in numbers',
     stats: [
       { label: 'Exercises with photos', value: '873', word: false },
-      { label: 'Calculators', value: '9', word: false },
       { label: 'Templates', value: '68', word: false },
-      { label: 'Works offline', value: 'Offline', word: true },
+      { label: 'Calculators', value: '9', word: false },
     ],
   },
 
@@ -112,45 +104,6 @@ export const en: Dict = {
         text: 'Streaks, goals and achievements. A push to come back on the day you don’t feel like it.',
       },
     ],
-    mini: {
-      week: {
-        label: 'Week',
-        meta: 'Sample',
-        days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
-      },
-      sets: {
-        label: 'Set',
-        meta: 'Sample',
-        columns: ['#', 'kg', 'reps'],
-        currentLoad: '82.5',
-      },
-      volume: {
-        label: 'Volume',
-        meta: 'Sample',
-      },
-      calculators: {
-        label: 'Calculators',
-        meta: '9',
-        items: ['BMI', '1RM', 'Water', 'Macros', 'Body fat', 'Measurements'],
-      },
-      catalogue: {
-        label: 'Catalogue',
-        meta: '873',
-        filters: ['Muscle', 'Equipment', 'Category'],
-      },
-      compare: {
-        label: 'Compare',
-        meta: 'Photos',
-      },
-      steps: {
-        label: 'Steps',
-        meta: 'Widget',
-      },
-      streak: {
-        label: 'Streak',
-        meta: 'Achievements',
-      },
-    },
   },
 
   showcase: {
@@ -163,8 +116,8 @@ export const en: Dict = {
         alt: 'GymLab screenshot: training screen with the active plan, current streak and this week’s calendar.',
       },
       {
-        caption: 'Live session with a running rest timer',
-        alt: 'GymLab screenshot: live session with a logged set and the rest timer counting down.',
+        caption: 'A routine built from your goal, level and days',
+        alt: 'GymLab screenshot: routines screen with the plan built from goal, level and available days.',
       },
       {
         caption: 'Real progress in real charts',
@@ -182,6 +135,8 @@ export const en: Dict = {
     tags: {
       top: 'No account',
       bottom: 'On the device',
+      topDetail: 'No sign-up',
+      bottomDetail: 'No servers',
     },
   },
 
@@ -223,6 +178,7 @@ export const en: Dict = {
 
   closing: {
     anchor: 'closing',
+    label: 'Closing',
     title: 'Stop training from memory',
     text: 'The web app already works in the browser. Google Play and the App Store are still in preparation; if you want to know the day it reaches the stores, email us at gymlab@gymlab.dev.',
     cta: 'Let me know when it reaches the stores',

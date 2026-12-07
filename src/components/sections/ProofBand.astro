@@ -5,17 +5,15 @@ const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 ---
 
-<section class="proof-band" aria-label={t.proof.label}>
-  <div class="frame">
-    <dl class="proof-band__inner">
-      {
-        t.proof.stats.map((stat) => (
-          <div class:list={['proof-stat', stat.word && 'proof-stat--word']}>
-            <dt>{stat.label}</dt>
-            <dd>{stat.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+<section class="stat-row" aria-label={t.proof.label}>
+  <div class="frame stat-row__grid">
+    {
+      t.proof.stats.map((stat) => (
+        <div class="stat">
+          <span class="stat__value">{stat.value}</span>
+          <span class="stat__label">{stat.label}</span>
+        </div>
+      ))
+    }
   </div>
 </section>

@@ -13,7 +13,7 @@ const items = CALC_ROUTE_IDS.map((id, index) => ({
 }));
 ---
 
-<section id={t.calculators.anchor} class="floor-section calculators" aria-labelledby="calculators-title">
+<section id={t.calculators.anchor} class="landing-section" aria-labelledby="calculators-title">
   <div class="frame">
     <header class="section-frame">
       <div class="section-frame__rule">
@@ -21,17 +21,17 @@ const items = CALC_ROUTE_IDS.map((id, index) => ({
         <span class="section-frame__meta">01—09</span>
       </div>
       <h2 id="calculators-title">{t.calculators.title}</h2>
-      <p class="calculators__sub">{t.calculators.sub}</p>
+      <p class="section-sub">{t.calculators.sub}</p>
     </header>
 
-    <ul class="calculators__list">
+    <ul class="calcs">
       {
         items.map((item) => (
           <li>
-            <a class="calculators__card" href={item.href}>
-              <span class="calculators__name">{item.title}</span>
-              <span class="calculators__text">{item.text}</span>
-              <span class="calculators__cta">{t.calculators.linkLabel}</span>
+            <a class="calc" href={item.href}>
+              <b>{item.title}</b>
+              <span>{item.text}</span>
+              <i>{`${t.calculators.linkLabel} →`}</i>
             </a>
           </li>
         ))
@@ -39,62 +39,3 @@ const items = CALC_ROUTE_IDS.map((id, index) => ({
     </ul>
   </div>
 </section>
-
-<style>
-  .calculators__sub {
-    margin-top: 0.75rem;
-    max-width: 52ch;
-    color: var(--color-muted);
-  }
-
-  .calculators__list {
-    display: grid;
-    gap: 1rem;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
-    padding: 0;
-    list-style: none;
-    grid-template-columns: 1fr;
-  }
-
-  .calculators__card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    height: 100%;
-    padding: 1.5rem;
-    border: 1px solid var(--color-border);
-    color: inherit;
-    text-decoration: none;
-    transition: border-color 160ms ease;
-  }
-
-  .calculators__card:hover,
-  .calculators__card:focus-visible {
-    border-color: var(--color-accent);
-  }
-
-  .calculators__name {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 600;
-  }
-
-  .calculators__text {
-    color: var(--color-muted);
-  }
-
-  .calculators__cta {
-    margin-top: auto;
-    padding-top: 0.75rem;
-    color: var(--color-accent);
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  @media (min-width: 900px) {
-    .calculators__list {
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    }
-  }
-</style>

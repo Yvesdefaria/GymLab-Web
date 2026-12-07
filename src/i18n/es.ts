@@ -36,32 +36,24 @@ export const es = {
     titleLine1: 'Deja de entrenar',
     titleLine2: 'de memoria',
     sub: 'GymLab organiza tu rutina, registra cada serie mientras entrenas y te muestra tu progreso en gráficos. Funciona sin conexión, incluso donde no hay señal.',
+    kicker: 'Sin cuenta · Sin conexión · En el navegador',
+    caption: 'App real, hoy',
     primaryCta: 'Probar en el navegador',
     secondaryCta: 'Ver funciones',
     statusLabel: 'Disponibilidad',
-    status: [
-      'Disponible ahora en el navegador',
-      'Próximamente en Google Play',
-      'Próximamente en App Store',
+    availability: [
+      { label: 'Disponible', detail: 'App web, sin instalación' },
+      { label: 'En preparación', detail: 'Google Play' },
+      { label: 'En preparación', detail: 'App Store' },
     ],
-    railLabel: 'Estaciones del entrenamiento',
-    railHeading: 'Estaciones',
-    stations: [
-      { n: '01', name: 'Calentamiento' },
-      { n: '02', name: 'Fuerza' },
-      { n: '03', name: 'Registro' },
-      { n: '04', name: 'Progreso' },
-    ],
-    railFoot: 'App de entrenamiento · Piso 1 · 873 ejercicios',
   },
 
   proof: {
     label: 'Datos de GymLab',
     stats: [
       { label: 'Ejercicios con foto', value: '873', word: false },
-      { label: 'Calculadoras', value: '9', word: false },
       { label: 'Plantillas', value: '68', word: false },
-      { label: 'Funciona sin conexión', value: 'Offline', word: true },
+      { label: 'Calculadoras', value: '9', word: false },
     ],
   },
 
@@ -111,45 +103,6 @@ export const es = {
         text: 'Rachas, objetivos y logros. Un empujón para volver el día que no tienes ganas.',
       },
     ],
-    mini: {
-      week: {
-        label: 'Semana',
-        meta: 'Ejemplo',
-        days: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
-      },
-      sets: {
-        label: 'Serie',
-        meta: 'Ejemplo',
-        columns: ['#', 'kg', 'reps'],
-        currentLoad: '82,5',
-      },
-      volume: {
-        label: 'Volumen',
-        meta: 'Ejemplo',
-      },
-      calculators: {
-        label: 'Calculadoras',
-        meta: '9',
-        items: ['IMC', '1RM', 'Agua', 'Macros', 'Grasa', 'Medidas'],
-      },
-      catalogue: {
-        label: 'Catálogo',
-        meta: '873',
-        filters: ['Músculo', 'Equipo', 'Categoría'],
-      },
-      compare: {
-        label: 'Comparar',
-        meta: 'Fotos',
-      },
-      steps: {
-        label: 'Pasos',
-        meta: 'Widget',
-      },
-      streak: {
-        label: 'Racha',
-        meta: 'Logros',
-      },
-    },
   },
 
   showcase: {
@@ -162,8 +115,8 @@ export const es = {
         alt: 'Captura de GymLab: pantalla de entrenamiento con el plan activo, la racha actual y el calendario de la semana.',
       },
       {
-        caption: 'Sesión en vivo, con temporizador de descanso',
-        alt: 'Captura de GymLab: sesión en vivo con una serie registrada y el temporizador de descanso en marcha.',
+        caption: 'Rutina armada por objetivo, nivel y días',
+        alt: 'Captura de GymLab: rutinas con el plan armado por objetivo, nivel y días disponibles.',
       },
       {
         caption: 'Progreso real, en gráficas',
@@ -181,6 +134,8 @@ export const es = {
     tags: {
       top: 'Sin cuenta',
       bottom: 'En el dispositivo',
+      topDetail: 'Sin registro',
+      bottomDetail: 'Sin servidores',
     },
   },
 
@@ -222,6 +177,7 @@ export const es = {
 
   closing: {
     anchor: 'cierre',
+    label: 'Cierre',
     title: 'Deja de entrenar de memoria',
     text: 'La app web ya funciona en el navegador. Google Play y App Store todavía están en preparación; si quieres enterarte el día que llegue a las tiendas, escríbenos a gymlab@gymlab.dev.',
     cta: 'Avísame cuando llegue a las tiendas',

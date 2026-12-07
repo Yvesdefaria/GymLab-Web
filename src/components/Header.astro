@@ -1,8 +1,8 @@
 ---
 // Global header: brand, the Explorar menu, search, language switch and app CTA.
 // The bar navigates the site on every page; landing sections are reached by
-// scrolling, never from here. The landing uses the transparent overlay variant
-// over the hero atmosphere; legal and content pages keep the solid variant.
+// scrolling, never from here. One solid variant everywhere: the landing no
+// longer sits under a photo atmosphere, so the bar never has to invert.
 import { calcPath, getLang, localePath, localeSwitchPath, ROUTES, useTranslations } from '../i18n';
 import { guidePageHref, guideRoutePair } from '../lib/guide-routes';
 import { getGuideNav } from '../lib/guides-nav';
@@ -18,9 +18,6 @@ const { alternates } = Astro.props;
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 const s = t.search;
-
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isLanding = /^\/(?:es|en)$/.test(path);
 
 const homePath = localePath(lang);
 
@@ -49,12 +46,7 @@ const pages = [
   { title: t.header.contact, href: 'mailto:gymlab@gymlab.dev' },
 ];
 ---
-<header
-  class:list={[
-    'site-header',
-    isLanding ? 'site-header--overlay' : 'site-header--solid',
-  ]}
->
+<header class="site-header site-header--solid">
   <div class="frame site-header__inner">
     <a href={homePath} class="site-header__brand" aria-label={t.header.brandLabel}>
       <img class="site-header__mark" src="/brand/logo_marca.svg" alt="" width="35" height="12" />
@@ -85,28 +77,6 @@ const pages = [
               hreflang={item.code}
               lang={item.code}
             >
-              {item.code === 'es' ? (
-                <svg class="lang-switch__flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
-                  <rect width="60" height="40" style="fill: var(--color-flag-es-red)" />
-                  <rect y="10" width="60" height="20" style="fill: var(--color-flag-es-yellow)" />
-                </svg>
-              ) : (
-                <svg class="lang-switch__flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
-                  <clipPath id="lang-uk-counterchange">
-                    <path d="M30 15h30v15zv15H30zh-30V15zv-15h30z" />
-                  </clipPath>
-                  <rect width="60" height="30" style="fill: var(--color-flag-en-blue)" />
-                  <path d="M0 0l60 30m0-30L0 30" style="stroke: var(--color-white)" stroke-width="6" />
-                  <path
-                    d="M0 0l60 30m0-30L0 30"
-                    clip-path="url(#lang-uk-counterchange)"
-                    style="stroke: var(--color-flag-en-red)"
-                    stroke-width="4"
-                  />
-                  <path d="M30 0v30M0 15h60" style="stroke: var(--color-white)" stroke-width="10" />
-                  <path d="M30 0v30M0 15h60" style="stroke: var(--color-flag-en-red)" stroke-width="6" />
-                </svg>
-              )}
               <span class="lang-switch__code">{item.label}</span>
               <span class="lang-switch__name">{item.name}</span>
             </a>
@@ -114,7 +84,7 @@ const pages = [
         }
       </div>
 
-      <a href="https://app.gymlab.dev" class="btn btn--ghost btn--sm site-header__cta">
+      <a href="https://app.gymlab.dev" class="btn btn--primary btn--sm site-header__cta">
         <span class="site-header__cta-long">{t.header.cta}</span>
         <span class="site-header__cta-short">{t.header.ctaShort}</span>
       </a>
@@ -208,7 +178,7 @@ const pages = [
   /* ---------- Explorar panel ---------- */
   .explore {
     position: fixed;
-    top: 5.25rem;
+    top: 4.25rem;
     left: max(var(--floor-gutter), calc((100vw - var(--floor-frame)) / 2));
     z-index: 40;
     width: min(680px, calc(100vw - var(--floor-gutter) * 2));
@@ -365,13 +335,6 @@ const pages = [
     color: var(--color-accent-soft);
   }
 
-  .lang-switch__flag {
-    display: block;
-    height: 0.8rem;
-    width: auto;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fg) 14%, transparent);
-  }
-
   .lang-switch__code {
     text-transform: uppercase;
   }
@@ -414,11 +377,6 @@ const pages = [
       letter-spacing: 0.05em;
     }
 
-    /* Codes stay, flags go: the language is still spelled out for screen readers. */
-    .lang-switch__flag {
-      display: none;
-    }
-
     .site-header__cta-long {
       display: none;
     }
@@ -446,10 +404,10 @@ const pages = [
     }
 
     .explore {
-      top: 4.75rem;
+      top: 3.75rem;
       left: 0;
       width: 100%;
-      max-height: calc(100dvh - 4.75rem);
+      max-height: calc(100dvh - 3.75rem);
       border-right: 0;
       border-left: 0;
       border-radius: 0;
@@ -478,10 +436,6 @@ const pages = [
     }
 
     .site-bar__chev {
-      display: none;
-    }
-
-    .lang-switch__flag {
       display: none;
     }
 

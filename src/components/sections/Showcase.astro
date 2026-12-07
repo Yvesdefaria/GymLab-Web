@@ -4,29 +4,12 @@ import { getLang, useTranslations } from '../../i18n';
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 
-const shots = [
-  // Decisión (2026-10-22): las tres capturas son solo en inglés y las comparten
-  // los dos idiomas. La app arranca en inglés por defecto, así que muestran lo que
-  // ve un usuario nuevo; se evaluó hacer un set por idioma y el dueño lo descartó.
-  {
-    src375: '/screens/home-en-375.webp',
-    src750: '/screens/home-en-750.webp',
-    className: '',
-  },
-  {
-    src375: '/screens/entrenamiento-en-375.webp',
-    src750: '/screens/entrenamiento-en-750.webp',
-    className: 'evidence--session',
-  },
-  {
-    src375: '/screens/estadisticas-en-375.webp',
-    src750: '/screens/estadisticas-en-750.webp',
-    className: '',
-  },
-];
+// Same three screens in both locales; each locale serves its own capture.
+// English is the fallback set if a single language ever has to be shown.
+const shots = ['home', 'rutinas', 'estadisticas'] as const;
 ---
 
-<section id={t.showcase.anchor} class="floor-section showcase" aria-labelledby="showcase-title">
+<section id={t.showcase.anchor} class="landing-section" aria-labelledby="showcase-title">
   <div class="frame">
     <header class="section-frame">
       <div class="section-frame__rule">
@@ -36,22 +19,20 @@ const shots = [
       <h2 id="showcase-title">{t.showcase.title}</h2>
     </header>
 
-    <div class="evidence-stage">
+    <div class="shots">
       {
-        shots.map((shot, index) => (
-          <figure class:list={['evidence', shot.className]}>
-            <div class="evidence__frame">
-              <img
-                src={shot.src750}
-                srcset={`${shot.src375} 375w, ${shot.src750} 750w`}
-                sizes="(min-width: 768px) 360px, 90vw"
-                alt={t.showcase.shots[index].alt}
-                width="375"
-                height="812"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+        shots.map((name, index) => (
+          <figure class="shot">
+            <img
+              src={`/screens/${name}-${lang}-750.webp`}
+              srcset={`/screens/${name}-${lang}-375.webp 375w, /screens/${name}-${lang}-750.webp 750w`}
+              sizes="(min-width: 768px) 30vw, 88vw"
+              alt={t.showcase.shots[index].alt}
+              width="750"
+              height="1334"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>
               <span>{`0${index + 1}`}</span>
               {t.showcase.shots[index].caption}

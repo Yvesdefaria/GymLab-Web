@@ -127,15 +127,15 @@ const APP_TRUST = {
 const LANDING_OFFER = {
   es: {
     primary: 'Probar en el navegador',
-    webStatus: 'Disponible ahora en el navegador',
-    storeStatus: 'Próximamente en Google Play',
+    webStatus: 'App web, sin instalación',
+    storeStatus: ['Google Play', 'App Store'],
     waitlist: 'Avísame cuando llegue a las tiendas',
     waitlistTarget: '#cierre',
   },
   en: {
     primary: 'Try it in the browser',
-    webStatus: 'Available now in the browser',
-    storeStatus: 'Coming soon to Google Play',
+    webStatus: 'Web app, no install',
+    storeStatus: ['Google Play', 'App Store'],
     waitlist: 'Let me know when it reaches the stores',
     waitlistTarget: '#closing',
   },
@@ -450,7 +450,7 @@ for (const landing of LANDINGS) {
 
   // The hero sells the browser app that works today; the stores keep a separate
   // waitlist. The trust line rides with the app CTA, never with the waitlist.
-  const actionsStart = html.indexOf('<div class="floor-hero__actions"');
+  const actionsStart = html.indexOf('<div class="hero__actions"');
   const actionsEnd = html.indexOf('</div>', actionsStart);
   const heroActions = actionsStart === -1 ? '' : html.slice(actionsStart, actionsEnd);
   const primary = /<a\b[^>]*href="https:\/\/app\.gymlab\.dev"[^>]*>([\s\S]*?)<\/a>/
@@ -460,19 +460,21 @@ for (const landing of LANDINGS) {
   check(`cta ${path} hero primary text`, primary === offer.primary, `got ${primary}`);
   check(`cta ${path} hero trust line`, heroActions.includes(APP_TRUST[lang]));
 
-  const statusList = /<ul class="floor-hero__status"[^>]*>([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
-  check(`cta ${path} status says the web app is available`, statusList.includes(offer.webStatus));
-  check(`cta ${path} status says the stores are upcoming`, statusList.includes(offer.storeStatus));
-
-  const waitlistArea = html.slice(
-    html.indexOf('</ul>', html.indexOf('<ul class="floor-hero__status"')),
-    html.indexOf('<aside class="station-rail"'),
+  // Availability is a hairline row of three cells, not a list of pills.
+  const statusBand = /<div class="status-band"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
+  check(`cta ${path} status says the web app is available`, statusBand.includes(offer.webStatus));
+  check(
+    `cta ${path} status says the stores are upcoming`,
+    offer.storeStatus.every((store) => statusBand.includes(store)),
   );
-  check(`cta ${path} store waitlist text`, waitlistArea.includes(offer.waitlist));
+
+  // The only waitlist is the closing CTA, and it is a mailto with a subject.
+  const closingArea = html.slice(html.indexOf(`<section id="${offer.waitlistTarget.slice(1)}"`));
+  check(`cta ${path} store waitlist text`, closingArea.includes(offer.waitlist));
   check(
     `cta ${path} store waitlist target`,
-    waitlistArea.includes(`href="${offer.waitlistTarget}"`),
-    `expected href="${offer.waitlistTarget}"`,
+    closingArea.includes('href="mailto:gymlab@gymlab.dev?subject='),
+    'expected a mailto with subject',
   );
 
   // Description: 150-160 characters and carrying the primary keyword.

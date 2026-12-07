@@ -4,6 +4,10 @@ Sources live in assets/screens/ (not shipped, keep their provenance metadata);
 derivatives ship from public/screens/ as WebP, the landing set at 375w and 750w
 for responsive srcset.
 
+Both locales are published: the app ships in English by default, so the English
+set is the fallback if only one set can ever be shown, and each locale page
+serves its own.
+
 Usage: python scripts/optimize-screens.py
 """
 
@@ -17,15 +21,10 @@ OUT = ROOT / "public" / "screens"
 
 USED = {
     "home": [375, 750],
-    "entrenamiento": [375, 750],
+    "rutinas": [375, 750],
     "estadisticas": [375, 750],
 }
-ARCHIVE = []
-
-# Decisión (2026-10-22): el showcase es solo en inglés en los dos idiomas, así que
-# la captura usa el set `-en`. El script de captura también produce `-es`, pero no
-# se publica: mantener el sufijo explícito evita que alguien sirva el set equivocado.
-LANG = "en"
+LANGS = ("es", "en")
 
 
 def save(img: Image.Image, path: Path, width: int | None) -> None:
@@ -38,15 +37,12 @@ def save(img: Image.Image, path: Path, width: int | None) -> None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, widths in USED.items():
-        with Image.open(SRC / f"{name}-{LANG}.png") as source:
-            img = source.convert("RGB")
-        for width in widths:
-            save(img, OUT / f"{name}-{LANG}-{width}.webp", width)
-    for name in ARCHIVE:
-        with Image.open(SRC / f"{name}-{LANG}.png") as source:
-            img = source.convert("RGB")
-        save(img, OUT / f"{name}-{LANG}.webp", None)
+    for lang in LANGS:
+        for name, widths in USED.items():
+            with Image.open(SRC / f"{name}-{lang}.png") as source:
+                img = source.convert("RGB")
+            for width in widths:
+                save(img, OUT / f"{name}-{lang}-{width}.webp", width)
 
 
 if __name__ == "__main__":

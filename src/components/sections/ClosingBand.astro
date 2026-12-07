@@ -5,24 +5,25 @@ const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 ---
 
-<section id={t.closing.anchor} class="closing-band" aria-labelledby="closing-title">
+<section id={t.closing.anchor} class="closing" aria-labelledby="closing-title">
   <div class="frame">
-    <h2 id="closing-title">{t.closing.title}</h2>
-
-    <div class="closing-band__row">
-      <p>{t.closing.text}</p>
-
-      <div class="closing-band__actions">
-        <a
-          href={`mailto:gymlab@gymlab.dev?subject=${encodeURIComponent(t.closing.mailtoSubject)}`}
-          class="btn btn--ink"
-        >
-          {t.closing.cta}
-        </a>
-        <span class="closing-band__stamp">{t.closing.stamp}</span>
-      </div>
+    <div class="section-frame__rule">
+      <span class="section-frame__label">{t.closing.label}</span>
+      <span class="section-frame__meta">{t.closing.stamp}</span>
     </div>
 
-    <div class="closing-band__mark" aria-hidden="true">{t.closing.mark}</div>
+    <div class="closing__grid">
+      <div>
+        <h2 id="closing-title">{t.closing.title}</h2>
+        <p>{t.closing.text}</p>
+      </div>
+
+      <a
+        href={`mailto:gymlab@gymlab.dev?subject=${encodeURIComponent(t.closing.mailtoSubject)}`}
+        class="btn btn--primary"
+      >
+        {t.closing.cta}
+      </a>
+    </div>
   </div>
 </section>

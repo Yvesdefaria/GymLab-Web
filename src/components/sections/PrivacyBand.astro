@@ -5,28 +5,26 @@ const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 ---
 
-<section id={t.privacy.anchor} class="privacy-band" aria-labelledby="privacy-title">
-  <div class="frame">
-    <div class="section-frame__rule">
-      <span class="section-frame__label">{t.privacy.label}</span>
+<section id={t.privacy.anchor} class="privacy" aria-labelledby="privacy-title">
+  <div class="frame privacy__grid">
+    <div>
+      <div class="section-frame__rule">
+        <span class="section-frame__label">{t.privacy.label}</span>
+      </div>
+      <h2 id="privacy-title">{t.privacy.title}</h2>
+      <p>{t.privacy.text}</p>
+      <a href={localePath(lang, '/privacidad')} class="text-link">{t.privacy.link}</a>
     </div>
 
-    <div class="privacy-grid">
+    <dl class="privacy__facts">
       <div>
-        <h2 id="privacy-title">{t.privacy.title}</h2>
-        <p>
-          {t.privacy.text}
-        </p>
-        <a href={localePath(lang, '/privacidad')} class="text-link">{t.privacy.link}</a>
+        <dt>{t.privacy.tags.top}</dt>
+        <dd>{t.privacy.tags.topDetail}</dd>
       </div>
-
-      <div class="local-diagram" aria-hidden="true">
-        <div class="local-diagram__ring"></div>
-        <div class="local-diagram__phone"></div>
-        <div class="local-diagram__dot"></div>
-        <span class="local-diagram__tag local-diagram__tag--top">{t.privacy.tags.top}</span>
-        <span class="local-diagram__tag local-diagram__tag--bottom">{t.privacy.tags.bottom}</span>
+      <div>
+        <dt>{t.privacy.tags.bottom}</dt>
+        <dd>{t.privacy.tags.bottomDetail}</dd>
       </div>
-    </div>
+    </dl>
   </div>
 </section>
