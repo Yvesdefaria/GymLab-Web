@@ -656,12 +656,20 @@
     z-index: 50;
   }
 
+  /* La barra flota sobre todo el sitio: es el caso de cristal más honesto. */
   .site-header--solid {
     position: sticky;
     top: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-    backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-white) 5%, transparent) 0%,
+        transparent 62%
+      ),
+      color-mix(in srgb, var(--color-bg) 82%, transparent);
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-white) 4%, transparent);
+    backdrop-filter: blur(20px) saturate(1.2);
   }
 
   .site-header--overlay {

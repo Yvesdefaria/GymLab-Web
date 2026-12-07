@@ -133,9 +133,9 @@ Cada sección puede tener un resplandor propio:
 
 ### 6.1 Header
 
-Barra sólida de 64 px (56 en móvil), hairline inferior, `bg-bg/95` + blur. Marca, "Explorar",
-buscador, idioma (códigos, sin banderas), CTA primario `sm`. Todos los objetivos ≥ 44 px.
-Skip link al contenido como primer foco.
+Barra sticky de 64 px (56 en móvil). **Cristal**: relleno al 82 % + blanco 5 % arriba, `blur(20px)`,
+filete inferior al 10 % blanco. Marca, "Explorar", buscador, idioma (códigos, sin banderas), CTA
+primario `sm`. Todos los objetivos ≥ 44 px. Skip link al contenido como primer foco.
 
 ### 6.2 Hero
 
@@ -164,6 +164,11 @@ La tinta del dato es `--color-data`. En móvil, una columna.
 Tres pantallas de la app (home, rutinas, estadísticas) por idioma, 375/750, con pie numerado.
 En móvil se centran a 320 px.
 
+### 6.6b Overlay Explorar
+
+Cristal al 70 % con `blur(26px)`, puente degradado en el borde superior para no cortar contra el
+header, columnas con 1,5 rem de aire y contadores de guías en teal claro (§11.2).
+
 ### 6.7 Calculadoras (cristal)
 
 Nueve tarjetas en 3×2/3 columnas (2 en móvil). Cada una: icono teal en disco oscuro recortado,
@@ -174,6 +179,19 @@ nombre, descripción y nada más: **sin cifras de ejemplo**. Hover: borde dorado
 - Privacidad: dos columnas, hechos con ✓ verde y subtítulo en mayúsculas.
 - FAQ: `details` con hairlines; el `+` se convierte en `−` al abrir.
 - Cierre: hairline, H2, párrafo y un único CTA `primary` a `mailto:`.
+
+### 6.7b Resultado de calculadora (cristal)
+
+En las nueve páginas de calculadora, el panel de resultado es cristal y el formulario queda plano:
+así el vidrio significa "instrumento". La cifra principal (la fórmula del registro: Brzycki, IMC,
+litros, etc.) va en `--color-data` a 2,4 rem con `tabular-nums`; la etiqueta del panel usa
+`accent-soft` porque el dorado sobre cristal cálido cae a 3,5:1. La luz de la página vive en
+`.calc-page` (contenedor exterior) para que ningún borde cruce el panel.
+
+### 6.8b 404 (cristal)
+
+Único caso decorativo admitido: un panel de cristal con el número en teal, el mensaje y dos CTAs.
+El `404` es dato y va con `tabular-nums`.
 
 ### 6.9 Footer
 
@@ -214,6 +232,7 @@ Hairline superior, marca, tagline, cuatro enlaces (44 px de alto) y meta en 10 p
 |---|---|
 | Banda de cierre en oro a pantalla completa | Pesaba más que el héroe y competía con el CTA |
 | Índice de calculadoras en filas hairline | Se leía como lista densa; el cristal separa mejor |
+| Índice del artículo en cristal | En escritorio ocupa su columna y nada pasa por detrás: suma peso sin resolver nada |
 | Cifras de ejemplo en las tarjetas | Un número sin contexto se lee como promesa |
 | Banderas en el selector de idioma | Ruido; el código ES/EN alcanza |
 | Resplandores cortados por `overflow: clip` | Producían un escalón visible entre secciones |
@@ -264,9 +283,10 @@ con un filete.
 
 | Pieza | Estado |
 |---|---|
-| Landing: hero, disponibilidad, stat row, funciones con instrumento, capturas, calculadoras de cristal, privacidad, FAQ, cierre, footer | aprobada en mockup; pendiente de pasar a `global.css` |
-| Atmósfera por secciones | aprobada en mockup; pendiente |
-| Marcas teal (contadores, stat, capturas) | aprobada en mockup; pendiente |
+| Landing: hero, disponibilidad, stat row, funciones con instrumento, capturas, calculadoras de cristal, privacidad, FAQ, cierre, footer | **implementada** |
+| Atmósfera por secciones | **implementada** |
+| Marcas teal (contadores, stat, capturas) | **implementada** |
+| Cristal: tarjetas de calculadora, resultado de calculadora, overlay Explorar, header, 404 | **implementado** |
 | Header (barra sólida, sin banderas, 44 px) | **implementada** |
 | Skip link, foco, objetivos táctiles, reduce | **implementada** |
 | Hub de guías, artículo, calculadoras, legales, 404, búsqueda | **pendiente** |
