@@ -113,3 +113,30 @@ body {
     radial-gradient(36% 40% at 88% 52%,
       color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 72%);
 }
+
+/* Marcas de dato en teal (lo que tenía la propuesta teal y se había quedado
+   fuera al montar esta versión): contadores de sección, etiquetas del stat row y
+   números de las capturas. Es el mismo rol: dato de instrumento, nunca acción. */
+.section-frame__meta {
+  color: #4fa8a0;
+}
+
+.stat__label {
+  color: #4fa8a0;
+}
+
+.shot figcaption span {
+  color: #4fa8a0;
+}
+
+/* En móvil las imágenes se centran: antes quedaban pegadas a la izquierda. */
+@media (max-width: 767px) {
+  .shots .shot,
+  .hero__app {
+    margin-inline: auto;
+  }
+
+  .hero__app figcaption {
+    text-align: center;
+  }
+}
