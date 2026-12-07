@@ -61,9 +61,6 @@ const articleTokens = [
   '--article-col-1',
   '--article-col-2',
   '--article-col-3',
-  '--article-text-col-1',
-  '--article-text-col-2',
-  '--article-text-col-3',
 ];
 const globalCss = readFileSync(new URL('styles/global.css', SRC), 'utf8');
 for (const token of articleTokens) {

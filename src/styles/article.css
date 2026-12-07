@@ -309,28 +309,25 @@ h1 {
   font-weight: 600;
 }
 
+/* Hairline rows, not a card: the table uses the app's row pattern (§6.1) so it
+   stops competing with the prose. */
 .article-body table {
   width: 100%;
   table-layout: auto;
   margin: 1.6rem 0 0;
-  border: 1px solid var(--floor-rule);
+  border: 0;
   border-collapse: collapse;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-bg-elevated) 96%, var(--color-white) 4%),
-    var(--color-bg-elevated)
-  );
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 4%, transparent);
+  background: none;
   font-size: 0.95rem;
 }
 
-/* Fixed columns still need to break long words and headers: without this, a
-   header like "Grupos musculares entrenados" spills outside its cell and the
-   page scrolls sideways on phones. */
+/* `hyphens: auto` shredded the display face on phones ("SE-RIES", "Lu-nes",
+   "Entrena-miento"). Wrap at spaces and commas only; `break-word` still keeps a
+   pathological token inside its cell. */
 .article-body th,
 .article-body td {
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
 }
 
 
@@ -379,8 +376,19 @@ h1 {
 
 .article-body tbody td {
   padding: 0.78rem 1.1rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 8%, transparent);
+  border-bottom: 1px solid var(--floor-rule);
   vertical-align: baseline;
+}
+
+/* Flush edges: the table lines up with the prose above and below it. */
+.article-body thead th:first-child,
+.article-body tbody td:first-child {
+  padding-left: 0;
+}
+
+.article-body thead th:last-child,
+.article-body tbody td:last-child {
+  padding-right: 0;
 }
 
 .article-body tbody tr:last-child td {
@@ -421,83 +429,33 @@ h1 {
   font-size: 0.95rem;
 }
 
-/* Text tables (situations, comparisons, checklists) need balanced columns;
-   the routine tables keep the fixed 58/21/21 geometry above. */
-.article-body table.text-table {
-  table-layout: auto;
-}
-
-.article-body table.text-table th,
-.article-body table.text-table td {
-  width: auto;
-  white-space: normal;
-  text-align: left;
-  vertical-align: top;
-  overflow-wrap: anywhere;
-  font-family: var(--font-body);
-  font-variant-numeric: normal;
-  letter-spacing: normal;
-}
-
-.article-body table.text-table th:nth-child(1),
-.article-body table.text-table td:nth-child(1) {
-  width: var(--article-text-col-1);
-}
-
-.article-body table.text-table th:nth-child(2),
-.article-body table.text-table td:nth-child(2) {
-  width: var(--article-text-col-2);
-}
-
-.article-body table.text-table th:nth-child(3),
-.article-body table.text-table td:nth-child(3) {
-  width: var(--article-text-col-3);
-}
-
-.article-body table.text-table tbody td:first-child {
-  font-family: var(--font-display);
-  font-weight: 500;
-}
-
-.article-body table.text-table tbody td:nth-child(2),
-.article-body table.text-table tbody td:nth-child(3) {
-  color: var(--color-muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
-  text-align: left;
-  white-space: normal;
-}
-
-/* On a 390px screen a 24% first column is 84px: the display face breaks words
-   like "chasquido" mid-syllable. Give it the room instead. */
-@media (max-width: 640px) {
-  .article-body {
-    --article-col-1: 52%;
-    --article-col-2: 18%;
-    --article-col-3: 30%;
-    --article-text-col-1: 30%;
-    --article-text-col-2: 30%;
-    --article-text-col-3: 40%;
+/* On a phone the table keeps the natural column widths and the hairline rows:
+   forcing 58/21/21 there is what shredded the first column, and the fixed
+   geometry only applies from tablet width up. */
+@media (max-width: 767px) {
+  .article-body table {
+    margin-top: 1.4rem;
   }
 
-  .article-body table.text-table tbody td:first-child {
-    font-size: 0.9rem;
-    line-height: 1.35;
+  .article-body th,
+  .article-body td {
+    padding: 0.55rem 0.4rem;
   }
 
-  /* The 58/21/21 geometry does not survive a 390px phone: "Repeticiones"
-     alone overflows its 73px column and the page scrolls sideways. */
-  .article-body table:not(.text-table) thead th {
-    padding: 0.6rem 0.5rem;
+  .article-body thead th {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
   }
 
-  /* Five-number rep strings ("15, 12, 12, 20, 20") cannot fit the reps column
-     at 390px and the column is nowrap, so they clipped. Let them wrap at the
-     commas and step the size down one notch. */
-  .article-body table:not(.text-table) tbody td:nth-child(2),
-  .article-body table:not(.text-table) tbody td:nth-child(3) {
-    white-space: normal;
-    font-size: 0.8rem;
+  .article-body tbody td:first-child {
+    font-size: 0.95rem;
+  }
+
+  .article-body tbody td:nth-child(2),
+  .article-body tbody td:nth-child(3) {
+    font-size: 0.85rem;
     line-height: 1.35;
   }
 }

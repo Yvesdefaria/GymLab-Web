@@ -1,0 +1,53 @@
+# Rediseño web con el diseño de la app
+
+Objetivo: alinear gymlab.dev con el sistema de diseño vigente de la app (Iron Lab × Nocturno Minimal,
+`Desktop/GymLab-DISENO.md` §16), corregir las tablas en móvil, reemplazar las capturas por la UI actual
+y verificar que los textos coincidan con la app. Cada cambio se aprueba con un mockup antes de tocarlo.
+Branch: `main` (work-unit commits; push anunciado por repo policy). Runner: `npm run verify` (build +
+check:design + check:i18n), visual con Playwright a 390 / 768 px.
+
+## Specs
+
+- **S1 — Tablas en móvil.** Cita: "tablas en movil se ve mal (se deforman las tablas o salen las
+  palabras)". Aceptación: a 390 px ninguna tabla desborda, ninguna palabra se corta con guion,
+  los valores de Series/Reps no se apilan letra por letra y el encabezado conserva la palabra entera.
+  Chequeos: `npm run build`, `npm run check:design`, `npm run check:i18n`, captura a 390 px.
+- **S2 — Rediseño de la web.** Cita: "rediseño de la web con lo nuevo de la app" y "sacar primero el
+  diseño de la app en un resumen para luego pasarlo a la web". Aceptación: landing compuesta según
+  §16.3 (header sticky hairline, hero Oswald 300, proof band de 3 columnas, una sola superficie
+  fotográfica de producto, secciones hairline, sin grillas de tarjetas). Mockup aprobado antes del cambio.
+- **S3 — Fotos de la app en la landing.** Cita: "cambiar las fotos de la app de la landing".
+  Aceptación: las capturas de la landing muestran la UI posterior a la fase 132 (2026-10-26);
+  origen: app real, ES para `/es/` y EN para `/en/`.
+- **S4 — Textos contra la app.** Cita: "verificar si los texto concuerdan con la app".
+  Aceptación: cada cifra y función afirmada en la landing tiene evidencia en el repo de la app
+  (archivo + conteo) o se corrige.
+- **S5 — Mockups uno a uno.** Cita: "dame mockups de los cambios antes de implementar uno a uno, no
+  todos de golpe". Aceptación: cada bloque se presenta con HTML + captura y espera aprobación.
+
+## Tasks
+
+| ID | Spec | Route | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | S1 | inline | done | mockup `Desktop/GymLab-mockups/01-tablas.html` aprobado; `article.css` sin caja ni guionado |
+| T2 | S2 | inline | pending | mockup 02 por generar |
+| T3 | S3 | inline | pending | capturas app 2026-10-30 (750×1334, es/en) disponibles |
+| T4 | S4 | inline | pending | censo de cifras 873/821 en curso |
+
+## Log
+
+- L1 (usuario, verbatim): "tablas en movil se ve mal (se deforman las tablas o salen las palabras),
+  rediseño de la web con lo nuevo de la app, cambiar las fotos de la app de la landing, verificar si
+  los texto concuerdan con la app, sacar primero el diseño de la app en un resumen para luego pasarlo a
+  la web (esta en Desktop\GymLab-DISENO.md), dame mockups de los cambios antes de implementar uno a uno,
+  no todos de golpe"
+- L2 (usuario, verbatim): "enseñame los mockups en el navegador"
+- L3 (usuario, verbatim): "ok" — aprueba el mockup 01 (tablas) y el paso al mockup 02.
+- E1 (evidencia): 1.038 tablas en `src/content/articles`, todas de 3 columnas; 963 son
+  `Ejercicio | Series | Reps`. El bloque `.text-table` de `article.css` nunca se aplica (código muerto).
+- E2 (evidencia): a 390 px no hay desborde horizontal; el defecto es `hyphens: auto` (SE-RIES, Lu-nes,
+  Entrena-miento) y el apilado de los valores en tablas con columna ancha.
+- E3 (evidencia): capturas de la landing del 2026-10-22 (json de `public/screens`), anteriores al cierre
+  de la fase 132 (2026-10-26). Existen capturas del 2026-10-30 de la app actual en
+  `ProyectoGymLab/gymlab-app/release/play-store/raw/{es,en}/`, 6 pantallas por idioma.
+- E4 (evidencia): `public/catalog/exercises-v10.json` = 821 ejercicios; la web afirma 873.

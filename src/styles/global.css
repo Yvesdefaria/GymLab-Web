@@ -412,9 +412,6 @@
   --article-col-1: 58%;
   --article-col-2: 21%;
   --article-col-3: 21%;
-  --article-text-col-1: 24%;
-  --article-text-col-2: 32%;
-  --article-text-col-3: 44%;
 }
 
 @layer base {
