@@ -90,3 +90,35 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
   El "9" del proof band y de la sección de calculadoras se mantiene: cuenta las 9 páginas del sitio.
 - L11 (pendiente de decisión): "sincronización con tus dispositivos" describe HealthKit/Health Connect;
   si el dueño quiere precisión, ahí hay una frase para ajustar.
+
+## Medidas de las propuestas de color (2026-12-07)
+
+Contraste WCAG 2.x calculado sobre los valores reales de las dos hojas de `odd/mockups/`:
+26 pares texto/fondo y marca/fondo, mínimo AA (4,5:1 texto, 3:1 marcas gráficas).
+
+| Par | Necesita | Real | |
+| --- | --- | --- | --- |
+| Cuerpo `#a39b8c` sobre `#121214` | 4,5 | 6,79 | OK |
+| Cuerpo sobre stat row `#1c1c1b` | 4,5 | 6,19 | OK |
+| Eyebrow dorado `#d9b384` sobre fondo | 4,5 | 9,56 | OK |
+| Eyebrow sobre la placa de capturas `#242422` | 4,5 | 7,95 | OK |
+| Contador teal (B) `#4fa8a0` sobre fondo | 4,5 | 6,63 | OK |
+| Etiqueta stat teal (B) sobre `#1c1c1b` | 4,5 | 6,04 | OK |
+| Número de captura teal (B) sobre `#242422` | 4,5 | 5,51 | OK |
+| Check verde privacidad `#22c55e` | 4,5 | 8,21 | OK |
+| Barra activa dorada | 3,0 | 9,56 | OK |
+| Barra activa teal (B) | 3,0 | 6,63 | OK |
+| Punto disponible verde / ámbar | 3,0 | 8,21 / 8,71 | OK |
+| Icono dorado sobre círculo `gold/10` | 3,0 | 8,06 | OK |
+| Fila activa: texto `#f8fafc` sobre teal/10 | 4,5 | 15,69 | OK |
+| Cierre: título `#121214` sobre oro oscuro `#b99050` | 4,5 | 6,39 | OK |
+| Cierre: párrafo sobre el extremo oscuro del oro | 4,5 | **5,00** | ajustado: era 3,93 con `#453722` |
+| Cierre: CTA `#fdddb4` sobre `#121214` | 4,5 | 14,41 | OK |
+
+Corrección aplicada: el párrafo del cierre pasó de `#453722` (3,93 sobre `#b99050`) a
+`#33261a` (5,00). Único punto que fallaba; el resto de las marcas teal superan 4,5:1 incluso a 9-10 px.
+
+Movimiento (`prefers-reduced-motion: reduce`, medido con Playwright sobre la landing y las dos
+propuestas): 0 animaciones y 0 transiciones activas; sin texto invisible. Sin `reduce`: 0 animaciones,
+31 transiciones. El footer tenía 4 transiciones sin cubrir (`.site-footer__nav a`) y se agregó al bloque.
+El mockup de funciones no anima nada por construcción.
