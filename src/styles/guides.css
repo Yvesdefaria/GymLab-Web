@@ -1,3 +1,28 @@
+/* Atmósfera del hub: el mismo gradiente de la landing, con caídas largas. */
+.guides-hub,
+.guides-library {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.guides-hub::before,
+.guides-library::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60% 22% at 82% 6%,
+      color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 72%),
+    radial-gradient(48% 18% at 6% 24%,
+      color-mix(in srgb, var(--color-data) 8%, transparent), transparent 72%),
+    radial-gradient(54% 20% at 70% 48%,
+      color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 74%);
+  background-repeat: no-repeat;
+}
+
 /* Guides hub chrome. The h1 rule is scoped with `.guides-hub` because
    `.section-frame h1` is shared by the calculator pages. */
 
@@ -48,6 +73,11 @@
 
 .guides-hub__toc a:hover b {
   color: var(--color-accent-soft);
+}
+
+.guides-mosaic--sections .guides-mosaic__copy small {
+  color: var(--color-data);
+  font-variant-numeric: tabular-nums;
 }
 
 .guides-hub__toc span,
@@ -192,12 +222,11 @@
 
 .guides-library__head span {
   flex: none;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--floor-rule-strong);
-  border-radius: 12px 4px 12px 4px;
-  color: var(--color-accent-soft);
-  font-size: 0.8rem;
+  color: var(--color-data);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
   white-space: nowrap;
 }
 
