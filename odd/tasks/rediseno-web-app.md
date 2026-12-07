@@ -29,8 +29,8 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
 
 | ID | Spec | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | S1 | inline | done | mockup `Desktop/GymLab-mockups/01-tablas.html` aprobado; `article.css` sin caja ni guionado |
-| T2 | S2 | inline | pending | mockup 02 por generar |
+| T1 | S1 | inline | done | mockup `Desktop/GymLab-mockups/01-tablas.html` aprobado; commit `809b437` (hairline, sin guionado, layout natural <768) |
+| T2 | S2 | inline | mockup | `Desktop/GymLab-mockups/02-landing.html` + PNG escritorio/móvil, esperando aprobación |
 | T3 | S3 | inline | pending | capturas app 2026-10-30 (750×1334, es/en) disponibles |
 | T4 | S4 | inline | pending | censo de cifras 873/821 en curso |
 
@@ -43,6 +43,13 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
   no todos de golpe"
 - L2 (usuario, verbatim): "enseñame los mockups en el navegador"
 - L3 (usuario, verbatim): "ok" — aprueba el mockup 01 (tablas) y el paso al mockup 02.
+- L4 (usuario, verbatim): "el proyecto usa tailwind?" — respondido: Tailwind v4 CSS-first
+  (`@import "tailwindcss"` + `@theme` en `global.css`, `@tailwindcss/vite`, sin config JS), pero la
+  composición es CSS semántico propio (7 de 221 atributos `class` usan utilidades). Las tablas vienen
+  de Markdown sin clases, así que el arreglo va en `article.css`, no en utilidades.
+- L5 (decisión): T1 cerrado. `npm run check:design` passed, `npm run build` 1720 páginas,
+  `npm run check:i18n` 47874/47874. Verificado a 390 px y 900 px sobre `dist` real: 0 px de desborde
+  en 3 guías, sin guionado. Commit `809b437`.
 - E1 (evidencia): 1.038 tablas en `src/content/articles`, todas de 3 columnas; 963 son
   `Ejercicio | Series | Reps`. El bloque `.text-table` de `article.css` nunca se aplica (código muerto).
 - E2 (evidencia): a 390 px no hay desborde horizontal; el defecto es `hyphens: auto` (SE-RIES, Lu-nes,
