@@ -7,13 +7,31 @@ import { CALC_ROUTE_IDS, calcPath, getLang, localePath, useTranslations } from '
 const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 
+// One glyph per calculator, lucide-style, drawn in the dark disc of the glass card.
+const ICONS: Record<string, string> = {
+  oneRm: '<path d="M8 4h8v4a4 4 0 0 1-8 0zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 12v6M9 20h6"/>',
+  bmi: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  calories: '<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2.5-5"/>',
+  water: '<path d="M12 3l4 6a4.5 4.5 0 1 1-8 0z"/>',
+  macros: '<path d="M12 3v9h9a9 9 0 1 1-9-9z"/>',
+  navy: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  bodyComp: '<path d="M4 16l12-12 4 4-12 12H4z"/><path d="M9 11l2 2M12 8l2 2"/>',
+  plates: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/>',
+  converter: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+};
+
 const items = CALC_ROUTE_IDS.map((id, index) => ({
+  id,
   href: localePath(lang, calcPath(lang, id)),
   ...t.calculators.items[index],
 }));
 ---
 
-<section id={t.calculators.anchor} class="landing-section" aria-labelledby="calculators-title">
+<section
+  id={t.calculators.anchor}
+  class="landing-section landing-section--calculators"
+  aria-labelledby="calculators-title"
+>
   <div class="frame">
     <header class="section-frame">
       <div class="section-frame__rule">
@@ -24,14 +42,26 @@ const items = CALC_ROUTE_IDS.map((id, index) => ({
       <p class="section-sub">{t.calculators.sub}</p>
     </header>
 
-    <ul class="calcs">
+    <ul class="calc-cards">
       {
         items.map((item) => (
           <li>
-            <a class="calc" href={item.href}>
-              <b>{item.title}</b>
-              <span>{item.text}</span>
-              <i>{`${t.calculators.linkLabel} →`}</i>
+            <a class="calc-card" href={item.href}>
+              <span class="calc-card__icon" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  set:html={ICONS[item.id]}
+                />
+              </span>
+              <span class="calc-card__name">{item.title}</span>
+              <span class="calc-card__desc">{item.text}</span>
             </a>
           </li>
         ))

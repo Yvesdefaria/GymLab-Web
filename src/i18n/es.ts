@@ -61,6 +61,10 @@ export const es = {
     anchor: 'features',
     label: 'Funciones',
     title: 'La app de entrenamiento, de la rutina al gráfico',
+    // Etiquetas del instrumento de catálogo (decorativo, aria-hidden).
+    mini: {
+      catalogue: { filters: ['Músculo', 'Equipo', 'Categoría'] },
+    },
     items: [
       {
         n: '01',

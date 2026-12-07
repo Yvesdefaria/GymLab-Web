@@ -33,6 +33,9 @@ check:design + check:i18n), visual con Playwright a 390 / 768 px.
 | T2 | S2 | inline | done | mockup aprobado; commit `c658b41` |
 | T3 | S3 | inline | done | capturas 2026-10-30 por idioma; commit `c658b41` |
 | T4 | S4 | inline | done | auditoría de 12 afirmaciones contra el repo de la app; 1 sobreestimación corregida |
+| T5 | S5 | inline | done | mockups de color, funciones y calculadoras aprobados; `docs/DISENO-WEB.md` escrito |
+| T6 | S2 | inline | done | atmósfera, instrumentos, cristal y marcas teal en `global.css`; landing completa |
+| T7 | S2 | inline | pending | aplicar el sistema al hub de guías, artículos, calculadoras, legales, 404 y búsqueda |
 
 ## Log
 

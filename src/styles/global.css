@@ -78,6 +78,9 @@
   --color-muted: #a39b8c;
   --color-on-gold: #121214;
 
+  /* Dato de instrumento (teal): cifras, barras, puntos y contadores. */
+  --color-data: #4fa8a0;
+
   /* Non-brand fills: the floating panels. */
   --color-bg-panel: #17171a;
   --color-white: #ffffff;
@@ -491,7 +494,7 @@
   }
 
   .section-frame__meta {
-    color: var(--color-muted);
+    color: var(--color-data);
     font-family: var(--font-display);
     font-size: 0.62rem;
     letter-spacing: 0.2em;
@@ -887,7 +890,7 @@
   .stat__label {
     display: block;
     margin-top: 0.45rem;
-    color: var(--color-muted);
+    color: var(--color-data);
     font-size: 0.55rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -997,7 +1000,7 @@
 
   .shot figcaption span {
     flex: none;
-    color: var(--color-accent);
+    color: var(--color-data);
     font-family: var(--font-display);
     font-size: 0.66rem;
     letter-spacing: 0.12em;
@@ -1412,6 +1415,365 @@
       padding: 0.5rem 0.7rem;
     }
   }
+
+
+  /* ============================================================
+     Atmósfera, instrumentos y cristal — sistema aprobado 2026-12-07.
+     Documento: docs/DISENO-WEB.md
+     ============================================================ */
+
+/* Funciones con miniaturas, dentro de la landing real.
+   Reutiliza .feature / .feature__icon / .feature h3 / .feature p de global.css y
+   sólo agrega el instrumento debajo del texto. --data-ink cambia la tinta de dato. */
+
+
+
+.feature { flex-direction: column; gap: 0; }
+.feature__head { display: flex; gap: 0.85rem; align-items: flex-start; }
+.feature__mini {
+  margin-top: 0.85rem;
+  height: 4.6rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.mini-week { display: flex; gap: 0.35rem; align-items: flex-end; width: 100%; max-width: 13rem; height: 100%; }
+.mini-week div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.3rem; height: 100%; }
+.mini-week .bar { display: block; width: 100%; max-width: 18px; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-fg) 10%, transparent); }
+.mini-week .bar.on { background: var(--color-data); }
+.mini-week i { font-style: normal; font-size: 0.5rem; letter-spacing: 0.08em; color: var(--color-muted); text-transform: uppercase; }
+
+.mini-sets { width: 100%; max-width: 15rem; font-family: var(--font-display);
+  font-variant-numeric: tabular-nums; font-size: 0.72rem; }
+.mini-sets .head,
+.mini-sets .row { display: grid; grid-template-columns: 1fr 0.8fr 0.8fr; gap: 0.4rem; align-items: baseline; }
+.mini-sets .head { color: var(--color-muted); font-family: var(--font-body); font-size: 0.5rem;
+  letter-spacing: 0.16em; text-transform: uppercase; padding-bottom: 0.25rem; border-bottom: 1px solid var(--floor-rule); }
+.mini-sets .head span:not(:first-child),
+.mini-sets .row span:not(:first-child) { text-align: right; }
+.mini-sets .row { padding: 0.22rem 0; color: var(--color-muted); }
+.mini-sets .row.now { color: var(--color-fg);
+  background: color-mix(in srgb, var(--color-data) 10%, transparent);
+  border-left: 2px solid var(--color-data); padding-left: 0.3rem; }
+
+.mini-bars { display: flex; align-items: flex-end; gap: 0.3rem; width: 100%; max-width: 13rem; height: 100%; }
+.mini-bars span { flex: 1; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+.mini-bars span.on { background: var(--color-data); }
+
+.mini-calcs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 14rem;
+  font-size: 0.6rem; color: var(--color-muted); }
+.mini-calcs span { padding: 0.28rem 0; border-top: 1px solid var(--floor-rule); }
+.mini-calcs span:nth-child(3n+2),
+.mini-calcs span:nth-child(3n) { text-align: right; }
+
+.mini-catalog { width: 100%; max-width: 15rem; }
+.mini-catalog .filters { display: flex; gap: 0.6rem; font-size: 0.5rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.4rem; }
+.mini-catalog .grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.22rem; }
+.mini-catalog .grid span { display: grid; place-items: center; height: 1.6rem;
+  border: 1px solid var(--floor-rule); font-family: var(--font-display); font-size: 0.55rem; color: var(--color-muted); }
+.mini-catalog .grid span:first-child { border-color: var(--color-data); color: var(--color-data); }
+
+.mini-compare { display: flex; gap: 0.4rem; width: 100%; max-width: 11rem; align-items: flex-end; }
+.mini-compare span { flex: 1; border: 1px dashed color-mix(in srgb, var(--color-muted) 45%, transparent);
+  border-radius: 4px; height: 3.6rem; position: relative; }
+.mini-compare span::after { content: ""; position: absolute; inset: auto 0.4rem 0.4rem; height: 1px;
+  background: var(--floor-rule-strong); }
+.mini-compare span.now { border-style: solid;
+  border-color: color-mix(in srgb, var(--color-data) 60%, transparent);
+  background: color-mix(in srgb, var(--color-data) 8%, transparent); }
+
+.mini-steps { display: flex; gap: 0.5rem; align-items: flex-end; width: 100%; max-width: 13rem; height: 100%; }
+.mini-steps .bars { display: flex; gap: 0.3rem; align-items: flex-end; flex: 1; height: 100%; max-height: 3.6rem; }
+.mini-steps .bars span { flex: 1; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+.mini-steps .bars span.on { background: var(--color-data); }
+.mini-steps .phone { flex: none; width: 1.7rem; height: 3.1rem;
+  border: 1px solid var(--floor-rule-strong); border-radius: 0.35rem; position: relative; }
+.mini-steps .phone::after { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 0.55rem;
+  height: 0.9rem; background: repeating-linear-gradient(180deg, var(--floor-rule-strong) 0 1px, transparent 1px 0.3rem); }
+
+.mini-streak { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.34rem; width: 100%; max-width: 9rem; }
+.mini-streak span { aspect-ratio: 1; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-fg) 9%, transparent); }
+.mini-streak span.on { background: var(--color-data); }
+.mini-streak span.ring { box-shadow: inset 0 0 0 1px var(--color-data); }
+
+@media (max-width: 767px) {
+  .feature__mini { height: 4.2rem; }
+}
+
+/* Calculadoras como tarjetas de cristal.
+   Receta de glassmorphism (skill ui-ux-pro-max, style: glassmorphism):
+   blur 16px, relleno blanco translúcido, borde 1px claro, brillo interior y un
+   fondo vibrante detrás —sin fondo vibrante el cristal no se ve—.
+   El texto se mantiene por encima de AA sobre la zona más clara. */
+
+{
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Fondo vibrante: dos resplandores fuertes detrás de la grilla. */
+#calculadoras::before {
+  content: "";
+  position: absolute;
+  inset: 24% 0 4%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 60% at 78% 18%,
+      color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 70%),
+    radial-gradient(40% 56% at 16% 76%,
+      color-mix(in srgb, var(--color-data) 20%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 50% 50%,
+      color-mix(in srgb, var(--color-bg-elevated) 55%, transparent), transparent 75%);
+}
+
+.calc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  min-height: 7.5rem;
+  padding: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+  border-radius: 1rem;
+  background: linear-gradient(
+    152deg,
+    color-mix(in srgb, var(--color-white) 13%, transparent) 0%,
+    color-mix(in srgb, var(--color-white) 5%, transparent) 28%,
+    color-mix(in srgb, var(--color-white) 3%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-white) 30%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-white) 5%, transparent),
+    0 22px 44px -28px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(16px) saturate(1.2);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.3s var(--floor-ease),
+    transform 0.3s var(--floor-ease);
+}
+
+.calc-card:hover,
+.calc-card:focus-visible {
+  border-color: color-mix(in srgb, var(--color-accent) 65%, transparent);
+  transform: translateY(-2px);
+}
+
+/* El icono va en un disco oscuro recortado en el cristal: así el teal (dato)
+   tiene contraste propio y no depende del resplandor de atrás. */
+.calc-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg) 62%, transparent);
+  color: var(--color-data);
+}
+
+.calc-card__name {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Sobre cristal el muted del sitio no alcanza: este tono equivale a fg al 78 %
+   y se queda en 5,1:1 incluso en la zona más clara de la tarjeta. */
+.calc-card__desc {
+  color: color-mix(in srgb, var(--color-fg) 78%, var(--color-muted));
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .calc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .calc-card { padding: 0.75rem; min-height: 0; }
+  .calc-card__name { font-size: 0.78rem; }
+  .calc-card__desc { font-size: 0.75rem; }
+  #calculadoras::before {
+    inset: 30% 0 2%;
+    background:
+      radial-gradient(70% 50% at 80% 10%,
+        color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%),
+      radial-gradient(60% 46% at 10% 80%,
+        color-mix(in srgb, var(--color-data) 16%, transparent), transparent 70%);
+  }
+}
+
+/* El cristal también se apaga para quien pide menos movimiento/transparencia. */
+@media (prefers-reduced-motion: reduce) {
+  .calc-card {
+    transition: none;
+  }
+
+  .calc-card:hover,
+  .calc-card:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .calc-card {
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
+  }
+}
+
+/* Atmósfera extendida, sin cortes.
+   Aurora UI (skill ui-ux-pro-max): gradientes grandes, mezcla suave, profundidad
+   por capas de color complementario. El corte anterior venía de dos cosas:
+   el resplandor seguía encendido cuando llegaba al borde de la sección, y
+   `overflow: clip` lo guillotinaba ahí mismo.
+
+   Regla nueva: cada resplandor vive en una caja encogida (inset vertical) y su
+   degradado llega a transparente antes de esa caja, así que en el borde de la
+   sección el valor es cero. Dos secciones contiguas se tocan en cero: no hay
+   escalón. La continuidad entre bandas la sostiene el fondo del body.
+
+   Presupuesto de luz: detrás de texto nunca pasa del 12 % (muted ≥ 5,07:1). */
+
+.hero,
+.landing-section--features,
+.landing-section--screens,
+.landing-section--calculators,
+.privacy,
+.landing-section--faq,
+.closing {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before,
+.landing-section--features::before,
+.landing-section--screens::before,
+.landing-section--calculators::before,
+.privacy::before,
+.landing-section--faq::before,
+.closing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  /* el degradado muere dentro de esta caja, nunca en el borde de la sección */
+  background-repeat: no-repeat;
+}
+
+/* Hero: oro detrás de la captura, teal apenas abajo a la izquierda. */
+.hero::before {
+  inset: 8% 0 10%;
+  background-image:
+    radial-gradient(46% 44% at 88% 34%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 72%),
+    radial-gradient(34% 34% at 6% 86%,
+      color-mix(in srgb, var(--color-data) 8%, transparent), transparent 72%);
+}
+
+/* Funciones: teal a la izquierda, oro a la derecha, ambos lejos de los bordes. */
+.landing-section--features::before {
+  inset: 10% 0;
+  background-image:
+    radial-gradient(40% 42% at 3% 40%,
+      color-mix(in srgb, var(--color-data) 10%, transparent), transparent 72%),
+    radial-gradient(34% 38% at 97% 66%,
+      color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 72%);
+}
+
+/* Capturas: la banda de pantallas aguanta más luz. */
+.landing-section--screens::before {
+  inset: 6% 0 8%;
+  background-image:
+    radial-gradient(42% 40% at 92% 42%,
+      color-mix(in srgb, var(--color-data) 18%, transparent), transparent 72%),
+    radial-gradient(34% 34% at 5% 72%,
+      color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 72%);
+}
+
+/* Calculadoras: mismo foco fuerte, ahora cerrado dentro de la sección. */
+.landing-section--calculators::before {
+  inset: 26% 0 12%;
+  background-image:
+    radial-gradient(44% 40% at 78% 34%,
+      color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 72%),
+    radial-gradient(36% 34% at 16% 70%,
+      color-mix(in srgb, var(--color-data) 20%, transparent), transparent 72%),
+    radial-gradient(46% 40% at 50% 50%,
+      color-mix(in srgb, var(--color-bg-elevated) 45%, transparent), transparent 78%);
+}
+
+/* Privacidad: un foco cálido a la derecha, contenido. */
+.privacy::before {
+  inset: 14% 0;
+  background-image:
+    radial-gradient(38% 40% at 94% 40%,
+      color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 72%);
+}
+
+/* FAQ: frío a la izquierda. */
+.landing-section--faq::before {
+  inset: 10% 0;
+  background-image:
+    radial-gradient(34% 38% at 4% 56%,
+      color-mix(in srgb, var(--color-data) 9%, transparent), transparent 72%);
+}
+
+/* Cierre: oro donde está el botón, sin tocar los bordes. */
+.closing::before {
+  inset: 12% 0;
+  background-image:
+    radial-gradient(36% 40% at 88% 52%,
+      color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 72%);
+}
+
+/* Marcas de dato en teal (lo que tenía la propuesta teal y se había quedado
+   fuera al montar esta versión): contadores de sección, etiquetas del stat row y
+   números de las capturas. Es el mismo rol: dato de instrumento, nunca acción. */
+.section-frame__meta {
+  color: var(--color-data);
+}
+
+.stat__label {
+  color: var(--color-data);
+}
+
+.shot figcaption span {
+  color: var(--color-data);
+}
+
+/* En móvil las imágenes se centran: antes quedaban pegadas a la izquierda. */
+@media (max-width: 767px) {
+  .shots .shot,
+  .hero__app {
+    margin-inline: auto;
+  }
+
+  .hero__app figcaption {
+    text-align: center;
+  }
+}
 
   @media (prefers-reduced-motion: reduce) {
     .btn,

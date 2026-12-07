@@ -5,7 +5,7 @@ const lang = getLang(Astro.url.pathname);
 const t = useTranslations(lang);
 ---
 
-<section id={t.faq.anchor} class="floor-section" aria-labelledby="faq-title">
+<section id={t.faq.anchor} class="floor-section landing-section--faq" aria-labelledby="faq-title">
   <div class="frame">
     <div class="section-frame__rule">
       <span class="section-frame__label">{t.faq.label}</span>

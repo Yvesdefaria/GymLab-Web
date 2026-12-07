@@ -62,6 +62,10 @@ export const en: Dict = {
     anchor: 'features',
     label: 'Features',
     title: 'The training app, from routine to graph',
+    // Catalogue instrument labels (decorative, aria-hidden).
+    mini: {
+      catalogue: { filters: ['Muscle', 'Equipment', 'Category'] },
+    },
     items: [
       {
         n: '01',
