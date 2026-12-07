@@ -1,0 +1,93 @@
+/* Mockup — «También te puede interesar» como filas editoriales.
+   Mismo markup actual (a > img + span), sólo cambia la disposición.
+   Todo va prefijado con [data-related-guides]: los estilos del componente Astro
+   llevan atributo de scoping y ganan la cascada. */
+
+.related-guides[data-related-guides] {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--floor-rule-strong);
+  padding-top: 1.25rem;
+}
+
+[data-related-guides] .related-guides__head {
+  margin-bottom: 0.75rem;
+}
+
+[data-related-guides] .related-guides__head h2 {
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  font-weight: 500;
+}
+
+/* sin carrusel: no hay controles que mostrar */
+[data-related-guides] .related-guides__controls {
+  display: none;
+}
+
+[data-related-guides] .related-guides__scroller {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+  overflow: visible;
+  padding: 0;
+  scroll-snap-type: none;
+  border-bottom: 1px solid var(--floor-rule);
+}
+
+[data-related-guides] .related-guides__card {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  flex: none;
+  min-height: 0;
+  padding: 0.85rem 0;
+  border: 0;
+  border-top: 1px solid var(--floor-rule);
+  background: none;
+  scroll-snap-align: none;
+}
+
+[data-related-guides] .related-guides__card:hover {
+  border-color: var(--floor-rule);
+  background: none;
+}
+
+[data-related-guides] .related-guides__image {
+  width: 4.75rem;
+  height: 3.4rem;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+[data-related-guides] .related-guides__body {
+  gap: 0.3rem;
+  padding: 0;
+}
+
+[data-related-guides] .related-guides__section {
+  color: var(--color-accent);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+}
+
+[data-related-guides] .related-guides__title {
+  font-size: 0.95rem;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+}
+
+[data-related-guides] .related-guides__card:hover .related-guides__title,
+[data-related-guides] .related-guides__card:focus-visible .related-guides__title {
+  color: var(--color-accent-soft);
+}
+
+[data-related-guides] .related-guides__arrow {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  [data-related-guides] .related-guides__scroller {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
