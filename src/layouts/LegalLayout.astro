@@ -38,9 +38,11 @@ const inline = (text: string): string =>
 <BaseLayout title={`${doc.title} — GymLab`} description={doc.description}>
   <div class="legal-shell">
     <article class="legal-page mx-auto max-w-3xl px-6 py-16">
-    <p class="kicker">{chrome.kicker}</p>
-    <h1 class="mt-3 text-3xl font-medium md:text-4xl">{doc.title}</h1>
-    <p class="mt-3 text-sm text-muted">{chrome.updated}: {doc.updated}</p>
+    <header class="legal-head" data-reveal>
+      <p class="kicker">{chrome.kicker}</p>
+      <h1 class="mt-3 text-3xl font-medium md:text-4xl">{doc.title}</h1>
+      <p class="mt-3 text-sm text-muted">{chrome.updated}: {doc.updated}</p>
+    </header>
     <div class="legal-prose">
       {
         doc.sections.map((section) => (
