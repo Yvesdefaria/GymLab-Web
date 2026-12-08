@@ -133,6 +133,7 @@ const pages = [
   .site-header__tail {
     display: flex;
     align-items: center;
+    flex: none;
     gap: 1.25rem;
     margin-left: auto;
   }
@@ -382,8 +383,7 @@ const pages = [
 
   /* Below 768px the bar drops the desktop search field and the panel becomes a
      full-width sheet with the search at the top and two stacked columns. The bar
-     also tightens: the emblem, Explorar, locale and CTA replace the wordmark so
-     every control keeps a readable size. */
+     also tightens so every control keeps a readable size. */
   @media (max-width: 767px) {
     .site-header__inner {
       gap: 0.4rem;
@@ -451,12 +451,16 @@ const pages = [
     }
   }
 
-  /* Below 330px the four controls need one more step to stay inside 320px. */
-  @media (max-width: 329px) {
+  /* Below 480px the emblem, Explorar, locale and CTA already fill the bar:
+     the wordmark goes so the brand never runs over the Explorar trigger. */
+  @media (max-width: 479px) {
     .site-header__wordmark {
       display: none;
     }
+  }
 
+  /* Below 330px the four controls need one more step to stay inside 320px. */
+  @media (max-width: 329px) {
     .site-bar__chev {
       display: none;
     }
