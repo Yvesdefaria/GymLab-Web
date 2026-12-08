@@ -180,7 +180,9 @@ const pages = [
   /* ---------- Explorar panel ---------- */
   .explore {
     position: fixed;
-    top: 4.25rem;
+    /* The sheet hangs from the bar's own edge (header height 5.25rem), so its
+       top bridge meets the header instead of biting 1rem into it. */
+    top: 5.25rem;
     left: max(var(--floor-gutter), calc((100vw - var(--floor-frame)) / 2));
     z-index: 40;
     width: min(680px, calc(100vw - var(--floor-gutter) * 2));
