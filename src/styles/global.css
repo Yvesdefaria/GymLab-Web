@@ -1503,6 +1503,7 @@
 
   /* Reveal al scrollear: el estado inicial lo pone el script, así sin JS se ve
      todo. Una sola vez por elemento. */
+  /* El script marca con data-reveal="pending" las cabeceras de cada superficie. */
   [data-reveal='pending'] {
     opacity: 0;
     transform: translateY(14px);
