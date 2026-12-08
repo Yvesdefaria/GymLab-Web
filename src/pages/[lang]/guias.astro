@@ -50,7 +50,7 @@ const sectionHref = (blockId: string, sectionId: string): string =>
 
       {
         blocks.map((block) => (
-          <section class="guides-hub__block" id={block.id}>
+          <section class="guides-hub__block" data-reveal id={block.id}>
             <div class="guides-library__block-head">
               <h2>{block.label}</h2>
               <span>{unit(block.total)}</span>

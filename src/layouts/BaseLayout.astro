@@ -114,7 +114,7 @@ const isLanding = /^\/(?:es|en)\/?$/.test(Astro.url.pathname);
       // cada superficie; el estado inicial sólo se aplica si hay observer y si el
       // visitante no pidió menos movimiento, así sin JS todo queda visible.
       const revealTargets = document.querySelectorAll(
-        '[data-reveal], .section-frame, .article-head, .guides-library__head, .guides-library__block-head',
+        '[data-reveal], .section-frame, .article-head, .guides-library__head',
       );
       const wantsLess = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
