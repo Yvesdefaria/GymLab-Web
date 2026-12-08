@@ -224,6 +224,34 @@ Hairline superior, marca, tagline, cuatro enlaces (44 px de alto) y meta en 10 p
 - `prefers-reduced-transparency: reduce`: se apaga el `backdrop-filter`.
 - El fondo no anima nunca.
 
+### 8.1 Lo implementado
+
+| Gesto | Dónde | Cómo |
+|---|---|---|
+| Entrada del héroe | Solo la landing | Las dos líneas del H1 suben tras una máscara (`line-mask`, 0.9 s, la segunda +0.1 s) y kicker/sub/acciones/captura entran escalonadas (`rise`, 0.7-0.9 s, retardos 0.12-0.4 s) |
+| Reveal al scrollear | Toda la web | El script vive en `BaseLayout`; marca `data-reveal="pending"` y un `IntersectionObserver` añade `is-visible` una sola vez (14 px + 0.55 s, `rootMargin -12 %`, `threshold 0.15`) |
+
+Objetivos del reveal, por superficie:
+
+| Página | Nodos |
+|---|---|
+| Landing | 5 (cabeceras de sección) |
+| Hub de guías | 7 (encabezado + 6 bloques completos) |
+| Bloque y subsección | 1 (cabecera) |
+| Artículo | 1 (cabecera) |
+| Calculadora | 1 |
+| 404 | 1 |
+| Legales | 1 (solo la cabecera; el cuerpo es una columna larga y no se anima) |
+
+Reglas:
+
+- El estado inicial lo pone el script, nunca el CSS: **sin JS todo se ve**.
+- Con `reduce` no se marca nada y las animaciones del héroe se desactivan por media query.
+- Nunca animar un bloque altísimo: con `threshold 0.15` puede no dispararse nunca. Si hace falta,
+  animar su cabecera.
+- El reveal va en el **bloque completo**, no en su filete de cabecera: un desplazamiento de 14 px
+  sobre una línea de 20 px no se percibe.
+
 ## 9. Accesibilidad verificada
 
 - Contraste: 26 pares medidos, 0 fallas (§4).
@@ -306,6 +334,7 @@ Los paneles que sí cuelgan fuera del header (Explorar) pueden bajar al 70 %.
 | Skip link, foco, objetivos táctiles, reduce | **implementada** |
 | Artículo: atmósfera propia y relacionados de cristal | **implementado** |
 | 404 rediseñada (número héroe, un CTA, dos salidas) | **implementado** |
+| Movimiento: entrada del héroe y reveal al scrollear en todas las superficies | **implementado** (pendiente de deploy) |
 | Hub de guías: atmósfera y contadores en teal | **implementado** |
 | Legales: atmósfera, sin cristal | **implementado** |
 | Búsqueda: campo de 44 px, panel pegado al header y cristal denso (92 %) | **implementado** |

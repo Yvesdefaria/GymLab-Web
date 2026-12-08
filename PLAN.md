@@ -4,9 +4,23 @@ Handoff document to continue this project in a new session. Canonical project ru
 `AGENTS.md`. Closed work and the measurement baselines are archived in `COMPLETED.md`; task-by-task
 evidence lives in `odd/tasks/*.md` and in Engram (project `webgymlab`).
 
-Last updated: 2026-11-28.
+Last updated: 2026-12-08.
 
 ## Where we are
+
+- **2026-12-08 — rediseño completo sobre el sistema de la app.** La web (landing, artículo, hub,
+  calculadoras, legales, 404, búsqueda y menú) usa ahora el sistema de `docs/DISENO-WEB.md`:
+  hairlines, atmósfera por secciones, teal como tinta de dato, cristal en las superficies de
+  herramienta, movimiento de entrada y reveal al scrollear. Últimos 33+4 commits en `main`.
+- **Producción sigue en `be37b2f`**: el rediseño está en vivo, pero los 4 commits de movimiento
+  (`3518e3c`…`1c50c64`) no. La build de Workers Builds quedó **colgada más de 43 min** sobre
+  `1c50c64`; hay que **Cancel + Retry** desde el dashboard de `gymlab-web`.
+- `npx wrangler` está roto en esta máquina (`npm error Lock compromised`, caché de npm corrupta
+  aunque `npm cache verify` corrió). El `wrangler` del repo de la app
+  (`ProyectoGymLab/gymlab-app/node_modules/.bin/wrangler.cmd`) sí funciona y la cuenta está
+  autenticada: sirve para un deploy manual con el `dist/` ya verificado.
+- **Copy legal pendiente de decisión**: quitar el kicker "LEGAL" sobre el título y revisar la
+  sección "Compras integradas" (la app no tiene IAP; el texto parece heredado de la plantilla).
 
 - Repo `Yvesdefaria/GymLab-Web` → local `WebGymLab`. Stack: Astro + MDX + Tailwind v4 (CSS-first),
   TypeScript strict, fully static. Languages `es` (default) and `en-GB`, both under a locale prefix.

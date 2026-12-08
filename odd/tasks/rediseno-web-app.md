@@ -154,3 +154,17 @@ Arreglos aplicados:
 
 Pendiente conocido (no bloquea): 10 capas con `backdrop-filter` en la propuesta. En móvil de gama baja
 conviene bajar el blur a 8-10 px o dejar el cristal solo en escritorio.
+
+- L12 (decisión): el índice del artículo en cristal se descartó; en escritorio ocupa su columna y
+  nada pasa por detrás. Queda archivado en `odd/mockups/cristal-indice.css`.
+- L13 (usuario, verbatim): "mejor haz esa seccion con tarjetas, intenta usar el teal en la tarjeta"
+  y luego "quita los ej. de las tarjetas, muy forzado, ademas dale un efecto cristal" — las
+  calculadoras quedaron como tarjetas de cristal sin cifras de ejemplo.
+- L14 (usuario, verbatim): "no veo la animacion" y "en home si lo veo, pero en guias no" — el reveal
+  del hub apuntaba al filete de 20 px; ahora anima el bloque completo.
+- L15 (evidencia): movimiento implementado y verificado por página (landing 5, hub 7, bloque 1,
+  artículo 1, calculadora 1, legal 1, 404 1; con `reduce` 0 marcados). Commits `3518e3c` a `1c50c64`.
+- L16 (incidente): push a `main` hecho (`be37b2f..1c50c64`). Producción quedó en `be37b2f`: la build
+  de Workers Builds sobre `1c50c64` lleva más de 43 min "In progress". `npx wrangler` no corre
+  (`Lock compromised`); el wrangler del repo de la app sí y la cuenta está autenticada. Acción del
+  dueño: Cancel + Retry en el dashboard, o deploy manual.
