@@ -529,3 +529,43 @@ h1 {
     top: var(--article-sticky-top);
   }
 }
+
+/* The article's way back up the library: its section and its block. The
+   breadcrumb carries the same destination above the title, but this one closes
+   the read, where the reader has just finished the guide. */
+.article-hub {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.article-hub__label {
+  margin: 0 0 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.article-hub ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-hub a {
+  color: var(--color-accent-soft);
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  padding-bottom: 1px;
+}
+
+.article-hub a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
