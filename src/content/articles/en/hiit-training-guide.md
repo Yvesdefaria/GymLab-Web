@@ -1,8 +1,8 @@
 ---
 lang: en
-title: "HIIT training guide: what it is and how to program it"
-description: "HIIT training without the hype: what it is, work-to-rest ratios, six routines by level, the Tabata method and the mistakes that stall your progress for months."
-h1: "HIIT training guide: what it is and how to program it"
+title: "How to do HIIT correctly: intervals, ratios and routines"
+description: "HIIT done correctly: how long each work bout lasts, how hard to push, how much rest, how many rounds, and the mistakes that turn it into plain cardio."
+h1: "How to do HIIT correctly: intervals, ratios and routines"
 block: "Training"
 section: "Cardio"
 hero: "/content/guia-de-entrenamiento-hitt/hero.jpg"
@@ -12,7 +12,7 @@ lead: "**HIIT training** has filled up with videos promising magic results, and 
 tags: ["HIIT", "Intervals", "Cardio", "Tabata"]
 meta: "Guide · 6 routines"
 alternate: "/es/guia-de-entrenamiento-hitt/"
-updated: "2026-11-12"
+updated: "2026-12-11"
 ---
 The basis is simple and demanding at once: alternate short bouts of maximal or near-maximal effort with active or full rest. Heart rate climbs to the limit in the work intervals and drops just enough to repeat with quality.
 
@@ -51,6 +51,17 @@ The most common ratios by level and goal:
 The acid test is the talk test. During the work interval you should be unable to string together more than two or three words without gasping. If you can hold a conversation about last night's episode, raise the resistance or the speed.
 
 Working near the limit is not the same as reaching failure on every set. The guide to [muscle failure training](/en/muscle-failure-training/) helps you tell a one-off tool from a bad habit.
+
+## How to do HIIT correctly, step by step
+
+1. **Choose a modality you can sprint on safely.** A bike, a rower, a treadmill at an incline, a sled or a flight of stairs. Skilled runners can sprint; beginners and heavier lifters are better off without impact.
+2. **Warm up for 5 to 10 minutes.** Easy pace first, then two or three accelerations of 10 seconds so the body knows what is coming. Cold muscles do not tolerate maximal work.
+3. **Keep every work bout under 30 seconds.** Fifteen seconds if it is a true sprint. Anything longer stops being maximal intensity and becomes a very hard moderate session.
+4. **Hold the same technique in the last bout as in the first.** The moment your hips drop, your back rounds or your pace collapses, the bout is over. Form is the brake that keeps the dose honest.
+5. **Take the full rest.** Walk, pedal easy, breathe through the nose. Cutting rest to feel tough is the fastest way to turn HIIT into mediocre cardio.
+6. **Close with 5 minutes easy and two minutes of slow breathing.** Heart rate comes down and the session ends with the nervous system settled instead of fried.
+
+If you can repeat the same session the next day with the same numbers, the intensity was probably moderate. Intervals should be uncomfortable enough that you need a day to look forward to them again.
 
 ## Example HIIT routines, from beginner to elite
 
@@ -145,5 +156,13 @@ The opposite. Because sessions are short, the hormonal environment they create f
 ### How long should a HIIT session last?
 
 Not counting the warm-up and cool-down, the pure intervals should last between 4 and 20 minutes at most, depending on the protocol you choose.
+
+### How do I know I am doing HIIT correctly?
+
+Two checks. During a work bout you cannot speak more than two or three words at a time. And the last bout is as fast or as heavy as the first: if it is not, you either started too hard or cut the rest too short.
+
+### Should HIIT go before or after weights?
+
+After. Strength work needs a fresh nervous system and clean technique. Ten or fifteen minutes of intervals at the end of the session gets the cardiovascular stimulus without stealing from the lifts.
 
 HIIT means alternating near-maximal intensities with well calculated rest, respecting that rest and not repeating it every day. Adaptation happens while you rest.
