@@ -590,6 +590,19 @@ export const es = {
           ],
         ],
       },
+      targets: {
+        title: 'Cuántas calorías según tu objetivo',
+        intro:
+          'El mantenimiento no es el resultado final: es el punto desde el que se mueve el número según lo que busques. Estos ajustes son los rangos habituales, y la báscula corrige lo que la fórmula no sabe de ti.',
+        head: ['Objetivo', 'Ajuste sobre el mantenimiento', 'Qué esperar'],
+        rows: [
+          ['Perder grasa rápido', '20 a 25 % menos', 'Medio kilo a un kilo por semana; con más déficit empieza a costar músculo.'],
+          ['Perder grasa sin prisa', '10 a 15 % menos', 'Medio kilo por semana y mejor rendimiento en el entrenamiento.'],
+          ['Mantener', 'Sin ajuste', 'El peso se queda igual y el trabajo va a la composición corporal.'],
+          ['Ganar masa muscular', '10 a 15 % más', 'Medio kilo al mes en un intermedio; con más superávit, la mayor parte se va a grasa.'],
+        ],
+        note: 'Un kilo de grasa son unas 7.700 kcal, pero el organismo no es una calculadora: se corrige con la tendencia de la báscula en dos o tres semanas, no con la lectura de un día.',
+      },
       faq: {
         title: 'Preguntas frecuentes',
         items: [

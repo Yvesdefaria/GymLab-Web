@@ -221,6 +221,30 @@ const fmt = (value: number): string => value.toLocaleString(lang, { maximumFract
           </div>
         </section>
 
+        <section aria-labelledby="cal-targets" data-calc-section="targets">
+          <h2 id="cal-targets">{c.targets.title}</h2>
+          <p>{c.targets.intro}</p>
+          <div class="calc-page__table" role="region" aria-labelledby="cal-targets" tabindex="0">
+            <table>
+              <thead>
+                <tr>{c.targets.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  c.targets.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                      )}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p>{c.targets.note}</p>
+        </section>
+
         <section aria-labelledby="cal-faq" data-calc-section="faqs">
           <h2 id="cal-faq">{c.faq.title}</h2>
           <div class="faq-list">

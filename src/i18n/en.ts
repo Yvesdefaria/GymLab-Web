@@ -591,6 +591,19 @@ export const en: Dict = {
           ],
         ],
       },
+      targets: {
+        title: 'How many calories for your goal',
+        intro:
+          'Maintenance is not the final answer: it is the point you move away from depending on what you want. These are the usual ranges, and the scale corrects what the formula cannot know about you.',
+        head: ['Goal', 'Adjustment to maintenance', 'What to expect'],
+        rows: [
+          ['Lose fat fast', '20 to 25 % less', 'Half a kilo to a kilo a week; a deeper deficit starts costing muscle.'],
+          ['Lose fat slowly', '10 to 15 % less', 'Half a kilo a week and better performance in training.'],
+          ['Maintain', 'No adjustment', 'Weight stays put and the work goes into body composition.'],
+          ['Gain muscle', '10 to 15 % more', 'Half a kilo a month for an intermediate lifter; a bigger surplus mostly becomes fat.'],
+        ],
+        note: 'A kilo of fat is about 7,700 kcal, but the body is not a calculator: correct it with the scale trend over two or three weeks, not with a single reading.',
+      },
       faq: {
         title: 'Frequently asked questions',
         items: [
