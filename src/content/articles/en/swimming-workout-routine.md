@@ -1,8 +1,8 @@
 ---
 lang: en
-title: "Swimming workout routine: a three-day plan and diet"
-description: "Swimming workout routine for three days a week: sets, distances and rest for freestyle, backstroke, butterfly and breaststroke, plus what to eat around it."
-h1: "Three-day swimming workout routine"
+title: "Swimming workout plan: three days of sets and pacing"
+description: "Swimming workout plan for three days a week: sets, distances and rest for freestyle, backstroke, butterfly and breaststroke, plus what to eat around it."
+h1: "Swimming workout plan: three days of sets and pacing"
 block: "Training"
 section: "Cardio"
 hero: "/content/rutina-entrenamiento-natacion/hero.jpg"
@@ -12,7 +12,7 @@ lead: "A **swimming workout routine** starts from an awkward truth: swimming is 
 tags: ["Swimming", "Freestyle", "Backstroke", "Diet"]
 meta: "Guide · 3 days"
 alternate: "/es/rutina-entrenamiento-natacion/"
-updated: "2026-11-12"
+updated: "2026-12-11"
 ---
 In the water the body moves in a weightless medium that offers huge resistance to forward motion. Without proper learning of each stroke's technique there is no efficient way to progress.
 
@@ -150,3 +150,18 @@ Keeping a breathing rhythm is essential to last the session. In running or cycli
 A rhythm out of sync with the stroke cycles causes hyperventilation and early exhaustion, and forces you to stop to reset. Alternating strokes avoids those stops, and a [deload week](/en/deload-week/) at the right time keeps fatigue from piling up.
 
 If you want to match the diet's calories to your real expenditure, the [calorie calculator](/en/calorie-calculator/) gives you the starting point. If you want to alternate with intervals on dry land, the [HIIT guide](/en/hiit-training-guide/) sets the pattern; and if your goal is recomposition, the guide to [losing fat and gaining muscle](/en/lose-fat-gain-muscle/) orders training, rest and food.
+
+## Frequently asked questions about the swimming plan
+
+### How many days a week should I swim?
+
+Two sessions hold technique and general fitness, three build real swimming endurance. Beyond four, the shoulders and the immune system pay for it unless the technique is already solid and the diet covers the load.
+
+### Can I shorten the sets if I am a beginner?
+
+Yes. Keep the structure of each day and cut the distance by half: 50 metres instead of 100, four rounds instead of eight. The order of the exercises matters more than the metres, so do not drop a block, just shrink it.
+
+### What if I cannot swim a full length yet?
+
+Use the day 1 kicks with a board and the one-arm sets as the whole session until you can cross the pool without stopping. Technique first, distance later.
+
