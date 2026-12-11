@@ -293,6 +293,24 @@ export const es = {
           ],
         ],
       },
+      percentages: {
+        title: 'Qué significa cada porcentaje de tu 1RM',
+        intro:
+          'Con el número en la mano, lo útil es la tabla. Redondea al disco que puedas cargar y toma las repeticiones como aproximaciones, no como reglas.',
+        head: ['Porcentaje del 1RM', 'Repeticiones aproximadas', 'Para qué sirve'],
+        rows: [
+          ['100 %', '1', 'El máximo: un intento de competición o una prueba controlada.'],
+          ['95 %', '2', 'Series de una y dos repeticiones para ganar fuerza.'],
+          ['90 %', '4', 'El rango de trabajo más rentable para fuerza.'],
+          ['85 %', '6', 'Hipertrofia pesada con pocas repeticiones.'],
+          ['80 %', '8', 'La mezcla en la que vive la mayoría de los programas de fuerza.'],
+          ['75 %', '10', 'Volumen clásico de hipertrofia.'],
+          ['70 %', '12', 'Acumular volumen sin castigar las articulaciones.'],
+          ['65 %', '15', 'Series metabólicas y trabajo de técnica.'],
+          ['60 %', '20', 'Resistencia muscular y series de calentamiento.'],
+        ],
+        note: 'Las repeticiones por porcentaje cambian con el ejercicio, el descanso y tu proporción de fibras. Ocho repeticiones al 80 % en press de banca es normal; las mismas en sentadilla son una sesión dura.',
+      },
       faq: {
         title: 'Preguntas frecuentes',
         items: [
@@ -309,12 +327,16 @@ export const es = {
             a: 'Porque las curvas no son iguales. Con 100 kg y 10 repeticiones, Epley da 133,5 kg y Brzycki 133,3 kg, casi lo mismo. Por debajo de 10 repeticiones Epley queda algo por encima; a partir de 11 ocurre lo contrario. Ninguna es la verdad exacta: son dos estimaciones con errores distintos.',
           },
           {
-            q: '¿Qué hago si Brzycki devuelve 0?',
-            a: 'La fórmula pierde sentido a partir de 37 repeticiones y la calculadora devuelve 0. Repite la estimación con una serie más pesada de 5 a 8 repeticiones. Si no tienes esa carga, usa solo Epley y toma el resultado como una referencia aproximada.',
-          },
-          {
             q: '¿Cada cuánto conviene actualizar el 1RM?',
             a: 'Cada 4 u 8 semanas, o cuando una serie con el mismo peso te salga con dos repeticiones más. Repite con el mismo ejercicio, un calentamiento parecido y descanso completo. Un cambio de 2 o 3 kilos entra dentro del ruido diario.',
+          },
+          {
+            q: '¿Es lo mismo una calculadora de 1RM que una de repetición máxima?',
+            a: 'Sí. Repetición máxima, 1RM y una repetición máxima nombran el mismo número, y cualquiera de esas calculadoras hace lo mismo: toma una serie que hayas completado y estima la repetición más pesada que podrías levantar. Esta página muestra dos fórmulas a la vez para que veas la diferencia entre ambas.',
+          },
+          {
+            q: '¿A qué porcentaje de mi 1RM conviene entrenar?',
+            a: 'La fuerza se trabaja sobre todo entre el 80 y el 90 %, la hipertrofia entre el 65 y el 80 %. Por debajo del 60 % el límite es la resistencia y no la fuerza, así que el porcentaje deja de orientar la sesión.',
           },
         ],
       },

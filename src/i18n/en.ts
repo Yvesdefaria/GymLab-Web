@@ -207,13 +207,13 @@ export const en: Dict = {
   calc: {
     oneRepMax: {
       meta: {
-        title: 'One Rep Max Calculator (1RM) — GymLab',
+        title: '1RM Calculator (One Rep Max) — GymLab',
         description:
           'Work out your one rep max with the Epley and Brzycki formulas. Enter the weight and the reps and get your estimated max instantly. It is free, no sign-up.',
       },
       label: 'Calculator',
       title: 'One Rep Max Calculator',
-      sub: 'Your estimated one rep max from two formulas, with no account and no connection.',
+      sub: 'A 1 rep max calculator with two formulas: enter the weight and the reps, no account and no connection.',
       form: {
         legend: 'Your numbers',
         weight: 'Weight lifted',
@@ -294,6 +294,24 @@ export const en: Dict = {
           ],
         ],
       },
+      percentages: {
+        title: 'What each percentage of your 1RM means',
+        intro:
+          'Once you have the number, the useful part is the table. Round to the plate you can actually load and treat the rep counts as approximations, not rules.',
+        head: ['Share of your 1RM', 'Approximate reps', 'What it is for'],
+        rows: [
+          ['100 %', '1', 'The max itself: a competition attempt or a controlled test.'],
+          ['95 %', '2', 'Heavy singles and doubles for strength.'],
+          ['90 %', '4', 'The workhorse range for getting stronger.'],
+          ['85 %', '6', 'Heavy hypertrophy with few reps.'],
+          ['80 %', '8', 'The blend most strength programmes live in.'],
+          ['75 %', '10', 'Classic hypertrophy volume.'],
+          ['70 %', '12', 'Accumulating volume without frying the joints.'],
+          ['65 %', '15', 'Metabolic sets and technique work.'],
+          ['60 %', '20', 'Muscular endurance and warm-up sets.'],
+        ],
+        note: 'Reps per percentage vary with the exercise, the rest and your fibre mix. A set of 8 at 80 % on the bench press is normal; the same on the squat is a hard session.',
+      },
       faq: {
         title: 'Frequently asked questions',
         items: [
@@ -310,12 +328,16 @@ export const en: Dict = {
             a: 'The curves differ. At 100 kg for 10 reps, Epley gives 133.5 kg and Brzycki 133.3 kg, almost identical. Below 10 reps Epley runs a little higher; from 11 reps upwards the order flips. Neither is the exact truth: they are two estimates with different errors.',
           },
           {
-            q: 'What if Brzycki returns 0?',
-            a: 'The formula stops making sense at 37 reps and the calculator returns 0. Estimate again from a heavier set of 5 to 8 reps. If you do not have that load, use Epley alone and treat the result as a rough reference.',
-          },
-          {
             q: 'How often should I update it?',
             a: 'Every 4 to 8 weeks, or when the same weight gives you two more reps. Retest with the same exercise, a similar warm-up and full rest. A change of 2 or 3 kilos is within daily noise.',
+          },
+          {
+            q: 'Is a 1RM calculator the same as a 1 rep max calculator?',
+            a: 'Yes. One rep max, 1RM and 1 rep max name the same number, and any of those calculators does the same thing: take a set you completed and estimate the heaviest single you could lift. This page shows two formulas at once so you can see the spread.',
+          },
+          {
+            q: 'What percentage of my 1RM should I train at?',
+            a: 'Most strength work sits between 80 and 90 %, hypertrophy between 65 and 80 %. Below 60 % the limit is your endurance, not your strength, so the percentage stops guiding the session.',
           },
         ],
       },
