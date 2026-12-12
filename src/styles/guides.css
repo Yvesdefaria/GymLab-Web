@@ -432,40 +432,6 @@
   text-transform: uppercase;
 }
 
-/* The hub index reaches every section, not just the six blocks: each block keeps
-   its own anchor and the sections sit under it as a compact list. */
-.guides-hub__toc {
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  align-items: start;
-}
-
-.guides-hub__toc-group > a {
-  padding-bottom: 0.4rem;
-  border-bottom: 0;
-}
-
-.guides-hub__toc-group ul {
-  margin: 0 0 1rem;
-  padding: 0 0 0.6rem;
-  list-style: none;
-  border-bottom: 1px solid var(--floor-rule);
-}
-
-.guides-hub__toc-group ul a {
-  padding: 0.22rem 0;
-  border-bottom: 0;
-  color: var(--color-muted);
-  font-size: 0.8rem;
-}
-
-.guides-hub__toc-group ul a:hover {
-  color: var(--color-accent-soft);
-}
-
-.guides-hub__toc-group ul span {
-  font-size: 0.55rem;
-}
-
 /* Section anchors are deep-linkable, so they clear the sticky header. */
 .guides-mosaic--sections > li[id] {
   scroll-margin-top: 6rem;

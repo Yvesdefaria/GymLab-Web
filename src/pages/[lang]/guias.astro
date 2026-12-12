@@ -59,22 +59,10 @@ const sectionItems = blocks.flatMap((block) =>
       <nav class="guides-hub__toc" aria-label={h.tocLabel}>
         {
           blocks.map((block) => (
-            <div class="guides-hub__toc-group">
-              <a href={`#${block.id}`}>
-                <b>{block.label}</b>
-                <span>{unit(block.total)}</span>
-              </a>
-              <ul>
-                {block.sections.map((section) => (
-                  <li>
-                    <a href={`#s-${section.id}`}>
-                      {section.label}
-                      <span>{section.articles.length}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <a href={`#${block.id}`}>
+              <b>{block.label}</b>
+              <span>{unit(block.total)}</span>
+            </a>
           ))
         }
       </nav>
