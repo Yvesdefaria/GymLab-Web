@@ -2,9 +2,11 @@
 // Guides hub: the visual index of the article library. Sections are the unit of
 // navigation; each block keeps its own mosaic and a link to its block page.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getLang, useTranslations } from '../../i18n';
+import StructuredData from '../../components/StructuredData.astro';
+import { getLang, ROUTES, useTranslations } from '../../i18n';
 import { getGuideNav } from '../../lib/guides-nav';
 import { guidePageHref, guidePagePath, guideRoutePair } from '../../lib/guide-routes';
+import { collectionPage, webSite } from '../../lib/schema';
 import '../../styles/guides.css';
 
 export function getStaticPaths() {
@@ -23,9 +25,26 @@ const blockHref = (blockId: string): string =>
   guidePageHref(lang, guideRoutePair(blockId));
 const sectionHref = (blockId: string, sectionId: string): string =>
   guidePageHref(lang, guideRoutePair(blockId, sectionId));
+
+// The hub is the only page that can see the whole library at once, so it carries
+// the CollectionPage: the 47 sections are the navigable unit, and the list gives
+// a crawler the same index a reader gets from the mosaics.
+const sectionItems = blocks.flatMap((block) =>
+  block.sections.map((section) => ({
+    path: guidePagePath(lang, guideRoutePair(block.id, section.id)),
+    name: `${block.label}: ${section.label}`,
+  })),
+);
 ---
 
 <BaseLayout title={h.meta.title} description={h.meta.description}>
+  <StructuredData
+    slot="head"
+    nodes={[
+      webSite(lang),
+      collectionPage(lang, ROUTES.guides[lang], h.title, h.meta.description, sectionItems),
+    ]}
+  />
   <section class="floor-section guides-hub">
     <div class="frame">
       <header class="section-frame">
@@ -40,10 +59,22 @@ const sectionHref = (blockId: string, sectionId: string): string =>
       <nav class="guides-hub__toc" aria-label={h.tocLabel}>
         {
           blocks.map((block) => (
-            <a href={`#${block.id}`}>
-              <b>{block.label}</b>
-              <span>{unit(block.total)}</span>
-            </a>
+            <div class="guides-hub__toc-group">
+              <a href={`#${block.id}`}>
+                <b>{block.label}</b>
+                <span>{unit(block.total)}</span>
+              </a>
+              <ul>
+                {block.sections.map((section) => (
+                  <li>
+                    <a href={`#s-${section.id}`}>
+                      {section.label}
+                      <span>{section.articles.length}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
       </nav>
@@ -59,7 +90,7 @@ const sectionHref = (blockId: string, sectionId: string): string =>
 
             <ul class="guides-mosaic guides-mosaic--sections">
               {block.sections.map((section) => (
-                <li>
+                <li id={`s-${section.id}`}>
                   <a href={sectionHref(block.id, section.id)}>
                     {section.articles[0].image ? (
                       <img
