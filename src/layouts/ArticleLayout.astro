@@ -9,6 +9,7 @@ import RelatedGuides from '../components/RelatedGuides.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { article, breadcrumbList, organization } from '../lib/schema';
 import { GUIDE_BLOCKS } from '../data/guides-nav';
+import { getGuideNav } from '../lib/guides-nav';
 import { guidePageHref, guideRoutePair } from '../lib/guide-routes';
 import { useTranslations } from '../i18n';
 import type { CollectionEntry } from 'astro:content';
@@ -85,12 +86,26 @@ const hubLink = (() => {
   if (!resolved) return null;
   const { block, section } = resolved;
   return {
+    blockId: block.id,
+    sectionId: section.id,
     blockLabel: lang === 'en' ? block.en : block.es,
     blockHref: guidePageHref(lang, guideRoutePair(block.id)),
     sectionLabel: lang === 'en' ? section.en : section.es,
     sectionHref: guidePageHref(lang, guideRoutePair(block.id, section.id)),
   };
 })();
+
+// Previous and next inside the section, in the same title order its own page lists,
+// so a reader can walk the cluster without going back to the hub. `getGuideNav` is
+// cached per process, so this costs one map lookup per page.
+const sectionGuides = hubLink
+  ? ((await getGuideNav(lang))
+      .find((block) => block.id === hubLink.blockId)
+      ?.sections.find((section) => section.id === hubLink.sectionId)?.articles ?? [])
+  : [];
+const guideIndex = sectionGuides.findIndex((guide) => guide.href === path);
+const previousGuide = guideIndex > 0 ? sectionGuides[guideIndex - 1] : null;
+const nextGuide = guideIndex >= 0 ? (sectionGuides[guideIndex + 1] ?? null) : null;
 
 // English and Spanish share the same hero directory (787 unique heroes for 1,574
 // articles), so derivative URLs come from the hero path, never from the slug.
@@ -244,6 +259,34 @@ const copy = {
                   </a>
                 </li>
               </ul>
+            </nav>
+          )
+        }
+
+        {
+          (previousGuide || nextGuide) && (
+            <nav
+              class="article-pager"
+              aria-label={lang === 'es' ? 'Recorrido de la sección' : 'Section walk'}
+            >
+              {previousGuide ? (
+                <a class="article-pager__link" href={previousGuide.href} rel="prev">
+                  <span class="article-pager__label">
+                    {lang === 'es' ? 'Anterior' : 'Previous'}
+                  </span>
+                  <span class="article-pager__title">{previousGuide.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {nextGuide ? (
+                <a class="article-pager__link article-pager__link--next" href={nextGuide.href} rel="next">
+                  <span class="article-pager__label">{lang === 'es' ? 'Siguiente' : 'Next'}</span>
+                  <span class="article-pager__title">{nextGuide.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
             </nav>
           )
         }
