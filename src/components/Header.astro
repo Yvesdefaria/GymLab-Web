@@ -102,10 +102,28 @@ const pages = [
       <p class="explore__label">{s.library}</p>
       {
         guideBlocks.map((block) => (
-          <a class="explore__row" href={guidePageHref(lang, guideRoutePair(block.id))}>
-            <b>{block.label}</b>
-            <span>{block.total}</span>
-          </a>
+          <div class="explore__group">
+            <a class="explore__row" href={guidePageHref(lang, guideRoutePair(block.id))}>
+              <b>{block.label}</b>
+              <span>{block.total}</span>
+            </a>
+            <details class="explore__more">
+              <summary>
+                {s.sections} ({block.sections.length})
+                <span class="explore__chev" aria-hidden="true" />
+              </summary>
+              <ul class="explore__subrows">
+                {block.sections.map((section) => (
+                  <li>
+                    <a href={guidePageHref(lang, guideRoutePair(block.id, section.id))}>
+                      {section.label}
+                      <span>{section.articles.length}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
         ))
       }
       <a class="explore__all" href={guidesPath}>{s.allGuides}</a>
@@ -290,6 +308,86 @@ const pages = [
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
+  }
+
+  /* The panel reaches 47 sections, not just the six blocks. Closed by default so
+     the columns stay readable; every href is in the DOM whether it is open or not. */
+  .explore__group + .explore__group {
+    margin-top: 0.15rem;
+  }
+
+  .explore__more > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0 0.35rem;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .explore__more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .explore__chev {
+    width: 5px;
+    height: 5px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-1px) rotate(45deg);
+    transition: transform 0.25s var(--floor-ease);
+  }
+
+  .explore__more[open] > summary {
+    color: var(--color-accent-soft);
+  }
+
+  .explore__more[open] .explore__chev {
+    transform: translateY(1px) rotate(225deg);
+  }
+
+  .explore__subrows {
+    margin: 0 0 0.5rem;
+    padding: 0 0 0 0.7rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+    list-style: none;
+  }
+
+  .explore__subrows a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.28rem 0;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    text-decoration: none;
+  }
+
+  .explore__subrows a:hover {
+    color: var(--color-accent-soft);
+  }
+
+  .explore__subrows a span {
+    color: color-mix(in srgb, var(--color-data) 85%, var(--color-fg));
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .explore__chev {
+      transition: none;
+    }
   }
 
   .explore__foot {
