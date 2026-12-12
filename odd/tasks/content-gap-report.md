@@ -9,22 +9,22 @@ crawled 2026-10-31), which lives outside this repo.
 | Measure | Original | Published |
 | --- | ---: | ---: |
 | Articles measured | 787 | 787 |
-| Words, total | 801,512 | 684,438 |
-| Words, median | 776 | 805 |
-| Words, p10 | 262 | 655 |
-| Words, p90 | 2016 | 1102 |
-| Words, min / max | 101 / 9288 | 287 / 4856 |
+| Words, total | 801,512 | 716,963 |
+| Words, median | 776 | 807 |
+| Words, p10 | 262 | 658 |
+| Words, p90 | 2016 | 1131 |
+| Words, min / max | 101 / 9288 | 287 / 8278 |
 
-- Total kept: **85.4%** of the archive text (-117,074 words).
-- Median ratio: **1.03**.
-- Articles longer than their original: **407 of 787**.
-- Articles under half their original: **85**.
-- Originals of 2,000 words or more (80): median ratio **0.42**.
+- Total kept: **89.5%** of the archive text (-84,549 words).
+- Median ratio: **1.04**.
+- Articles longer than their original: **409 of 787**.
+- Articles under half their original: **75**.
+- Originals of 2,000 words or more (80): median ratio **0.47**.
 - Articles with no archive source: **0**.
 - Archive files with no published article: **62**.
 
 The published band is narrow on purpose: the middle half of the library sits between
-726 and 918 words whether the original had 101 or
+729 and 922 words whether the original had 101 or
 9288. That is a normalisation target, not a per-page decision, and it
 is where the biggest pages lost the most.
 
@@ -32,63 +32,50 @@ is where the biggest pages lost the most.
 
 | # | ES slug | original | artículo | perdido | ratio |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | `plan-de-entrenamiento-de-gimnasio-anual` | 9288 | 1528 | 7760 | 0.16 |
-| 2 | `esteroides` | 7311 | 1022 | 6289 | 0.14 |
-| 3 | `entrenamiento-para-mujer-fitness` | 6337 | 813 | 5524 | 0.13 |
-| 4 | `ejemplos-de-dietas-de-definicion-muscular-para-culturistas` | 5217 | 831 | 4386 | 0.16 |
-| 5 | `perder-peso` | 5083 | 791 | 4292 | 0.16 |
-| 6 | `definicion-muscular` | 5007 | 729 | 4278 | 0.15 |
-| 7 | `rutina-entrenamiento` | 5334 | 2021 | 3313 | 0.38 |
-| 8 | `ciclado-carbohidratos` | 3784 | 706 | 3078 | 0.19 |
-| 9 | `quemar-grasa` | 3689 | 629 | 3060 | 0.17 |
-| 10 | `rutinas-pesas-casa` | 4237 | 1358 | 2879 | 0.32 |
-| 11 | `alimentos-transgenicos` | 3671 | 928 | 2743 | 0.25 |
-| 12 | `alcohol-el-enemigo-a-evitar` | 3484 | 858 | 2626 | 0.25 |
-| 13 | `suplementos-creatina` | 3214 | 913 | 2301 | 0.28 |
-| 14 | `rutinas-para-mujer` | 3147 | 852 | 2295 | 0.27 |
-| 15 | `entrenamiento-de-hipertrofia-hst` | 3288 | 1084 | 2204 | 0.33 |
-| 16 | `vitaminas-minerales-para-el-gimnasio` | 2960 | 818 | 2142 | 0.28 |
-| 17 | `consejos-ganar-musculo-pectoral` | 3370 | 1260 | 2110 | 0.37 |
-| 18 | `programa-de-entrenamiento-para-aumentar-testosterona` | 2892 | 869 | 2023 | 0.30 |
-| 19 | `guia-definitiva-sobre-el-consumo-de-pescado` | 2825 | 827 | 1998 | 0.29 |
-| 20 | `agua-hidratacion-deporte` | 2802 | 921 | 1881 | 0.33 |
-| 21 | `mitos-dieta-saludable` | 2774 | 919 | 1855 | 0.33 |
-| 22 | `ejercicios-gluteos-mujeres` | 2539 | 823 | 1716 | 0.32 |
-| 23 | `rutina-hipertrofia-total-tres-meses` | 3514 | 1807 | 1707 | 0.51 |
-| 24 | `rutinas-deportes` | 2617 | 913 | 1704 | 0.35 |
-| 25 | `shawn-ray-preparando-la-competicion` | 2845 | 1148 | 1697 | 0.40 |
-| 26 | `ronnie-coleman-rutina-y-dieta-tributo` | 2507 | 839 | 1668 | 0.33 |
-| 27 | `ganar-masa-muscular` | 3678 | 2018 | 1660 | 0.55 |
-| 28 | `suplementos-glutamina` | 2386 | 735 | 1651 | 0.31 |
-| 29 | `carbohidratos` | 2530 | 883 | 1647 | 0.35 |
-| 30 | `carne-culturismo` | 2396 | 805 | 1591 | 0.34 |
-| 31 | `aminoacidos` | 2404 | 821 | 1583 | 0.34 |
-| 32 | `la-piramide-alimentaria-falla` | 2308 | 795 | 1513 | 0.34 |
-| 33 | `biceps-grandes` | 2401 | 957 | 1444 | 0.40 |
-| 34 | `entrenamiento-aleman` | 2256 | 842 | 1414 | 0.37 |
-| 35 | `dieta-dash-guia-completa` | 2325 | 971 | 1354 | 0.42 |
-| 36 | `rutinas-de-fuerza` | 2320 | 973 | 1347 | 0.42 |
-| 37 | `dieta-de-volumen-con-alimentos-para-maxima-energia` | 2147 | 813 | 1334 | 0.38 |
-| 38 | `rutina-de-fuerza-jim-wendler` | 2299 | 980 | 1319 | 0.43 |
-| 39 | `como-ganar-peso` | 2407 | 1090 | 1317 | 0.45 |
-| 40 | `dieta-culturista-ocho-semanas` | 2126 | 851 | 1275 | 0.40 |
+| 1 | `esteroides` | 7311 | 3847 | 3464 | 0.53 |
+| 2 | `rutina-entrenamiento` | 5334 | 2021 | 3313 | 0.38 |
+| 3 | `alimentos-transgenicos` | 3671 | 928 | 2743 | 0.25 |
+| 4 | `alcohol-el-enemigo-a-evitar` | 3484 | 858 | 2626 | 0.25 |
+| 5 | `rutinas-para-mujer` | 3147 | 852 | 2295 | 0.27 |
+| 6 | `entrenamiento-de-hipertrofia-hst` | 3288 | 1084 | 2204 | 0.33 |
+| 7 | `vitaminas-minerales-para-el-gimnasio` | 2960 | 818 | 2142 | 0.28 |
+| 8 | `consejos-ganar-musculo-pectoral` | 3370 | 1260 | 2110 | 0.37 |
+| 9 | `programa-de-entrenamiento-para-aumentar-testosterona` | 2892 | 869 | 2023 | 0.30 |
+| 10 | `guia-definitiva-sobre-el-consumo-de-pescado` | 2825 | 827 | 1998 | 0.29 |
+| 11 | `agua-hidratacion-deporte` | 2802 | 921 | 1881 | 0.33 |
+| 12 | `entrenamiento-para-mujer-fitness` | 6337 | 4464 | 1873 | 0.70 |
+| 13 | `mitos-dieta-saludable` | 2774 | 919 | 1855 | 0.33 |
+| 14 | `ejercicios-gluteos-mujeres` | 2539 | 823 | 1716 | 0.32 |
+| 15 | `rutina-hipertrofia-total-tres-meses` | 3514 | 1807 | 1707 | 0.51 |
+| 16 | `rutinas-deportes` | 2617 | 913 | 1704 | 0.35 |
+| 17 | `shawn-ray-preparando-la-competicion` | 2845 | 1148 | 1697 | 0.40 |
+| 18 | `ronnie-coleman-rutina-y-dieta-tributo` | 2507 | 839 | 1668 | 0.33 |
+| 19 | `ganar-masa-muscular` | 3678 | 2018 | 1660 | 0.55 |
+| 20 | `suplementos-glutamina` | 2386 | 735 | 1651 | 0.31 |
+| 21 | `carbohidratos` | 2530 | 883 | 1647 | 0.35 |
+| 22 | `carne-culturismo` | 2396 | 805 | 1591 | 0.34 |
+| 23 | `aminoacidos` | 2404 | 821 | 1583 | 0.34 |
+| 24 | `perder-peso` | 5083 | 3529 | 1554 | 0.69 |
+| 25 | `la-piramide-alimentaria-falla` | 2308 | 795 | 1513 | 0.34 |
+| 26 | `biceps-grandes` | 2401 | 957 | 1444 | 0.40 |
+| 27 | `entrenamiento-aleman` | 2256 | 842 | 1414 | 0.37 |
+| 28 | `ciclado-carbohidratos` | 3784 | 2417 | 1367 | 0.64 |
+| 29 | `dieta-dash-guia-completa` | 2325 | 971 | 1354 | 0.42 |
+| 30 | `rutinas-de-fuerza` | 2320 | 973 | 1347 | 0.42 |
+| 31 | `dieta-de-volumen-con-alimentos-para-maxima-energia` | 2147 | 813 | 1334 | 0.38 |
+| 32 | `rutina-de-fuerza-jim-wendler` | 2299 | 980 | 1319 | 0.43 |
+| 33 | `como-ganar-peso` | 2407 | 1090 | 1317 | 0.45 |
+| 34 | `dieta-culturista-ocho-semanas` | 2126 | 851 | 1275 | 0.40 |
+| 35 | `rutina-volumen-arnold-schwarzenegger` | 2412 | 1139 | 1273 | 0.47 |
+| 36 | `dieta-ganar-musculo-limpio` | 1942 | 671 | 1271 | 0.35 |
+| 37 | `guia-definitiva-de-recomposicion-corporal` | 2102 | 840 | 1262 | 0.40 |
+| 38 | `guia-musculacion-principiantes` | 3498 | 2244 | 1254 | 0.64 |
+| 39 | `suplementos-proteina` | 2161 | 912 | 1249 | 0.42 |
+| 40 | `sistema-anti-culturismo-abbh1` | 1985 | 745 | 1240 | 0.38 |
 
 ## Worst 10, and the sections they dropped
 
-### `plan-de-entrenamiento-de-gimnasio-anual` — 9288 to 1528 words (27 headings dropped)
-
-Source: `content/rutinas/rutinas-de-volumen/plan-de-entrenamiento-de-gimnasio-anual.md` → `src/content/articles/es/plan-de-entrenamiento-de-gimnasio-anual.md`
-
-  - Plan de entrenamiento para un año completo
-  - Plan de entrenamiento Anual Fase 1: Semanas 1 a 4
-  - Ejercicio Aeróbico
-  - Entrenamiento del abdomen
-  - Detalle del plan de entrenamiento
-  - Plan de entrenamiento Anual Fase 2: Semanas 5 a 8
-  - Ejercicio Aeróbico
-  - Entrenamiento del abdomen
-
-### `esteroides` — 7311 to 1022 words (23 headings dropped)
+### `esteroides` — 7311 to 3847 words (21 headings dropped)
 
 Source: `content/nutricion/suplementos-dieteticos/esteroides.md` → `src/content/articles/es/esteroides.md`
 
@@ -97,61 +84,9 @@ Source: `content/nutricion/suplementos-dieteticos/esteroides.md` → `src/conten
   - Estudios sobre la testosterona
   - Dosis y regímenes de esteroides
   - Efectos secundarios de los esteroides y riesgos
-  - Atrofia testicular
-  - Ginecomastia
   - Cambios en la piel
-
-### `entrenamiento-para-mujer-fitness` — 6337 to 813 words (36 headings dropped)
-
-Source: `content/mujer-fitness/fitness-y-bienestar-para-mujeres/entrenamiento-para-mujer-fitness.md` → `src/content/articles/es/entrenamiento-para-mujer-fitness.md`
-
-  - Índice de contenidos
-  - Cómo medir tus progresos
-  - Entrenar con pesas una vez a la semana
-  - Dos sesiones semanales de entrenamiento con pesas
-  - Tres sesiones semanales de entrenamiento con pesas
-  - Cuatro sesiones semanales de entrenamiento con pesas
-  - Más de cuatro sesiones de pesas por semana
-  - Ejercicio cardiovascular
-
-### `ejemplos-de-dietas-de-definicion-muscular-para-culturistas` — 5217 to 831 words (17 headings dropped)
-
-Source: `content/nutricion/dietas-de-definicion-muscular/ejemplos-de-dietas-de-definicion-muscular-para-culturistas.md` → `src/content/articles/es/ejemplos-de-dietas-de-definicion-muscular-para-culturistas.md`
-
-  - Ajuste de calorías para las dietas de definición muscular
-  - Personas con mucha necesidad de definir
-  - Personas con necesidades de definición moderadas
-  - Mantenimiento del músculo
-  - Ajustes de calorías inicial
-  - Ajuste de calorías quincenal
-  - Dietas de definición muscular en progresión calórica
-  - Las tomas alimenticias son las siguientes:
-
-### `perder-peso` — 5083 to 791 words (36 headings dropped)
-
-Source: `content/nutricion/dietas-de-definicion-muscular/perder-peso.md` → `src/content/articles/es/perder-peso.md`
-
-  - Debes realmente DESEAR perder peso
-  - Reglas básicas para empezar a perder peso
-  - Modifica tu forma de actuar
-  - Limita la ingesta de comida rápida
-  - Suprime casi todas las bebidas con calorías
-  - Presta atención a tus deseos
-  - Come lo suficiente
-  - Ingiere buenos nutrientes
-
-### `definicion-muscular` — 5007 to 729 words (24 headings dropped)
-
-Source: `content/nutricion/dietas-de-definicion-muscular/definicion-muscular.md` → `src/content/articles/es/definicion-muscular.md`
-
-  - Los fundamentos de la definición muscular
-  - Cómo comer para definición muscular
-  - Reducción de hidratos de carbono progresivamente
-  - Mantén las grasas
-  - Como reducir los carbohidratos correctamente
-  - Ejemplo de dieta
-  - Evita la aparición del hambre
-  - ¿Qué comer antes y después de los entrenamientos?
+  - Abstinencia
+  - Adicción
 
 ### `rutina-entrenamiento` — 5334 to 2021 words (15 headings dropped)
 
@@ -166,44 +101,106 @@ Source: `content/rutinas/rutinas-de-volumen/rutina-entrenamiento.md` → `src/co
   - Semana 10 fase 4: Descarga
   - Semanas 11 a 14 fase 5: Hipertrofia-Weider
 
-### `ciclado-carbohidratos` — 3784 to 706 words (16 headings dropped)
+### `alimentos-transgenicos` — 3671 to 928 words (5 headings dropped)
 
-Source: `content/nutricion/nutricion-aplicada/ciclado-carbohidratos.md` → `src/content/articles/es/ciclado-carbohidratos.md`
+Source: `content/nutricion/nutricion-aplicada/alimentos-transgenicos.md` → `src/content/articles/es/alimentos-transgenicos.md`
 
-  - Ciclado de carbohidratos y hormonas
-  - Insulina
-  - Glucagón
-  - Tiroxina
-  - La desventaja
-  - Técnicas tradicionales para ganar masa muscular
-  - Fase de volumen y fase de definición
-  - Ciclos cetogénicos
+  - Los trangénicos a lo largo de la historia
+  - Método de obtención
+  - Algunos alimentos de este tipo
+  - Marcas que comercian con estos productos
+  - Peligros y riesgos de los transgénicos
 
-### `quemar-grasa` — 3689 to 629 words (16 headings dropped)
+### `alcohol-el-enemigo-a-evitar` — 3484 to 858 words (9 headings dropped)
 
-Source: `content/nutricion/dietas-de-definicion-muscular/quemar-grasa.md` → `src/content/articles/es/quemar-grasa.md`
+Source: `content/nutricion/nutricion-aplicada/alcohol-el-enemigo-a-evitar.md` → `src/content/articles/es/alcohol-el-enemigo-a-evitar.md`
 
-  - Ten paciencia al perder grasa
-  - Quemar calorías para perder grasa
-  - ¿Cuando comenzamos a quemar grasa?
-  - Vuestro plan debe incluir tanto dieta como entrenamiento
-  - Dar prioridad al volumen y no manejar altas intensidades
-  - Ajusta tu intensidad para quemar grasa
-  - Las altas intensidades también queman grasa
-  - Realiza el entrenamiento de fuerza antes que el cardiovascular
+  - ¿Que es el alcohol?
+  - ¿Como se elimina?
+  - Alcohol y medicamentos
+  - Los efectos en el cuerpo y sus consecuencias
+  - La resaca, que es y como combatirla
+  - Peligros del Alcohol
+  - Daños cerebrales irreversibles
+  - Un puñetazo para el hígado
 
-### `rutinas-pesas-casa` — 4237 to 1358 words (28 headings dropped)
+### `rutinas-para-mujer` — 3147 to 852 words (50 headings dropped)
 
-Source: `content/rutinas/rutinas-de-volumen/rutinas-pesas-casa.md` → `src/content/articles/es/rutinas-pesas-casa.md`
+Source: `content/mujer-fitness/fitness-y-bienestar-para-mujeres/rutinas-para-mujer.md` → `src/content/articles/es/rutinas-para-mujer.md`
 
-  - Rutina de ejercicios en casa de tres días
-  - Rutina de entrenamiento casera de 4 días
-  - La progresión
-  - Rutina de ejercicios en casa con superseries
-  - Principiantes/Intermedios
-  - Avanzados
-  - Rutina full-body para hacer en casa
-  - Equipamiento necesario
+  - Beneficios del entrenamiento de fuerza para mujeres
+  - Tonificación real y efectiva
+  - Mejora del metabolismo y quema de grasa
+  - Fortalecimiento del core y postura
+  - Mejora de la salud ósea y prevención de lesiones
+  - Resultados personalizables
+  - Impacto emocional positivo
+  - Control corporal y funcionalidad
+
+### `entrenamiento-de-hipertrofia-hst` — 3288 to 1084 words (14 headings dropped)
+
+Source: `content/rutinas/rutinas-de-volumen/entrenamiento-de-hipertrofia-hst.md` → `src/content/articles/es/entrenamiento-de-hipertrofia-hst.md`
+
+  - Bases del entrenamiento HST
+  - Frecuencia de entrenamiento HST
+  - Desacostumbramiento estratégico
+  - Negativas
+  - Velocidad de repetición en el HST
+  - Calentamiento en el HST
+  - Descanso entre series
+  - Rutinas de cuerpo entero
+
+### `vitaminas-minerales-para-el-gimnasio` — 2960 to 818 words (22 headings dropped)
+
+Source: `content/nutricion/nutricion-aplicada/vitaminas-minerales-para-el-gimnasio.md` → `src/content/articles/es/vitaminas-minerales-para-el-gimnasio.md`
+
+  - ¿Por que es importante tener un nivel óptimo de minerales y vitaminas?
+  - Tipos de vitaminas
+  - Vitaminas liposolubles
+  - Vitaminas hidrosolubles
+  - Las vitaminas y minerales más importantes para el culturista
+  - Vitamina E
+  - Carotenoides
+  - Vitamina C
+
+### `consejos-ganar-musculo-pectoral` — 3370 to 1260 words (16 headings dropped)
+
+Source: `content/entrenamiento/entrenamiento-del-pecho/consejos-ganar-musculo-pectoral.md` → `src/content/articles/es/consejos-ganar-musculo-pectoral.md`
+
+  - Expandir la caja torácica
+  - Mantener los codos hacia fuera
+  - Cambiar los ángulos y agarres
+  - Variar el tempo y el rango de movimiento
+  - Cambiar el protocolo de número de series y repeticiones
+  - El press es el ejercicio básico
+  - Haced el trabajo solos
+  - Ejercitad el pecho en vez de los deltoides
+
+### `programa-de-entrenamiento-para-aumentar-testosterona` — 2892 to 869 words (19 headings dropped)
+
+Source: `content/nutricion/dietas-de-volumen-muscular/programa-de-entrenamiento-para-aumentar-testosterona.md` → `src/content/articles/es/programa-de-entrenamiento-para-aumentar-testosterona.md`
+
+  - Pautas de entrenamiento
+  - Cuándo entrenar para más testosterona
+  - Cuándo descansar para liberar más testosterona
+  - Cuánto entrenar para potencias la testosterona
+  - Pautas de alimentación
+  - Carne roja
+  - Grasas saludables
+  - Carbohidratos
+
+### `guia-definitiva-sobre-el-consumo-de-pescado` — 2825 to 827 words (11 headings dropped)
+
+Source: `content/nutricion/nutricion-aplicada/guia-definitiva-sobre-el-consumo-de-pescado.md` → `src/content/articles/es/guia-definitiva-sobre-el-consumo-de-pescado.md`
+
+  - Carne vs pescado
+  - Composición nutricional del pescado
+  - Macronutrientes
+  - Minerales
+  - Vitaminas
+  - Tipos de pescado
+  - Beneficios del Pescado Azul
+  - Posibles deficiencias
 
 ## Articles with no archive source
 
