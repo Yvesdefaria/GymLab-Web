@@ -249,7 +249,7 @@ Para ordenarlas, las zonas se agrupan en tres categorías:
 - Musculatura compleja: espalda, hombros y abdomen
 - Músculos menos importantes: pecho, bíceps, tríceps, antebrazos y gemelos
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr>
       <th>Nivel</th>

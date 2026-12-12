@@ -109,7 +109,7 @@ Sin pausa entre los dos ejercicios de la pareja y 120 segundos al terminar. Cuat
 
 Para un avanzado estancado, el texto original propone el método del 5 %. Con un curl de 55 kg para doce repeticiones, la secuencia es esta:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Sesión</th><th>Carga</th><th>Series y repeticiones</th></tr>
 </thead>

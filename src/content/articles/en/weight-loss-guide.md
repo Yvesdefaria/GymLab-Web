@@ -52,7 +52,7 @@ First, maintenance. The guide on [maintenance calories](/en/maintenance-calories
 
 Second, the cut: 500 fewer leaves a target of 2,000. Third, the split. At 2,000 calories, protein lands at 150 grams (1.9 per kilo), carbohydrate at 215 and fat at 60, which is 0.75 per kilo.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Nutrient</th>
@@ -123,7 +123,7 @@ Whole milk is not the problem. What is worth watching is sweetened dairy and des
 
 Not everyone reaches the fat level they would like. Some people do not store fat in the first place, or lose it easily; others, by biotype and congenital factors, never quite clear the excess. To know whether overweight is present, body fat percentage tells you more than weight does; it is estimated with electrical impedance or by measuring skinfolds with a caliper.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr>
       <th>% body fat</th>
@@ -192,7 +192,7 @@ It is worth writing down in a grid with two columns, main and secondary, and two
 
 Then you pick one a week and let the body adapt before adding the next. An example calendar:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

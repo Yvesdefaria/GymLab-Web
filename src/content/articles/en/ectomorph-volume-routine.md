@@ -79,7 +79,7 @@ The deadlift allows 4 x 6 if your back asks for fewer sets. The upright row can 
 
 There is no need to test a five-rep max. Pick a load you can lift for five clean reps leaving one or two in reserve; that load is your reference and equals 100 %. The percentages come from it.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

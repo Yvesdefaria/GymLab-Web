@@ -68,7 +68,7 @@ El reparto del volumen semanal queda así:
 
 En esta variante usas la misma intensidad durante toda la sesión, sea cual sea la máquina, para potenciar la cantidad de grasa eliminada. Las investigaciones muestran que el máximo consumo de grasa se produce entre el 70 % y el 80 % de las pulsaciones máximas.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Intensidad (%FCM)</th><th>Tiempo</th></tr>
   </thead>
@@ -113,7 +113,7 @@ Además, este sistema mantiene el metabolismo más alto después de terminar el 
 
 Este es uno de los objetivos más difíciles del culturismo: hacer aeróbicos y perder grasa sin perder músculo. Puedes probar este programa de bicicleta estática tres veces por semana.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Intensidad (%FCM)</th><th>Tiempo</th></tr>
   </thead>
@@ -132,7 +132,7 @@ Este es uno de los objetivos más difíciles del culturismo: hacer aeróbicos y 
 
 En este entrenamiento alternas intensidades elevadas durante la primera mitad de la sesión e intensidades bajas durante la segunda. Pruébalo.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Intensidad (%FCM)</th><th>Tiempo</th></tr>
   </thead>

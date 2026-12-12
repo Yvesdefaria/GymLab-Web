@@ -52,7 +52,7 @@ Primero, el gasto de mantenimiento. La guía del [cálculo calórico de mantenim
 
 Segundo, el recorte: 500 calorías menos dejan el objetivo en 2.000. Tercero, el reparto. Con 2.000 calorías, 150 gramos de proteína cubren 1,9 gramos por kilo, 215 de carbohidrato sostienen el entrenamiento y 60 de grasa quedan por encima de 0,7 gramos por kilo.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Nutriente</th>
@@ -123,7 +123,7 @@ La leche entera no es el problema. Lo que conviene mirar son los lácteos azucar
 
 No todos llegan a la grasa que querrían. Hay quien por genética no acumula o la pierde con facilidad, y hay quien por biotipo y factores congénitos no consigue eliminar el exceso. Para saber si hay sobrepeso, el peso sirve menos que el porcentaje de grasa corporal, que se estima con impedancia eléctrica o midiendo pliegues cutáneos con un adipómetro.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr>
       <th>% de grasa</th>
@@ -191,7 +191,7 @@ Conviene ponerlo por escrito en un cuadro con dos columnas, principales y secund
 
 Después se elige uno por semana y se deja que el cuerpo se adapte antes de añadir el siguiente. Un ejemplo de calendario:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

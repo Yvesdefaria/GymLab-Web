@@ -51,7 +51,7 @@ The columns show the range across the cycle, not a single week. The table below 
 
 The block raises and lowers volume in four steps. Weeks one and three chase endurance with more reps and shorter rests; weeks two and four add weight with fewer reps.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>
@@ -79,7 +79,7 @@ This plan stays with straight sets and no high-intensity techniques. The goal is
 
 The four-week block repeats with different accents across twelve months. The table fixes the cycle, the sets, the reps and the intensity for each month; the exercise selection comes from the plans linked at the end, which divide the work by goal.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Month</th>

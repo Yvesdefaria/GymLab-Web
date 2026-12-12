@@ -52,7 +52,7 @@ La primera sesión llega después del descanso del domingo. El viernes, con el p
 
 El plan sube las series y baja las repeticiones hasta la quinta semana, y después vuelve por el mismo camino. Las dos primeras semanas sirven para aprender el recorrido con un peso que deje dos repeticiones en reserva; a partir de la tercera el descanso llega a 60 segundos y en la quinta el trabajo se vuelve serio.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

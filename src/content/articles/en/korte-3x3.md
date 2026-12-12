@@ -33,7 +33,7 @@ With an old mark, the author suggests adding 11.3 kg (25 lb) to project your cur
 
 The first phase is the volume phase. The squat and the deadlift use 5 to 8 sets of 5; the bench press uses 6 to 8 sets of 5. The load sits between 58 and 64% of 1RM and changes little from week to week.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Week</th><th>Days 1 and 2</th><th>Day 3</th></tr>
 </thead>

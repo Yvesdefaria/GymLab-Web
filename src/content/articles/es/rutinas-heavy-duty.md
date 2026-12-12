@@ -38,7 +38,7 @@ Si vienes de otro método, el original pide dos semanas de descanso antes de emp
 
 Cuatro sesiones en rotación, con varios días entre cada una. La columna de repeticiones da el rango de cada serie; el signo más une dos ejercicios en superserie, sin descanso entre ellos.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Sesión</th>

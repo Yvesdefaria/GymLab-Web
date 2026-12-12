@@ -20,7 +20,7 @@ Few foods pack as much energy per unit of weight. A hundred grams of almonds pas
 
 The values are for raw, unsalted food, taken from a composition table. The chestnut appears in the second group because its weight is almost all carbohydrate, not because it is a dried nut.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Nut</th><th>Energy (kcal)</th><th>Fat (g)</th></tr>
   </thead>
@@ -36,7 +36,7 @@ The values are for raw, unsalted food, taken from a composition table. The chest
 
 Dried fruit is a different matter. Prunes, dates, figs and raisins lose water and concentrate sugar, so their energy comes from carbohydrate and their fat is minimal.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Dried fruit</th><th>Energy (kcal)</th><th>Fat (g)</th></tr>
   </thead>

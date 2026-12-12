@@ -78,7 +78,7 @@ Cuando sabes cuál es tu objetivo, no es difícil imaginar cuánto peso usar en 
 
 Por ejemplo, si tu repetición máxima de press de banca son 102 kilos, el número de repeticiones que puedes hacer con cada incremento de peso podría parecerse a esto:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Peso (kg)</th>

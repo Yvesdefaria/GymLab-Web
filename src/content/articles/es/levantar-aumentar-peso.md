@@ -24,7 +24,7 @@ Puede que no quieras usar el mismo **sistema de kilajes** y repeticiones para el
 
 El ejemplo parte de un press de banca con 70 kilos. En el primer entrenamiento eliges un peso que te permita hacer 4 series de 6 repeticiones (no más de 6) con 2 o 3 minutos de descanso entre series.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Entrenamiento</th>

@@ -51,7 +51,7 @@ Las columnas muestran el rango del ciclo completo, no una sola semana. La tabla 
 
 El bloque sube y baja el volumen en cuatro pasos. Las semanas uno y tres buscan resistencia con más repeticiones y menos descanso; las dos y cuatro cargan más peso con menos repeticiones.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>
@@ -79,7 +79,7 @@ Este plan se queda con las series rectas y sin técnicas de alta intensidad. El 
 
 El bloque de cuatro semanas se repite con distintos acentos a lo largo de doce meses. La tabla fija el ciclo, las series, las repeticiones y la intensidad de cada mes; la selección de ejercicios sale de los planes enlazados al final, que reparten el trabajo por objetivo.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Mes</th>

@@ -27,7 +27,7 @@ Sirve si has terminado una rehabilitación, si vienes de una lesión ya resuelta
 
 Cada serie dura un minuto y se reparte entre trabajo y descanso. La primera semana casi todo es trabajo; la cuarta, casi todo es descanso y el peso sube. Esa es la progresión: menos tiempo bajo carga y más carga.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

@@ -25,28 +25,28 @@ The first two weeks carry three weight sessions and two long cardio days. Week 3
 
 Volume climbs and the load does not. That is the bet: the same weight with more work behind it. If week 8 leaves you empty, skip it. Repeat weeks 3, 4 and 5 with different exercises, or take a deload and return at week 6.
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr><th>Weeks 1 and 2</th><th>Week 3</th><th>Week 4</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td>Monday: day 1 + intervals<br>Tuesday: long cardio<br>Wednesday: day 2<br>Thursday: long cardio<br>Friday: day 3 + intervals</td>
-      <td>Monday: day 1 + intervals<br>Tuesday: day 2<br>Wednesday: long cardio<br>Thursday: day 3 + intervals<br>Friday: day 1 + intervals</td>
-      <td>Monday: day 2<br>Tuesday: day 3 + intervals<br>Wednesday: long cardio<br>Thursday: day 1 + intervals<br>Friday: day 2</td>
+      <td data-label="Weeks 1 and 2">Monday: day 1 + intervals<br>Tuesday: long cardio<br>Wednesday: day 2<br>Thursday: long cardio<br>Friday: day 3 + intervals</td>
+      <td data-label="Week 3">Monday: day 1 + intervals<br>Tuesday: day 2<br>Wednesday: long cardio<br>Thursday: day 3 + intervals<br>Friday: day 1 + intervals</td>
+      <td data-label="Week 4">Monday: day 2<br>Tuesday: day 3 + intervals<br>Wednesday: long cardio<br>Thursday: day 1 + intervals<br>Friday: day 2</td>
     </tr>
   </tbody>
 </table>
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr><th>Week 5</th><th>Weeks 6 and 7</th><th>Week 8</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td>Monday: day 3 + intervals<br>Tuesday: day 1 + intervals<br>Wednesday: long cardio<br>Thursday: day 2 + intervals<br>Friday: day 3 + intervals</td>
-      <td>Monday: day 1 + intervals<br>Tuesday: day 3 + intervals<br>Wednesday: day 2<br>Thursday: day 1 + intervals<br>Friday: day 3 + intervals<br>Saturday: long cardio<br>Sunday: rest</td>
-      <td>Monday: day 1 + intervals<br>Tuesday: day 2<br>Wednesday: day 3 + intervals<br>Thursday: full rest<br>Friday: day 1 + intervals<br>Saturday: day 2<br>Sunday: day 3 + intervals</td>
+      <td data-label="Week 5">Monday: day 3 + intervals<br>Tuesday: day 1 + intervals<br>Wednesday: long cardio<br>Thursday: day 2 + intervals<br>Friday: day 3 + intervals</td>
+      <td data-label="Weeks 6 and 7">Monday: day 1 + intervals<br>Tuesday: day 3 + intervals<br>Wednesday: day 2<br>Thursday: day 1 + intervals<br>Friday: day 3 + intervals<br>Saturday: long cardio<br>Sunday: rest</td>
+      <td data-label="Week 8">Monday: day 1 + intervals<br>Tuesday: day 2<br>Wednesday: day 3 + intervals<br>Thursday: full rest<br>Friday: day 1 + intervals<br>Saturday: day 2<br>Sunday: day 3 + intervals</td>
     </tr>
   </tbody>
 </table>

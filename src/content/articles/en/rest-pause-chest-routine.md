@@ -25,7 +25,7 @@ The difference from a normal set is the rest. The weight stays the same, and the
 
 ## The week in seven days
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Day</th><th>Session</th><th>Note</th></tr>
   </thead>

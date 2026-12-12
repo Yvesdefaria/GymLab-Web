@@ -237,7 +237,7 @@ Semanas 11 y 12:
 
 ## Cómo repartir la semana y cuánto descansar
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Fase</th><th>Semanas</th><th>Días y repeticiones</th></tr>
   </thead>

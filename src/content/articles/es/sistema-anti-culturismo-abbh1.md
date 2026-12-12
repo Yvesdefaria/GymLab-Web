@@ -23,7 +23,7 @@ Esta página no reproduce el sistema original. La versión que sigue usa 10x3 co
 
 ## La semana de cuatro días
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Día</th><th>Sesión</th><th>Esquema</th></tr>
   </thead>
@@ -45,7 +45,7 @@ Los ejercicios se emparejan en superseries antagonistas: press con remo, sentadi
 
 Cuatro ejercicios ancla: press de banca o fondos con lastre, remo con barra o dominadas, sentadilla o prensa, peso muerto rumano o curl femoral.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Día</th><th>Pareja</th><th>Series x reps</th></tr>
   </thead>

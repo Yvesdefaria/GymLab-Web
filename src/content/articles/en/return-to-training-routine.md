@@ -27,7 +27,7 @@ It works if you have finished rehab, if you are coming back from a resolved inju
 
 Each set lasts one minute, split between work and rest. Week 1 is almost all work; week 4 is almost all rest and the load goes up. That is the progression: less time under load and more load.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

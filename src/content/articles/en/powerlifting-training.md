@@ -29,7 +29,7 @@ The most common mistake is copying a bodybuilding routine and calling it powerli
 
 The plan keeps the classic twelve-week shape in three four-week blocks: volume, transition and maximal strength. The load goes up and the number of reps goes down.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Phase</th><th>Load</th><th>Sets and reps</th></tr>
 </thead>

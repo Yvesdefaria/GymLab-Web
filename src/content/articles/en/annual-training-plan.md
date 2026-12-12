@@ -91,7 +91,7 @@ The machine crunch is done as four descending sets: the weight drops four times 
 
 ### Day 1: back, triceps and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr>
   </thead>
@@ -111,7 +111,7 @@ The machine crunch is done as four descending sets: the weight drops four times 
 
 ### Day 2: chest, biceps, abs and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr>
   </thead>
@@ -131,7 +131,7 @@ The machine crunch is done as four descending sets: the weight drops four times 
 
 ### Day 3: shoulders and legs
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr>
   </thead>
@@ -156,7 +156,7 @@ The machine crunch is done as four descending sets: the weight drops four times 
 
 ### Day 4: chest and back reminder, abs and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr>
   </thead>
@@ -179,7 +179,7 @@ The second phase repeats the structure of the first and changes the exercises. D
 
 Abs get a new routine and are still trained on days 2 and 4.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Sets x reps</th></tr>
   </thead>
@@ -195,7 +195,7 @@ In this routine you rest 30 to 45 seconds between sets and 1 minute between exer
 
 ### Day 1: chest, biceps and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Week 8</th></tr>
   </thead>
@@ -215,7 +215,7 @@ In this routine you rest 30 to 45 seconds between sets and 1 minute between exer
 
 ### Day 2: back, triceps and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Week 8</th></tr>
   </thead>
@@ -235,7 +235,7 @@ In this routine you rest 30 to 45 seconds between sets and 1 minute between exer
 
 ### Day 3: shoulders and legs
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Week 8</th></tr>
   </thead>
@@ -260,7 +260,7 @@ In this routine you rest 30 to 45 seconds between sets and 1 minute between exer
 
 ### Day 4: back and chest reminder, abs and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Week 8</th></tr>
   </thead>
@@ -305,7 +305,7 @@ These sets push the body to its limit and a partner helps in the last reps. If t
 
 ### Day 1: back, triceps and interval cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 9</th><th>Week 10</th><th>Week 11</th><th>Week 12</th></tr>
   </thead>
@@ -325,7 +325,7 @@ These sets push the body to its limit and a partner helps in the last reps. If t
 
 ### Day 2: chest, biceps, abs and interval cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 9</th><th>Week 10</th><th>Week 11</th><th>Week 12</th></tr>
   </thead>
@@ -345,7 +345,7 @@ These sets push the body to its limit and a partner helps in the last reps. If t
 
 ### Day 3: shoulders, legs and interval cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 9</th><th>Week 10</th><th>Week 11</th><th>Week 12</th></tr>
   </thead>
@@ -369,7 +369,7 @@ These sets push the body to its limit and a partner helps in the last reps. If t
 
 ### Day 4: chest and back reminder, abs and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 9</th><th>Week 10</th><th>Week 11</th><th>Week 12</th></tr>
   </thead>
@@ -409,7 +409,7 @@ The rows with a plus sign run as a superset: the two exercises chain with no res
 
 Week 12 ends with three months of steady training behind it, and the body needs to unload. This phase accumulates the most fatigue, which is why the deload lands here and not later.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Week</th><th>Where it falls</th><th>How often it repeats</th><th>Signal to bring it forward</th></tr>
   </thead>
@@ -600,7 +600,7 @@ Every muscle is trained three times a week, except legs, which stay at two. The 
 
 Abs are trained four days a week, with few sets and one exercise for each zone. Zone is a manner of speaking, because the abs work as one unit, as explained in the [order of ab work](/en/ab-workout-routines/) page.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Week</th><th>Days</th><th>Split</th></tr>
   </thead>
@@ -618,7 +618,7 @@ The columns of these three tables are weeks 20, 21, 23 and 24 of the year, which
 
 #### Day 1: chest, biceps and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 20</th><th>Week 21</th><th>Week 23</th><th>Week 24</th></tr>
   </thead>
@@ -641,7 +641,7 @@ The columns of these three tables are weeks 20, 21, 23 and 24 of the year, which
 
 #### Day 2: back, triceps and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 20</th><th>Week 21</th><th>Week 23</th><th>Week 24</th></tr>
   </thead>
@@ -664,7 +664,7 @@ The columns of these three tables are weeks 20, 21, 23 and 24 of the year, which
 
 #### Day 3: shoulders, legs and cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 20</th><th>Week 21</th><th>Week 23</th><th>Week 24</th></tr>
   </thead>
@@ -698,7 +698,7 @@ Rests follow the rep count: 2 minutes before a set of 6, 1:30 before a set of 8,
 
 ### Routine B: weeks 22 and 25
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Day and exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -760,17 +760,17 @@ At week 26 there are two ways to go. The first is to restart the routine from ph
 
 These are eight weeks of compound sets. Volume rises progressively until it ends in a week 8 with six training days.
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr><th>Weeks</th><th>Weekly schedule</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>1 and 2</strong></td><td>Monday day 1 with intervals; Tuesday long cardio; Wednesday day 2; Thursday long cardio; Friday day 3 with intervals; weekend rest</td></tr>
-    <tr><td><strong>3</strong></td><td>Monday day 1 with intervals; Tuesday day 2; Wednesday long cardio; Thursday day 3 with intervals; Friday day 1 with intervals; weekend rest</td></tr>
-    <tr><td><strong>4</strong></td><td>Monday day 2; Tuesday day 3 with intervals; Wednesday long cardio; Thursday day 1 with intervals; Friday day 2; weekend rest</td></tr>
-    <tr><td><strong>5</strong></td><td>Monday day 3 with intervals; Tuesday day 1 with intervals; Wednesday long cardio; Thursday day 2 with intervals; Friday day 3 with intervals; weekend rest</td></tr>
-    <tr><td><strong>6 and 7</strong></td><td>Monday day 1 with intervals; Tuesday day 3 with intervals; Wednesday day 2; Thursday day 1 with intervals; Friday day 3 with intervals; Saturday long cardio; Sunday rest</td></tr>
-    <tr><td><strong>8</strong></td><td>Monday day 1 with intervals; Tuesday day 2; Wednesday day 3 with intervals; Thursday total rest; Friday day 1 with intervals; Saturday day 2; Sunday day 3 with intervals</td></tr>
+    <tr><td data-label="Weeks"><strong>1 and 2</strong></td><td data-label="Weekly schedule">Monday day 1 with intervals; Tuesday long cardio; Wednesday day 2; Thursday long cardio; Friday day 3 with intervals; weekend rest</td></tr>
+    <tr><td data-label="Weeks"><strong>3</strong></td><td data-label="Weekly schedule">Monday day 1 with intervals; Tuesday day 2; Wednesday long cardio; Thursday day 3 with intervals; Friday day 1 with intervals; weekend rest</td></tr>
+    <tr><td data-label="Weeks"><strong>4</strong></td><td data-label="Weekly schedule">Monday day 2; Tuesday day 3 with intervals; Wednesday long cardio; Thursday day 1 with intervals; Friday day 2; weekend rest</td></tr>
+    <tr><td data-label="Weeks"><strong>5</strong></td><td data-label="Weekly schedule">Monday day 3 with intervals; Tuesday day 1 with intervals; Wednesday long cardio; Thursday day 2 with intervals; Friday day 3 with intervals; weekend rest</td></tr>
+    <tr><td data-label="Weeks"><strong>6 and 7</strong></td><td data-label="Weekly schedule">Monday day 1 with intervals; Tuesday day 3 with intervals; Wednesday day 2; Thursday day 1 with intervals; Friday day 3 with intervals; Saturday long cardio; Sunday rest</td></tr>
+    <tr><td data-label="Weeks"><strong>8</strong></td><td data-label="Weekly schedule">Monday day 1 with intervals; Tuesday day 2; Wednesday day 3 with intervals; Thursday total rest; Friday day 1 with intervals; Saturday day 2; Sunday day 3 with intervals</td></tr>
   </tbody>
 </table>
 
@@ -782,7 +782,7 @@ Tri-sets move fast: 10 seconds between each exercise in the block, 2 minutes at 
 
 Abs are trained with as little rest as possible. Once you feel recovered, hit the next set, and do not take more than 15 or 20 minutes to finish. Each routine runs once a week, never at the start of the session.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Ab routine 1</th><th>Sets x reps</th></tr>
   </thead>
@@ -793,7 +793,7 @@ Abs are trained with as little rest as possible. Once you feel recovered, hit th
   </tbody>
 </table>
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Ab routine 2</th><th>Sets x reps</th></tr>
   </thead>
@@ -820,7 +820,7 @@ The exercises are a guide. They can change if equipment is missing for the tri-s
 
 ### Day 1: chest and back
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Block and exercise</th><th>Rounds</th><th>Reps</th></tr>
   </thead>
@@ -840,7 +840,7 @@ The exercises are a guide. They can change if equipment is missing for the tri-s
 
 ### Day 2: legs
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Block and exercise</th><th>Rounds</th><th>Reps</th></tr>
   </thead>
@@ -858,7 +858,7 @@ The exercises are a guide. They can change if equipment is missing for the tri-s
 
 ### Day 3: shoulders and arms
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Block and exercise</th><th>Rounds</th><th>Reps</th></tr>
   </thead>

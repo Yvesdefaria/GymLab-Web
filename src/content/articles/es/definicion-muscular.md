@@ -106,7 +106,7 @@ En la primera restricción, de dos o tres semanas, se da la primera bajada de hi
 
 La pauta de partida sirve igual para una temporada de volumen limpio. Lo que se mueve en la definición son las porciones de carbohidrato; la proteína de cada comida se queda como está. El total diario de cada columna cierra con la tabla de macros de arriba.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr>
       <th>Comida</th>

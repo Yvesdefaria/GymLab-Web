@@ -33,7 +33,7 @@ Con una marca antigua, el autor propone sumar 11,3 kg (25 libras) para proyectar
 
 La primera fase es la de volumen. La sentadilla y el peso muerto se hacen con 5 a 8 series de 5 repeticiones; el press de banca, con 6 a 8 series de 5. La carga se mueve entre el 58 y el 64 % del 1RM y cambia poco de una semana a otra.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Semana</th><th>Días 1 y 2</th><th>Día 3</th></tr>
 </thead>

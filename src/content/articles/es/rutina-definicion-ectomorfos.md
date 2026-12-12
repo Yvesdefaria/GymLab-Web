@@ -74,7 +74,7 @@ Empieza con un peso que puedas levantar cómodamente 10 repeticiones en cada eje
 
 El ejemplo del press de banca muestra cómo se aplica en la práctica.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

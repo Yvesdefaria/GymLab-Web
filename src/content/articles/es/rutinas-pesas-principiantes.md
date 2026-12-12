@@ -25,7 +25,7 @@ Las tres sesiones son de cuerpo completo. Cada una lleva un movimiento de pierna
 
 ## La ola de cuatro semanas
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

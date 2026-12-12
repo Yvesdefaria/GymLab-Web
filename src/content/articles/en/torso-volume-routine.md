@@ -80,7 +80,7 @@ The format is a [superset](/en/supersets/) of synergists: the press loads the mu
 
 The exercises do not change. The sets, the reps and the rest do:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Week</th><th>Sets</th><th>Reps</th></tr>
   </thead>

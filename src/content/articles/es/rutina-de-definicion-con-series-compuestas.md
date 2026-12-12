@@ -25,28 +25,28 @@ Las dos primeras semanas llevan tres sesiones de pesas y dos días de cardio lar
 
 El volumen sube y la carga no. Esa es la apuesta del plan: el mismo peso con más trabajo detrás. Si la semana 8 te deja sin fondo, no la hagas. Repite las semanas 3, 4 y 5 cambiando los ejercicios, o mete una descarga y vuelve a la semana 6.
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr><th>Semanas 1 y 2</th><th>Semana 3</th><th>Semana 4</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td>Lunes: día 1 + intervalos<br>Martes: cardio largo<br>Miércoles: día 2<br>Jueves: cardio largo<br>Viernes: día 3 + intervalos</td>
-      <td>Lunes: día 1 + intervalos<br>Martes: día 2<br>Miércoles: cardio largo<br>Jueves: día 3 + intervalos<br>Viernes: día 1 + intervalos</td>
-      <td>Lunes: día 2<br>Martes: día 3 + intervalos<br>Miércoles: cardio largo<br>Jueves: día 1 + intervalos<br>Viernes: día 2</td>
+      <td data-label="Semanas 1 y 2">Lunes: día 1 + intervalos<br>Martes: cardio largo<br>Miércoles: día 2<br>Jueves: cardio largo<br>Viernes: día 3 + intervalos</td>
+      <td data-label="Semana 3">Lunes: día 1 + intervalos<br>Martes: día 2<br>Miércoles: cardio largo<br>Jueves: día 3 + intervalos<br>Viernes: día 1 + intervalos</td>
+      <td data-label="Semana 4">Lunes: día 2<br>Martes: día 3 + intervalos<br>Miércoles: cardio largo<br>Jueves: día 1 + intervalos<br>Viernes: día 2</td>
     </tr>
   </tbody>
 </table>
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr><th>Semana 5</th><th>Semanas 6 y 7</th><th>Semana 8</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td>Lunes: día 3 + intervalos<br>Martes: día 1 + intervalos<br>Miércoles: cardio largo<br>Jueves: día 2 + intervalos<br>Viernes: día 3 + intervalos</td>
-      <td>Lunes: día 1 + intervalos<br>Martes: día 3 + intervalos<br>Miércoles: día 2<br>Jueves: día 1 + intervalos<br>Viernes: día 3 + intervalos<br>Sábado: cardio largo<br>Domingo: descanso</td>
-      <td>Lunes: día 1 + intervalos<br>Martes: día 2<br>Miércoles: día 3 + intervalos<br>Jueves: descanso total<br>Viernes: día 1 + intervalos<br>Sábado: día 2<br>Domingo: día 3 + intervalos</td>
+      <td data-label="Semana 5">Lunes: día 3 + intervalos<br>Martes: día 1 + intervalos<br>Miércoles: cardio largo<br>Jueves: día 2 + intervalos<br>Viernes: día 3 + intervalos</td>
+      <td data-label="Semanas 6 y 7">Lunes: día 1 + intervalos<br>Martes: día 3 + intervalos<br>Miércoles: día 2<br>Jueves: día 1 + intervalos<br>Viernes: día 3 + intervalos<br>Sábado: cardio largo<br>Domingo: descanso</td>
+      <td data-label="Semana 8">Lunes: día 1 + intervalos<br>Martes: día 2<br>Miércoles: día 3 + intervalos<br>Jueves: descanso total<br>Viernes: día 1 + intervalos<br>Sábado: día 2<br>Domingo: día 3 + intervalos</td>
     </tr>
   </tbody>
 </table>

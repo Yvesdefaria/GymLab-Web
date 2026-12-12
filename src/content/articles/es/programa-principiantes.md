@@ -42,7 +42,7 @@ Las semanas 1 a 3 buscan técnica y costumbre. Las semanas 4 a 6 reparten el cue
 
 Diez ejercicios de cuerpo completo, tres sesiones por semana con 48 horas entre ellas y de 30 a 45 segundos de descanso. La primera semana hace una sola serie de 15 repeticiones por ejercicio; las semanas 2 y 3 suben a dos. El peso se elige para completar las 15 sin perder la técnica.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semanas 2-3</th></tr>
   </thead>

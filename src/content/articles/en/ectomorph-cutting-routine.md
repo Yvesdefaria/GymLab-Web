@@ -74,7 +74,7 @@ Start with a weight you can lift comfortably for 10 reps on each exercise; on th
 
 The bench press example shows how it plays out.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

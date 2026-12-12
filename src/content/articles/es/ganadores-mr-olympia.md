@@ -19,7 +19,7 @@ El Mr. Olympia decide quién es el mejor culturista del mundo durante el año si
 
 La tabla recoge las 62 ediciones, de Larry Scott en 1965 a Nick Walker en 2026. Veinte hombres distintos han ganado el título al menos una vez.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Año</th>

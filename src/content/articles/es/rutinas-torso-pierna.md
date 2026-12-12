@@ -43,7 +43,7 @@ El plan de seis días añade una tercera sesión de torso y otra de pierna. La s
 
 Ocho semanas con la misma estructura y las repeticiones en ola: bajan de 10 a 7 y vuelven a 10. Cuando las repeticiones bajan, la carga sube, aunque sea un poco. Es la regla de siempre, aplicada al reparto: menos repeticiones, más peso; más repeticiones, menos peso.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Reps</th><th>Series y descanso</th></tr>
   </thead>

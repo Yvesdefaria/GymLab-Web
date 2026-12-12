@@ -43,7 +43,7 @@ The six-day plan adds a third torso session and another leg session. The sixth s
 
 Eight weeks with the same structure and reps in a wave: down from 10 to 7 and back to 10. When reps come down, the load goes up, even if only a little. It is the usual rule applied to the split: fewer reps, more weight; more reps, less weight.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Week</th><th>Reps</th><th>Sets and rest</th></tr>
   </thead>

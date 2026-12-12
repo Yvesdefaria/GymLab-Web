@@ -24,7 +24,7 @@ You may not want to use the same **load and rep system** for the second exercise
 
 The example starts from a bench press at 70 kilos. In the first workout you pick a weight that lets you do 4 sets of 6 reps (no more than 6) with 2 or 3 minutes of rest between sets.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Workout</th>

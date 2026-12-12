@@ -20,7 +20,7 @@ If you have been training for a while, the title may sound like a joke. Plenty o
 
 The table is the full progression. Do it three times a week, preferably Monday, Wednesday and Friday. If you are not completely sedentary and have no obesity issues, you can start at week 7.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Week</th><th>Minutes</th><th>Activity</th></tr>
   </thead>

@@ -29,7 +29,7 @@ Tres sesiones por semana, lunes, miércoles y viernes, con los abdominales al fi
 
 ### Lunes: piernas y abdominales
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th></tr>
   </thead>
@@ -46,7 +46,7 @@ Tres sesiones por semana, lunes, miércoles y viernes, con los abdominales al fi
 
 ### Miércoles: hombros y brazos
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th></tr>
   </thead>
@@ -65,7 +65,7 @@ Las cuatro primeras filas bajan a 8-10 repeticiones en la semana 2; el curl en b
 
 ### Viernes: pecho y espalda
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th></tr>
   </thead>
@@ -106,7 +106,7 @@ Son cuatro sesiones que no van seguidas: lunes, martes, jueves y viernes. El dí
 
 ### Día 1: pecho y bíceps
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Comentarios</th></tr>
   </thead>
@@ -123,7 +123,7 @@ Son cuatro sesiones que no van seguidas: lunes, martes, jueves y viernes. El dí
 
 ### Día 2: espalda y tríceps
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Comentarios</th></tr>
   </thead>
@@ -140,7 +140,7 @@ Son cuatro sesiones que no van seguidas: lunes, martes, jueves y viernes. El dí
 
 ### Día 3: hombro y pierna
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Comentarios</th></tr>
   </thead>
@@ -157,7 +157,7 @@ Son cuatro sesiones que no van seguidas: lunes, martes, jueves y viernes. El dí
 
 ### Día 4: pecho y espalda, opcional
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Comentarios</th></tr>
   </thead>
@@ -183,7 +183,7 @@ Todos los ejercicios con barra se pueden hacer con mancuernas. El press de banca
 
 ### Principiantes e intermedios
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Bloque</th><th>Ejercicio</th><th>Series</th><th>Reps</th></tr>
   </thead>
@@ -199,7 +199,7 @@ Todos los ejercicios con barra se pueden hacer con mancuernas. El press de banca
 
 ### Avanzados
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Bloque</th><th>Ejercicio</th><th>Series</th><th>Reps</th></tr>
   </thead>
@@ -267,7 +267,7 @@ Sin soporte en casa, cargar la barra a la espalda para la sentadilla es complica
 
 La primera añade una repetición en la primera y la tercera serie, y luego una en cada serie. Cuando se consigue, se sube el peso un 5 % y se vuelve a 4 x 6.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Repeticiones</th><th>Nota</th></tr>
   </thead>
@@ -282,7 +282,7 @@ La primera añade una repetición en la primera y la tercera serie, y luego una 
 
 Cuando ese ritmo ya no sube, o si apetece una progresión más gradual, se añade una sola repetición cada vez.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Repeticiones</th><th>Nota</th></tr>
   </thead>
@@ -321,7 +321,7 @@ Otra forma de sacar partido a poco peso: una serie de cada ejercicio, con el men
 
 Necesita una barra, discos y un banco ajustable. Para añadir seguridad al press inclinado y al press de banca con agarre cerrado conviene un banco con varios soportes.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Músculo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -341,7 +341,7 @@ Necesita una barra, discos y un banco ajustable. Para añadir seguridad al press
 
 Es la versión con mancuernas del circuito anterior, con la misma estructura de series y vueltas. Necesita mancuernas ajustables o fijas y un banco ajustable.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Músculo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -364,7 +364,7 @@ Con una serie adecuada de bandas elásticas se pueden imitar la mayor parte de l
 
 Estos entrenamientos cubren los músculos grandes del torso. Cada grupo muscular se puede entrenar por separado o dos o tres músculos en la misma sesión.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Grupo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -395,7 +395,7 @@ Trabajar todo el cuerpo en una sola sesión con un volumen alto ocupa demasiado 
 
 ### Día 1: pecho y espalda
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Grupo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -411,7 +411,7 @@ Trabajar todo el cuerpo en una sola sesión con un volumen alto ocupa demasiado 
 
 ### Día 2: hombros, trapecios y brazos
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Grupo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -431,7 +431,7 @@ Trabajar todo el cuerpo en una sola sesión con un volumen alto ocupa demasiado 
 
 El equipo es una barra olímpica y varios discos. La barra pesa 20 kilos y suele ir acompañada de varios discos. En casa, para entrenar piernas viene bien una jaula o una máquina guiada, aunque con precaución este entrenamiento no la necesita: las sentadillas frontales facilitan colocarse uno mismo la barra, que se carga hasta los hombros mucho más fácil que tras la nuca. Las zancadas con barra se hacen con menos peso que la sentadilla, así que tampoco cuesta cargar la barra sobre los hombros.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Grupo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -449,7 +449,7 @@ Con una barra de dominadas hay variedades suficientes para un entrenamiento comp
 
 Como las dominadas no llegan a aislar del todo los brazos, las flexiones con mancuernas o con barra van aparte de este entrenamiento.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Grupo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -466,7 +466,7 @@ Hacen falta unas barras paralelas, un cinturón para cargar peso y al menos una 
 
 Al hacer flexiones en paralelas con y sin peso añadido caben repeticiones altas y bajas en el mismo entrenamiento, y una superserie de flexiones en paralelas y entre bancos trabaja el pectoral a tope. La resistencia en las flexiones entre bancos se añade colocando un disco sobre la parte alta de los muslos.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Grupo</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>

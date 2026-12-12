@@ -249,7 +249,7 @@ To order them, areas fall into three categories:
 - Complex muscle groups: back, shoulders and abs
 - Less important muscles: chest, biceps, triceps, forearms and calves
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr>
       <th>Level</th>

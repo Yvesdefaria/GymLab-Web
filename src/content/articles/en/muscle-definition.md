@@ -106,7 +106,7 @@ The first restriction, two or three weeks long, takes carbohydrates down one ste
 
 The starting pattern works just as well for a clean bulking season. What moves in a cut is the carbohydrate portion; the protein in each meal stays where it is. The daily total in each column closes with the macro table above.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr>
       <th>Meal</th>

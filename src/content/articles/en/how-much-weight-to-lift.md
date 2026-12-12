@@ -78,7 +78,7 @@ Once you know your goal, it is not hard to picture how much weight to use in a s
 
 For example, if your one-rep max on the bench press is 102 kilos, the number of reps you can do at each weight increment might look something like this:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Weight (kg)</th>

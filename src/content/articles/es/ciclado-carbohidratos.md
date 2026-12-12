@@ -66,7 +66,7 @@ Una frase resume el método: come para lo que has hecho y para lo que vas a hace
 
 Hay tres niveles de hidratos: alto, moderado y bajo. Los días altos van a los dos entrenamientos prioritarios, los que tocan los grupos que más necesitas mejorar. El resto se reparte según cuántas veces entrenes.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Sesiones por semana</th><th>Días altos</th><th>Días moderados</th><th>Días bajos</th></tr>
   </thead>
@@ -114,7 +114,7 @@ El culturista del ejemplo, con actividad moderada, pasa de 2.122 a 3.395 calorí
 
 Para ganar músculo se come por encima del gasto; para perder grasa, por debajo. Un 20 % de ajuste es el punto de partida habitual. El tipo somático pide otra cosa: un ectomorfo necesita un 30 % arriba para crecer y solo un 10 % abajo para definir; un endomorfo crece con un 10 % y define bajando un 20 %.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Paso</th><th>Cálculo</th><th>Calorías al día</th></tr>
   </thead>
@@ -137,7 +137,7 @@ En el día moderado los hidratos igualan a la proteína en gramos: 330 g. Entre 
 
 La proteína y la grasa se mantienen toda la semana y solo se mueven los hidratos. Los días altos suben al 125 % del día moderado; los bajos bajan al 75 %.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Nutriente</th><th>Regla</th><th>Ganar masa, 100 kg</th><th>Perder grasa, 100 kg</th></tr>
   </thead>
@@ -164,7 +164,7 @@ El texto original pide seis o siete comidas al día. Tres llevan hidratos y prot
 
 La hora del entrenamiento manda en el horario. Con las sesiones a las 10:00, el día queda así; quien entrene a las 18:00 o a las 8:00 tiene su propia columna.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Comida</th><th>Entreno a las 10:00</th><th>Entreno a las 18:00</th><th>Entreno a las 8:00</th></tr>
   </thead>

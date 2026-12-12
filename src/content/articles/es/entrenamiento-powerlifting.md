@@ -29,7 +29,7 @@ El error más común es copiar una rutina de culturismo y llamarla powerlifting.
 
 El plan mantiene la estructura clásica de doce semanas en tres bloques de cuatro: volumen, transición y fuerza máxima. La carga sube y el número de repeticiones baja.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Fase</th><th>Carga</th><th>Series y repeticiones</th></tr>
 </thead>

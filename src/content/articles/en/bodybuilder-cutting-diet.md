@@ -170,7 +170,7 @@ Amounts are in grams. Every day repeats the same four-meal pattern.
 
 ### 1,354 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -188,7 +188,7 @@ Totals: 140 g protein, 105 g carbohydrate and 41.5 g fat, 1,353.5 kcal.
 
 ### 1,434 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -206,7 +206,7 @@ Totals: 145 g protein, 120 g carbohydrate and 41.5 g fat, 1,433.5 kcal.
 
 ### 1,514 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -224,7 +224,7 @@ Totals: 150 g protein, 135 g carbohydrate and 41.5 g fat, 1,513.5 kcal.
 
 ### 1,614 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -242,7 +242,7 @@ Totals: 160 g protein, 150 g carbohydrate and 41.5 g fat, 1,613.5 kcal.
 
 ### 1,694 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -260,7 +260,7 @@ Totals: 165 g protein, 165 g carbohydrate and 41.5 g fat, 1,693.5 kcal.
 
 ### 2,137 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -278,7 +278,7 @@ Totals: 190 g protein, 225 g carbohydrate and 53 g fat, 2,137 kcal.
 
 ### 2,460 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>
@@ -296,7 +296,7 @@ Totals: 210 g protein, 270 g carbohydrate and 60 g fat, 2,460 kcal.
 
 ### 2,790 kcal menu
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Between meals</th><th>Dinner</th></tr>
   </thead>

@@ -25,7 +25,7 @@ All three sessions are full body. Each one carries a leg movement, a push, a pul
 
 ## The four-week wave
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

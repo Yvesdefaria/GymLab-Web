@@ -79,7 +79,7 @@ El peso muerto admite 4 x 6 si la espalda pide menos series. El remo al mentón 
 
 No hace falta probar un máximo de cinco repeticiones. Elige un peso con el que puedas hacer cinco repeticiones limpias dejando una o dos en reserva; ese peso es tu referencia y equivale al 100 %. De ahí salen los porcentajes.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

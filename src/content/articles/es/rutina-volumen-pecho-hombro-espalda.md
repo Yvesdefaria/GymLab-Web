@@ -80,7 +80,7 @@ El formato es una [superserie](/es/superseries/) de músculos sinérgicos: el pr
 
 Los ejercicios no cambian. Cambian las series, las repeticiones y el descanso:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>

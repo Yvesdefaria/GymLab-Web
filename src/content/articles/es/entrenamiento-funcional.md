@@ -108,7 +108,7 @@ Combina fuerza y coordinación. Puede hacerse contra la pared o en pareja, y es 
 
 Esta progresión de tres niveles mantiene los cinco ejercicios y cambia la dificultad, el volumen y el descanso. Cada fila es una sesión completa.
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr>
       <th>Nivel</th>
@@ -117,9 +117,9 @@ Esta progresión de tres niveles mantiene los cinco ejercicios y cambia la dific
     </tr>
   </thead>
   <tbody>
-    <tr><td><strong>Principiante</strong></td><td>Sentadillas con peso corporal, plancha básica, zancadas estáticas, peso muerto con kettlebell ligero, press con balón medicinal contra la pared</td><td>3 x 12 repeticiones (plancha 20-30 s), descanso de 60-90 s</td></tr>
-    <tr><td><strong>Intermedio</strong></td><td>Sentadillas con salto, plancha lateral alternando, zancadas caminando, peso muerto con kettlebell moderado, press de balón medicinal con lanzamiento</td><td>4 x 12-15 repeticiones (plancha 30-40 s), descanso de 45-60 s</td></tr>
-    <tr><td><strong>Avanzado</strong></td><td>Sentadillas con carga (barra o kettlebell), plancha con apoyo dinámico (pies o manos), zancadas búlgaras, peso muerto con kettlebell pesado, press de balón medicinal en movimiento con rotaciones</td><td>4-5 x 12-15 repeticiones (plancha 45-60 s), descanso de 30-45 s</td></tr>
+    <tr><td data-label="Nivel"><strong>Principiante</strong></td><td data-label="Ejercicios">Sentadillas con peso corporal, plancha básica, zancadas estáticas, peso muerto con kettlebell ligero, press con balón medicinal contra la pared</td><td data-label="Series, repeticiones y descanso">3 x 12 repeticiones (plancha 20-30 s), descanso de 60-90 s</td></tr>
+    <tr><td data-label="Nivel"><strong>Intermedio</strong></td><td data-label="Ejercicios">Sentadillas con salto, plancha lateral alternando, zancadas caminando, peso muerto con kettlebell moderado, press de balón medicinal con lanzamiento</td><td data-label="Series, repeticiones y descanso">4 x 12-15 repeticiones (plancha 30-40 s), descanso de 45-60 s</td></tr>
+    <tr><td data-label="Nivel"><strong>Avanzado</strong></td><td data-label="Ejercicios">Sentadillas con carga (barra o kettlebell), plancha con apoyo dinámico (pies o manos), zancadas búlgaras, peso muerto con kettlebell pesado, press de balón medicinal en movimiento con rotaciones</td><td data-label="Series, repeticiones y descanso">4-5 x 12-15 repeticiones (plancha 45-60 s), descanso de 30-45 s</td></tr>
   </tbody>
 </table>
 

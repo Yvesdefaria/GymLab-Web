@@ -52,7 +52,7 @@ The first session of the week comes after Sunday's rest. On Friday, with the gam
 
 The plan adds sets and cuts reps until week five, then walks the same path back. The first two weeks are for learning the movement with a weight that leaves two reps in reserve; from week three rest reaches 60 seconds and in week five the work gets serious.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

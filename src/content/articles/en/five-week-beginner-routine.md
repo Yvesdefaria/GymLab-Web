@@ -195,7 +195,7 @@ The last week mixes legs and back on Monday, chest and biceps on Wednesday, and 
 
 ## Weekly sets per muscle
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Group</th>

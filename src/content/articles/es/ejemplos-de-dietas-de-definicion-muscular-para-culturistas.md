@@ -170,7 +170,7 @@ Las cantidades van en gramos. Cada día repite el mismo esquema de cuatro tomas.
 
 ### Menú de 1.354 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -188,7 +188,7 @@ Totales: 140 g de proteína, 105 g de hidratos y 41,5 g de grasa, 1.353,5 kcal.
 
 ### Menú de 1.434 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -206,7 +206,7 @@ Totales: 145 g de proteína, 120 g de hidratos y 41,5 g de grasa, 1.433,5 kcal.
 
 ### Menú de 1.514 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -224,7 +224,7 @@ Totales: 150 g de proteína, 135 g de hidratos y 41,5 g de grasa, 1.513,5 kcal.
 
 ### Menú de 1.614 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -242,7 +242,7 @@ Totales: 160 g de proteína, 150 g de hidratos y 41,5 g de grasa, 1.613,5 kcal.
 
 ### Menú de 1.694 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -260,7 +260,7 @@ Totales: 165 g de proteína, 165 g de hidratos y 41,5 g de grasa, 1.693,5 kcal.
 
 ### Menú de 2.137 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -278,7 +278,7 @@ Totales: 190 g de proteína, 225 g de hidratos y 53 g de grasa, 2.137 kcal.
 
 ### Menú de 2.460 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>
@@ -296,7 +296,7 @@ Totales: 210 g de proteína, 270 g de hidratos y 60 g de grasa, 2.460 kcal.
 
 ### Menú de 2.790 kcal
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Entre horas</th><th>Cena</th></tr>
   </thead>

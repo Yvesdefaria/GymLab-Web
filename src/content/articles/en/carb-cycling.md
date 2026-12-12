@@ -66,7 +66,7 @@ One sentence sums up the method: eat for what you have done and for what you are
 
 There are three carbohydrate levels: high, moderate and low. The high days go to the two priority workouts, the ones that train the muscles you most need to improve. The rest splits according to how many times you train.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Sessions per week</th><th>High days</th><th>Moderate days</th><th>Low days</th></tr>
   </thead>
@@ -114,7 +114,7 @@ The bodybuilder in the example, moderately active, goes from 2,122 to 3,395 calo
 
 To gain muscle you eat above expenditure; to lose fat, below. A 20 % adjustment is the usual starting point. Somatotype asks for something else: an ectomorph needs 30 % above to grow and only 10 % below to cut; an endomorph grows on 10 % and cuts by going 20 % down.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Step</th><th>Sum</th><th>Calories a day</th></tr>
   </thead>
@@ -137,7 +137,7 @@ On the moderate day carbohydrate matches protein in grams: 330 g. Together they 
 
 Protein and fat hold all week and only carbohydrate moves. High days go to 125 % of the moderate day; low days drop to 75 %.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Nutrient</th><th>Rule</th><th>Gaining, 100 kg</th><th>Losing fat, 100 kg</th></tr>
   </thead>
@@ -164,7 +164,7 @@ The original text asks for six or seven meals a day. Three carry carbohydrate an
 
 The training hour sets the schedule. With sessions at 10:00, the day looks like this; anyone training at 18:00 or at 8:00 has their own column.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Meal</th><th>Training at 10:00</th><th>Training at 18:00</th><th>Training at 8:00</th></tr>
   </thead>

@@ -23,7 +23,7 @@ This page does not reproduce the original system. The version below uses 10x3 wi
 
 ## The four-day week
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Day</th><th>Session</th><th>Scheme</th></tr>
   </thead>
@@ -45,7 +45,7 @@ Exercises are paired in antagonist supersets: press with row, squat with Romania
 
 Four anchor exercises: bench press or weighted dips, barbell row or pull-ups, squat or leg press, Romanian deadlift or leg curl.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Day</th><th>Pair</th><th>Sets x reps</th></tr>
   </thead>

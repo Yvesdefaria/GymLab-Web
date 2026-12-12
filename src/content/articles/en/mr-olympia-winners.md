@@ -19,7 +19,7 @@ The Mr. Olympia decides who is the best bodybuilder in the world for the followi
 
 The table covers all 62 editions, from Larry Scott in 1965 to Nick Walker in 2026. Twenty different men have won the title at least once.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Year</th>

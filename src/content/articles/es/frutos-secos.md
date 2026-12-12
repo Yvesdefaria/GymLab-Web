@@ -20,7 +20,7 @@ Pocos alimentos concentran tanta energía por unidad de peso. Cien gramos de alm
 
 Los valores son de alimento crudo y sin sal, tomados de una tabla de composición. La castaña aparece en el segundo grupo porque su peso es casi todo hidrato, no porque sea un fruto seco seco.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Fruto seco</th><th>Energía (kcal)</th><th>Grasa (g)</th></tr>
   </thead>
@@ -36,7 +36,7 @@ Los valores son de alimento crudo y sin sal, tomados de una tabla de composició
 
 Los frutos secos secos son otra cosa. La ciruela, el dátil, el higo y la uva pierden agua y concentran azúcar, así que su energía viene de los hidratos y su grasa es mínima.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Fruto seco</th><th>Energía (kcal)</th><th>Grasa (g)</th></tr>
   </thead>

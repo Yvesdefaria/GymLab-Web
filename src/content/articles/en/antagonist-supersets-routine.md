@@ -25,7 +25,7 @@ The goal is time. By alternating, the resting muscle rests while the opposite on
 
 ## The three-day routine
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Day</th><th>Session</th><th>Pairs</th></tr>
   </thead>

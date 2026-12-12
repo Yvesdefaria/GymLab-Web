@@ -38,7 +38,7 @@ If you come from another method, the original asks for two weeks of rest before 
 
 Four sessions in rotation, with several days between each. The reps column gives the range for each set; the plus sign joins two exercises in a superset with no rest between them.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Session</th>

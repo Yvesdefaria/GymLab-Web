@@ -109,7 +109,7 @@ There is no pause inside a pair and 120 seconds at the end. Four weeks with the 
 
 For a stalled advanced lifter, the original text proposes the 5% method. With a 55 kg curl for twelve reps, the sequence is this:
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Session</th><th>Load</th><th>Sets and reps</th></tr>
 </thead>

@@ -237,7 +237,7 @@ Weeks 11 and 12:
 
 ## How to split the week and how long to rest
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Phase</th><th>Weeks</th><th>Days and reps</th></tr>
   </thead>

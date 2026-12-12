@@ -91,7 +91,7 @@ El abdomen en máquina se hace en cuatro series descendentes: el peso baja cuatr
 
 ### Día 1: espalda, tríceps y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th><th>Semana 4</th></tr>
   </thead>
@@ -111,7 +111,7 @@ El abdomen en máquina se hace en cuatro series descendentes: el peso baja cuatr
 
 ### Día 2: pecho, bíceps, abdomen y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th><th>Semana 4</th></tr>
   </thead>
@@ -131,7 +131,7 @@ El abdomen en máquina se hace en cuatro series descendentes: el peso baja cuatr
 
 ### Día 3: hombro y pierna
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th><th>Semana 4</th></tr>
   </thead>
@@ -156,7 +156,7 @@ El abdomen en máquina se hace en cuatro series descendentes: el peso baja cuatr
 
 ### Día 4: recordatorio de pecho y espalda, abdomen y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 1</th><th>Semana 2</th><th>Semana 3</th><th>Semana 4</th></tr>
   </thead>
@@ -179,7 +179,7 @@ La segunda fase repite la estructura de la primera y cambia los ejercicios. En e
 
 El abdomen cambia de rutina y también se entrena los días 2 y 4.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Series x repeticiones</th></tr>
   </thead>
@@ -195,7 +195,7 @@ En esta rutina se descansan de 30 a 45 segundos entre series y 1 minuto entre ej
 
 ### Día 1: pecho, bíceps y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 5</th><th>Semana 6</th><th>Semana 7</th><th>Semana 8</th></tr>
   </thead>
@@ -215,7 +215,7 @@ En esta rutina se descansan de 30 a 45 segundos entre series y 1 minuto entre ej
 
 ### Día 2: espalda, tríceps y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 5</th><th>Semana 6</th><th>Semana 7</th><th>Semana 8</th></tr>
   </thead>
@@ -235,7 +235,7 @@ En esta rutina se descansan de 30 a 45 segundos entre series y 1 minuto entre ej
 
 ### Día 3: hombro y pierna
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 5</th><th>Semana 6</th><th>Semana 7</th><th>Semana 8</th></tr>
   </thead>
@@ -260,7 +260,7 @@ En esta rutina se descansan de 30 a 45 segundos entre series y 1 minuto entre ej
 
 ### Día 4: recordatorio de espalda y pecho, abdomen y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 5</th><th>Semana 6</th><th>Semana 7</th><th>Semana 8</th></tr>
   </thead>
@@ -305,7 +305,7 @@ Estas series llevan el cuerpo al límite y conviene un compañero que ayude en l
 
 ### Día 1: espalda, tríceps y cardio de intervalos
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 9</th><th>Semana 10</th><th>Semana 11</th><th>Semana 12</th></tr>
   </thead>
@@ -325,7 +325,7 @@ Estas series llevan el cuerpo al límite y conviene un compañero que ayude en l
 
 ### Día 2: pecho, bíceps, abdomen y cardio de intervalos
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 9</th><th>Semana 10</th><th>Semana 11</th><th>Semana 12</th></tr>
   </thead>
@@ -345,7 +345,7 @@ Estas series llevan el cuerpo al límite y conviene un compañero que ayude en l
 
 ### Día 3: hombro, pierna y cardio de intervalos
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 9</th><th>Semana 10</th><th>Semana 11</th><th>Semana 12</th></tr>
   </thead>
@@ -369,7 +369,7 @@ Estas series llevan el cuerpo al límite y conviene un compañero que ayude en l
 
 ### Día 4: recordatorio de pecho y espalda, abdomen y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 9</th><th>Semana 10</th><th>Semana 11</th><th>Semana 12</th></tr>
   </thead>
@@ -409,7 +409,7 @@ Las filas que llevan un signo más se hacen en superserie: se encadenan los dos 
 
 Al acabar la semana 12 se llevan tres meses de entrenamiento constante y toca descargar. Es la fase que más fatiga acumula: por eso la descarga viene aquí y no más tarde.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Dónde cae</th><th>Cada cuánto se repite</th><th>Señal para adelantarla</th></tr>
   </thead>
@@ -600,7 +600,7 @@ Cada músculo se entrena tres veces por semana, salvo la pierna, que se queda en
 
 El abdomen se entrena cuatro días a la semana, con pocas series y un ejercicio para cada zona. La zona es una forma de hablar, porque el abdomen trabaja como una unidad, tal y como se explica en el [orden de trabajo de los abdominales](/es/rutinas-ejercicios-abdominales/).
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Días</th><th>Reparto</th></tr>
   </thead>
@@ -618,7 +618,7 @@ Las columnas de estas tres tablas son las semanas 20, 21, 23 y 24 del año, que 
 
 #### Día 1: pecho, bíceps y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 20</th><th>Semana 21</th><th>Semana 23</th><th>Semana 24</th></tr>
   </thead>
@@ -641,7 +641,7 @@ Las columnas de estas tres tablas son las semanas 20, 21, 23 y 24 del año, que 
 
 #### Día 2: espalda, tríceps y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 20</th><th>Semana 21</th><th>Semana 23</th><th>Semana 24</th></tr>
   </thead>
@@ -664,7 +664,7 @@ Las columnas de estas tres tablas son las semanas 20, 21, 23 y 24 del año, que 
 
 #### Día 3: hombro, pierna y cardio
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Ejercicio</th><th>Semana 20</th><th>Semana 21</th><th>Semana 23</th><th>Semana 24</th></tr>
   </thead>
@@ -698,7 +698,7 @@ Los descansos se ajustan al número de repeticiones de la serie: 2 minutos antes
 
 ### Rutina B: semanas 22 y 25
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Día y ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
   </thead>
@@ -760,17 +760,17 @@ Al llegar a la semana 26 hay dos caminos. El primero es repetir la rutina desde 
 
 Son ocho semanas de series compuestas. El volumen sube de forma progresiva hasta terminar en una semana 8 de seis días de entrenamiento.
 
-<table class="text-table">
+<table data-table="prose" class="text-table">
   <thead>
     <tr><th>Semanas</th><th>Reparto semanal</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>1 y 2</strong></td><td>Lunes día 1 con intervalos; martes cardio largo; miércoles día 2; jueves cardio largo; viernes día 3 con intervalos; fin de semana descanso</td></tr>
-    <tr><td><strong>3</strong></td><td>Lunes día 1 con intervalos; martes día 2; miércoles cardio largo; jueves día 3 con intervalos; viernes día 1 con intervalos; fin de semana descanso</td></tr>
-    <tr><td><strong>4</strong></td><td>Lunes día 2; martes día 3 con intervalos; miércoles cardio largo; jueves día 1 con intervalos; viernes día 2; fin de semana descanso</td></tr>
-    <tr><td><strong>5</strong></td><td>Lunes día 3 con intervalos; martes día 1 con intervalos; miércoles cardio largo; jueves día 2 con intervalos; viernes día 3 con intervalos; fin de semana descanso</td></tr>
-    <tr><td><strong>6 y 7</strong></td><td>Lunes día 1 con intervalos; martes día 3 con intervalos; miércoles día 2; jueves día 1 con intervalos; viernes día 3 con intervalos; sábado cardio largo; domingo descanso</td></tr>
-    <tr><td><strong>8</strong></td><td>Lunes día 1 con intervalos; martes día 2; miércoles día 3 con intervalos; jueves descanso total; viernes día 1 con intervalos; sábado día 2; domingo día 3 con intervalos</td></tr>
+    <tr><td data-label="Semanas"><strong>1 y 2</strong></td><td data-label="Reparto semanal">Lunes día 1 con intervalos; martes cardio largo; miércoles día 2; jueves cardio largo; viernes día 3 con intervalos; fin de semana descanso</td></tr>
+    <tr><td data-label="Semanas"><strong>3</strong></td><td data-label="Reparto semanal">Lunes día 1 con intervalos; martes día 2; miércoles cardio largo; jueves día 3 con intervalos; viernes día 1 con intervalos; fin de semana descanso</td></tr>
+    <tr><td data-label="Semanas"><strong>4</strong></td><td data-label="Reparto semanal">Lunes día 2; martes día 3 con intervalos; miércoles cardio largo; jueves día 1 con intervalos; viernes día 2; fin de semana descanso</td></tr>
+    <tr><td data-label="Semanas"><strong>5</strong></td><td data-label="Reparto semanal">Lunes día 3 con intervalos; martes día 1 con intervalos; miércoles cardio largo; jueves día 2 con intervalos; viernes día 3 con intervalos; fin de semana descanso</td></tr>
+    <tr><td data-label="Semanas"><strong>6 y 7</strong></td><td data-label="Reparto semanal">Lunes día 1 con intervalos; martes día 3 con intervalos; miércoles día 2; jueves día 1 con intervalos; viernes día 3 con intervalos; sábado cardio largo; domingo descanso</td></tr>
+    <tr><td data-label="Semanas"><strong>8</strong></td><td data-label="Reparto semanal">Lunes día 1 con intervalos; martes día 2; miércoles día 3 con intervalos; jueves descanso total; viernes día 1 con intervalos; sábado día 2; domingo día 3 con intervalos</td></tr>
   </tbody>
 </table>
 
@@ -782,7 +782,7 @@ Las triseries se mueven rápido: 10 segundos entre cada ejercicio del bloque, 2 
 
 El abdomen se hace con el mínimo descanso posible. En cuanto te sientas recuperado, ataca la siguiente serie, y no tardes más de 15 o 20 minutos en terminar. Cada rutina se hace una vez por semana, nunca al principio del entrenamiento.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Rutina de abdomen 1</th><th>Series x repeticiones</th></tr>
   </thead>
@@ -793,7 +793,7 @@ El abdomen se hace con el mínimo descanso posible. En cuanto te sientas recuper
   </tbody>
 </table>
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Rutina de abdomen 2</th><th>Series x repeticiones</th></tr>
   </thead>
@@ -820,7 +820,7 @@ Los ejercicios son orientativos. Se pueden cambiar si falta algún aparato para 
 
 ### Día 1: pecho y espalda
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Bloque y ejercicio</th><th>Rondas</th><th>Repeticiones</th></tr>
   </thead>
@@ -840,7 +840,7 @@ Los ejercicios son orientativos. Se pueden cambiar si falta algún aparato para 
 
 ### Día 2: pierna
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Bloque y ejercicio</th><th>Rondas</th><th>Repeticiones</th></tr>
   </thead>
@@ -858,7 +858,7 @@ Los ejercicios son orientativos. Se pueden cambiar si falta algún aparato para 
 
 ### Día 3: hombro y brazo
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Bloque y ejercicio</th><th>Rondas</th><th>Repeticiones</th></tr>
   </thead>

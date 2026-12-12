@@ -29,7 +29,7 @@ Three sessions a week, Monday, Wednesday and Friday, with abs at the end of Mond
 
 ### Monday: legs and abs
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th></tr>
   </thead>
@@ -46,7 +46,7 @@ Three sessions a week, Monday, Wednesday and Friday, with abs at the end of Mond
 
 ### Wednesday: shoulders and arms
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th></tr>
   </thead>
@@ -65,7 +65,7 @@ The first four rows drop to 8-10 reps in week 2; the incline bench curl, the dip
 
 ### Friday: chest and back
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th></tr>
   </thead>
@@ -106,7 +106,7 @@ Four sessions that are not consecutive: Monday, Tuesday, Thursday and Friday. Da
 
 ### Day 1: chest and biceps
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Comments</th></tr>
   </thead>
@@ -123,7 +123,7 @@ Four sessions that are not consecutive: Monday, Tuesday, Thursday and Friday. Da
 
 ### Day 2: back and triceps
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Comments</th></tr>
   </thead>
@@ -140,7 +140,7 @@ Four sessions that are not consecutive: Monday, Tuesday, Thursday and Friday. Da
 
 ### Day 3: shoulders and legs
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Comments</th></tr>
   </thead>
@@ -157,7 +157,7 @@ Four sessions that are not consecutive: Monday, Tuesday, Thursday and Friday. Da
 
 ### Day 4: chest and back, optional
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Comments</th></tr>
   </thead>
@@ -183,7 +183,7 @@ Every barbell exercise can be done with dumbbells. The bench press becomes floor
 
 ### Beginners and intermediates
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Block</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -199,7 +199,7 @@ Every barbell exercise can be done with dumbbells. The bench press becomes floor
 
 ### Advanced
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Block</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -267,7 +267,7 @@ Without a rack at home, loading a bar across your back for the squat is awkward.
 
 The first ladder adds a rep to the first and third set, then one to every set. Once that works, add 5 % to the bar and go back to 4 x 6.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Week</th><th>Reps</th><th>Note</th></tr>
   </thead>
@@ -282,7 +282,7 @@ The first ladder adds a rep to the first and third set, then one to every set. O
 
 When that pace stops working, or if you want a more gradual climb, add a single rep at a time.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Week</th><th>Reps</th><th>Note</th></tr>
   </thead>
@@ -321,7 +321,7 @@ Another way to get mileage out of light plates: one set of each exercise with as
 
 It needs a bar, plates and an adjustable bench. A bench with several supports adds safety to the incline press and the close-grip bench press.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Muscle</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -341,7 +341,7 @@ It needs a bar, plates and an adjustable bench. A bench with several supports ad
 
 This is the dumbbell version of the circuit above, with the same set and round structure. It needs adjustable or fixed dumbbells and an adjustable bench.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Muscle</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -364,7 +364,7 @@ With a decent set of resistance bands you can imitate most barbell and dumbbell 
 
 These sessions cover the big muscles of the torso. Each muscle group can be trained on its own, or two or three muscles in the same session.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Group</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -395,7 +395,7 @@ Training the whole body in one session at a high volume takes too long, so the p
 
 ### Day 1: chest and back
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Group</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -411,7 +411,7 @@ Training the whole body in one session at a high volume takes too long, so the p
 
 ### Day 2: shoulders, traps and arms
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Group</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -431,7 +431,7 @@ Training the whole body in one session at a high volume takes too long, so the p
 
 The equipment is an Olympic bar and plates. The bar weighs 20 kilos and usually comes with several plates. At home, a rack or a guided machine is handy for leg training, though with care this workout does not need one: front squats make it easier to load the bar yourself, since it comes up to the shoulders far more easily than behind the neck. Barbell lunges use less weight than the squat, so getting the bar onto the shoulders is not hard either.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Group</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -449,7 +449,7 @@ With a pull-up bar there are enough variations for a complete back workout. Wide
 
 Since pull-ups do not isolate the arms completely, dumbbell or barbell curls go separately from this workout.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Group</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>
@@ -466,7 +466,7 @@ You need a set of parallel bars, a weight belt and at least one dumbbell or plat
 
 With weighted and unweighted dips in the same session you can run both high and low reps, and a superset of parallel bar dips and bench dips works the pectoral hard. Resistance on bench dips comes from a plate placed on the top of the thighs.
 
-<table class="text-table">
+<table data-table="matrix" class="text-table">
   <thead>
     <tr><th>Group</th><th>Exercise</th><th>Sets</th><th>Reps</th></tr>
   </thead>

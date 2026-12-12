@@ -25,7 +25,7 @@ El objetivo es tiempo. Al alternar, el músculo que descansa lo hace mientras el
 
 ## La rutina de tres días
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Día</th><th>Sesión</th><th>Parejas</th></tr>
   </thead>

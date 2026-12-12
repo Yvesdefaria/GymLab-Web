@@ -42,7 +42,7 @@ Weeks 1 to 3 chase technique and habit. Weeks 4 to 6 split the body into two ses
 
 Ten full-body exercises, three sessions a week with 48 hours between them and 30 to 45 seconds of rest. Week 1 does a single set of 15 reps per exercise; weeks 2 and 3 rise to two. The weight is chosen so you can complete 15 reps without losing form.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Exercise</th><th>Week 1</th><th>Weeks 2-3</th></tr>
   </thead>

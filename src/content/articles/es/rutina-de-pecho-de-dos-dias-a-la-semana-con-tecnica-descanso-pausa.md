@@ -25,7 +25,7 @@ La diferencia con una serie normal está en el descanso. El peso no cambia y las
 
 ## La semana en siete días
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Día</th><th>Sesión</th><th>Nota</th></tr>
   </thead>

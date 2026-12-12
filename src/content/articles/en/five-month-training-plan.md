@@ -21,7 +21,7 @@ The plan is built for intermediates and advanced lifters. With four days a week 
 
 Three sets of 12 reps on every exercise, one minute of rest between sets and two to three minutes between exercises. You do not reach absolute failure: at most, on the last set of each exercise and without forced reps. After the weights, 20 minutes of steady cardio at a moderate pace. Abs are trained two days a week, before the cardio.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Day</th><th>Session</th><th>Sets x reps</th></tr>
 </thead>
@@ -48,7 +48,7 @@ The archive's session C totals 33 sets: eleven exercises at three sets. Too much
 
 The same exercise block, now at 3 x 8-10 and to failure. Rest a minute and a half between sets, up to two if fatigue bites, and never more than two. Early sets should stop one rep short of failure; the last one should reach it. Cardio and abs stay the same, with more weight on the cable and more incline on the bench.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Day</th><th>Session</th><th>Sets x reps</th></tr>
 </thead>
@@ -64,7 +64,7 @@ The same exercise block, now at 3 x 8-10 and to failure. Rest a minute and a hal
 
 Reps go down and sets go up: 4 x 5-6 per exercise, with two to two and a half minutes between sets and three between exercises. The exercises marked with an asterisk in the archive do 3 x 8 with one minute of rest: pec deck, hammer curl, cable row, rope pushdown, Arnold press, leg extension, lying leg curl and seated calf raise. Weight goes up again and the work moves closer to failure, carefully, because the loads are high. Abs move to 5 x 8-12. Session C keeps the set trim from phase 1.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Day</th><th>Session</th><th>Sets x reps</th></tr>
 </thead>

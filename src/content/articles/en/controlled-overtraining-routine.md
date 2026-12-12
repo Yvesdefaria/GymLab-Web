@@ -33,7 +33,7 @@ If you have never trained at this frequency, start with two sessions a week and 
 
 There are only three sets per exercise and they go to failure. Weight rises each week just enough for the last set to sit on the limit, inside the rep range for that week. Week one feels easy; weeks three and four are the hard ones.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Week</th>

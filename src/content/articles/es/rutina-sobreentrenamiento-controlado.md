@@ -33,7 +33,7 @@ Si nunca has entrenado con esta frecuencia, empieza con dos sesiones semanales y
 
 Solo hay tres series por ejercicio y se llevan al fallo. El peso sube cada semana lo justo para que la última serie quede al límite, dentro del rango que toca. La primera semana cuesta poco; la tercera y la cuarta son las duras.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Semana</th>

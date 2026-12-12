@@ -68,7 +68,7 @@ The weekly volume breaks down like this:
 
 In this version you use the same intensity for the whole session, whatever the machine, to maximise the amount of fat you remove. Research shows that peak fat use happens between 70% and 80% of maximum heart rate.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Intensity (%Max HR)</th><th>Time</th></tr>
   </thead>
@@ -113,7 +113,7 @@ This system also keeps your metabolism higher after training. If you want the ve
 
 This is one of the hardest goals in bodybuilding: doing aerobics and losing fat without losing muscle. You can try this stationary bike programme three times a week.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Intensity (%Max HR)</th><th>Time</th></tr>
   </thead>
@@ -132,7 +132,7 @@ This is one of the hardest goals in bodybuilding: doing aerobics and losing fat 
 
 In this session you alternate high intensities during the first half and low intensities during the second. Try it.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Intensity (%Max HR)</th><th>Time</th></tr>
   </thead>

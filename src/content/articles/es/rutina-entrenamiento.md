@@ -21,7 +21,7 @@ El plan está pensado para intermedios y avanzados. Con cuatro días a la semana
 
 Tres series de 12 repeticiones en cada ejercicio, un minuto de descanso entre series y de dos a tres minutos entre ejercicios. No se llega al fallo absoluto: como mucho, en la última serie de cada ejercicio y sin repeticiones forzadas. Después de las pesas, 20 minutos de cardio continuo a ritmo medio. El abdomen se entrena dos días a la semana, antes del cardio.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Día</th><th>Sesión</th><th>Series x reps</th></tr>
 </thead>
@@ -48,7 +48,7 @@ La sesión C del archivo suma 33 series: once ejercicios a tres series. Demasiad
 
 El mismo bloque de ejercicios, ahora a 3 x 8-10 y al fallo. Se descansa minuto y medio entre series, hasta dos si la fatiga aprieta, y nunca más de dos. En las primeras series conviene quedarse a una repetición del fallo; en la última, llegar. El cardio y el abdomen siguen igual, con algo más de peso en la polea y más inclinación en el banco.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Día</th><th>Sesión</th><th>Series x reps</th></tr>
 </thead>
@@ -64,7 +64,7 @@ El mismo bloque de ejercicios, ahora a 3 x 8-10 y al fallo. Se descansa minuto y
 
 Bajan las repeticiones y suben las series: 4 x 5-6 por ejercicio, con dos minutos o dos y medio de descanso entre series y tres entre ejercicios. Los ejercicios marcados con asterisco en el archivo hacen 3 x 8 con un minuto de descanso: contractora, curl martillo, remo en polea, jalones con cuerda, press Arnold, extensiones, femoral tumbado y gemelo sentado. El peso sube otra vez y el trabajo se acerca al fallo, con cuidado por las cargas altas. El abdomen pasa a 5 x 8-12. En la sesión C se mantiene el recorte de series de la fase 1.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
 <thead>
 <tr><th>Día</th><th>Sesión</th><th>Series x reps</th></tr>
 </thead>

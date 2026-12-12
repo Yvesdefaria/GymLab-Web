@@ -20,7 +20,7 @@ Si llevas tiempo haciendo deporte, puede que el título te suene a broma. Hay mu
 
 La tabla es la progresión completa. Hazla tres veces por semana, preferiblemente lunes, miércoles y viernes. Si no eres totalmente sedentario y no tienes problemas de obesidad, puedes empezar directamente por la semana 7.
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr><th>Semana</th><th>Minutos</th><th>Actividad</th></tr>
   </thead>

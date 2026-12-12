@@ -195,7 +195,7 @@ La última semana mezcla pierna y espalda el lunes, pecho y bíceps el miércole
 
 ## Series por músculo y semana
 
-<table class="text-table">
+<table data-table="numbers" class="text-table">
   <thead>
     <tr>
       <th>Grupo</th>
