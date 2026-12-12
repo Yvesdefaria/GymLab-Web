@@ -267,20 +267,31 @@
   overflow-wrap: anywhere;
 }
 
-/* The table scrolls inside its own box so a 360 px screen never scrolls the page. */
+/* A wide comparison table scrolls inside its own box so a 360 px screen never
+   scrolls the page. Tables of three columns or fewer have nothing to scroll: the
+   forced 44rem minimum was what pushed the percentage and goal tables past their
+   container and left the third column cut off. */
 .calc-page__table {
+  max-width: 100%;
   margin-top: 1rem;
-  overflow-x: auto;
   border: 1px solid var(--color-border);
+}
+
+.calc-page__table:has(table thead tr > th:nth-child(4)) {
+  overflow-x: auto;
 }
 
 .calc-page__table table {
   width: 100%;
-  min-width: 44rem;
+  min-width: 0;
   border-collapse: collapse;
   color: var(--color-muted);
   font-size: 0.92rem;
   text-align: left;
+}
+
+.calc-page__table:has(table thead tr > th:nth-child(4)) table {
+  min-width: 44rem;
 }
 
 .calc-page__table th,

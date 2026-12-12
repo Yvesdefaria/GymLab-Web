@@ -358,26 +358,47 @@ h1 {
 /* Every routine table shares the same three column widths, so Series and Reps
    land on the same x across all eleven tables. On phones the fixed geometry is
    what broke text-heavy tables (a 21% column shreds "Pecho, espalda, hombros"),
-   so it only applies from tablet width up. */
+   so it only applies from tablet width up. Tables with four or more columns keep
+   the automatic layout at every width: pinning three widths and letting the rest
+   share the remainder is what pushed the week-by-week plan tables out of their
+   container. */
 @media (min-width: 768px) {
-  .article-body table {
+  .article-body table:not(:has(thead tr > th:nth-child(4))) {
     table-layout: fixed;
   }
 
-  .article-body th:nth-child(1),
-  .article-body td:nth-child(1) {
+  .article-body table:not(:has(thead tr > th:nth-child(4))) th:nth-child(1),
+  .article-body table:not(:has(thead tr > th:nth-child(4))) td:nth-child(1) {
     width: var(--article-col-1);
   }
 
-  .article-body th:nth-child(2),
-  .article-body td:nth-child(2) {
+  .article-body table:not(:has(thead tr > th:nth-child(4))) th:nth-child(2),
+  .article-body table:not(:has(thead tr > th:nth-child(4))) td:nth-child(2) {
     width: var(--article-col-2);
   }
 
-  .article-body th:nth-child(3),
-  .article-body td:nth-child(3) {
+  .article-body table:not(:has(thead tr > th:nth-child(4))) th:nth-child(3),
+  .article-body table:not(:has(thead tr > th:nth-child(4))) td:nth-child(3) {
     width: var(--article-col-3);
   }
+}
+
+/* Wide tables: the browser distributes by content, the type steps down half a
+   point and the padding tightens, so five short columns fit the same 100% instead
+   of overflowing it. Nothing scrolls. */
+.article-body table:has(thead tr > th:nth-child(4)) {
+  table-layout: auto;
+  font-size: 0.88rem;
+}
+
+.article-body table:has(thead tr > th:nth-child(4)) th,
+.article-body table:has(thead tr > th:nth-child(4)) td {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.article-body table:has(thead tr > th:nth-child(4)) thead th:not(:first-child) {
+  text-align: left;
 }
 
 .article-body thead th {
@@ -482,6 +503,24 @@ h1 {
     font-size: 0.85rem;
     line-height: 1.35;
   }
+
+  .article-body table:has(thead tr > th:nth-child(4)) {
+    font-size: 0.76rem;
+  }
+
+  .article-body table:has(thead tr > th:nth-child(4)) th,
+  .article-body table:has(thead tr > th:nth-child(4)) td {
+    padding: 0.4rem 0.3rem;
+  }
+
+  .article-body table:has(thead tr > th:nth-child(4)) tbody td:first-child {
+    font-size: 0.8rem;
+  }
+
+  .article-body table:has(thead tr > th:nth-child(4)) tbody td:nth-child(2),
+  .article-body table:has(thead tr > th:nth-child(4)) tbody td:nth-child(3) {
+    font-size: 0.76rem;
+  }
 }
 
 .article-body img {
@@ -568,6 +607,16 @@ h1 {
 .article-hub a:hover {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
+}
+
+/* The section and block nav and the pager belong to the article, not to a grid
+   column: auto-placement used to drop them into the index column, where the sticky
+   table of contents painted over the label. They now take a row of their own. */
+@media (min-width: 900px) {
+  .article-hub,
+  .article-pager {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Previous and next inside the section: the same order the section page lists,
