@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import rehypeTableVariants from './src/lib/rehype-table-variants.mjs';
 
 const ORIGIN = 'https://gymlab.dev';
 
@@ -86,6 +87,13 @@ export default defineConfig({
   site: 'https://gymlab.dev',
   // Directory output with an explicit slash, so a page never answers to two URLs.
   trailingSlash: 'always',
+  markdown: {
+    // Every table is tagged by the shape of its content (numbers, explainer,
+    // matrix, prose) and every body cell carries its column name, so the
+    // stylesheet can stop treating four incompatible jobs as one pattern and a
+    // phone can stack a prose table into rows.
+    rehypePlugins: [rehypeTableVariants],
+  },
   integrations: [
     articleImages(),
     mdx(),

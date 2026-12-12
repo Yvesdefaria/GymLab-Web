@@ -611,11 +611,12 @@ h1 {
 
 /* The section and block nav and the pager belong to the article, not to a grid
    column: auto-placement used to drop them into the index column, where the sticky
-   table of contents painted over the label. They now take a row of their own. */
+   table of contents painted over the label. They now sit in the reading column, so
+   their left edge lines up with the text instead of stretching across the gutter. */
 @media (min-width: 900px) {
   .article-hub,
   .article-pager {
-    grid-column: 1 / -1;
+    grid-column: 2;
   }
 }
 
@@ -676,5 +677,97 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .article-pager__link {
     transition: none;
+  }
+}
+
+/* Table variants, tagged at build time by src/lib/rehype-table-variants.mjs from
+   the shape of the content, so four different jobs stop sharing one pattern.
+   HTML tables written directly in Markdown keep the column-count fallback above. */
+
+/* Numbers: right-aligned with tabular figures, so a column of "4 x 6-8" can be
+   compared down its axis instead of read one row at a time. */
+.article-body table[data-table='numbers'] th:not(:first-child),
+.article-body table[data-table='numbers'] td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Matrix: four or more short columns. The browser sizes by content and the type
+   steps down, so the table stays inside its column instead of escaping it. */
+.article-body table[data-table='matrix'] {
+  table-layout: auto;
+  font-size: 0.88rem;
+}
+
+.article-body table[data-table='matrix'] thead th:not(:first-child) {
+  text-align: left;
+}
+
+.article-body table[data-table='matrix'] th,
+.article-body table[data-table='matrix'] td {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+/* Prose: cells hold sentences, so the label column takes the room it needs. */
+.article-body table[data-table='prose'] {
+  table-layout: auto;
+  font-size: 0.9rem;
+}
+
+.article-body table[data-table='prose'] td,
+.article-body table[data-table='prose'] th {
+  line-height: 1.55;
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .article-body table[data-table='matrix'] {
+    font-size: 0.76rem;
+  }
+
+  .article-body table[data-table='matrix'] th,
+  .article-body table[data-table='matrix'] td {
+    padding: 0.4rem 0.3rem;
+  }
+
+  /* A menu of seven meals is not a table on a phone: each row becomes a block
+     with its column name in front of every value. */
+  .article-body table[data-table='prose'] {
+    display: block;
+    font-size: 0.88rem;
+  }
+
+  .article-body table[data-table='prose'] thead {
+    display: none;
+  }
+
+  .article-body table[data-table='prose'] tbody,
+  .article-body table[data-table='prose'] tr,
+  .article-body table[data-table='prose'] td {
+    display: block;
+    width: auto;
+  }
+
+  .article-body table[data-table='prose'] tr {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--floor-rule);
+  }
+
+  .article-body table[data-table='prose'] td {
+    padding: 0 0 0.4rem;
+    border: 0;
+  }
+
+  .article-body table[data-table='prose'] td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 }
