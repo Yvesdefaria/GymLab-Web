@@ -19,6 +19,8 @@ Public website for **GymLab** (local-first training app; app repo: `ProyectoGymL
 - `npm run build:images` — generate the card, og and responsive hero variants from `src/assets/content`
 - `npm run preview` — preview the build
 - `npm run check:images` — hero, responsive variants, card and og exist; new articles carry the attribution fields
+- `node scripts/find-table-edge-cases.mjs` — after a build, lists the pages whose tables are most likely to break a narrow layout (most columns, longest cell, longest unbroken word, prose tables, calculators). Measure those at 320, 360, 390, 768, 900 and 1280px, never only at a comfortable width.
+- `node scripts/tag-html-tables.mjs [--check]` — tags HTML tables in the articles with their content shape (`numbers`, `matrix`, `prose`); Markdown tables get the same tag from `src/lib/rehype-table-variants.mjs` at build time.
 - `npm run check:i18n` — post-build gate, 46,108 assertions: routes, canonical/hreflang agreement, redirects, sitemap alternates, the JSON-LD shape, the search index and the header hooks. Run it **after** `npm run build`.
 
 ## Structure
