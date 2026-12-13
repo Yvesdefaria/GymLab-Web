@@ -771,3 +771,68 @@ h1 {
     text-transform: uppercase;
   }
 }
+
+/* Edge cases found by measuring at 320, 360 and 390px, not at a comfortable width.
+   A matrix of five columns cannot fit 320px at any readable size, and the page
+   container clips it, so the last column simply disappeared. Below 768px a matrix
+   scrolls inside itself instead, with a shadow on the edge that still has content,
+   so the reader can see there is more. */
+@media (max-width: 767px) {
+  .article-body table[data-table='matrix'] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, var(--color-bg) 30%, transparent) left / 1.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--color-bg) 30%, transparent) right / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.55), transparent) left / 0.6rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.55), transparent) right / 0.6rem 100% no-repeat scroll;
+  }
+
+  .article-body table[data-table='matrix'] th,
+  .article-body table[data-table='matrix'] td {
+    white-space: nowrap;
+  }
+
+  .article-body table[data-table='matrix'] tbody td:first-child,
+  .article-body table[data-table='matrix'] tbody th:first-child {
+    white-space: normal;
+    min-width: 7.5rem;
+  }
+}
+
+/* The sticky index had no height limit: on a laptop with about 600px of usable
+   height, a sixteen-entry index left its last entries unreachable. It now scrolls
+   inside itself when it is taller than the space under the header. */
+@media (min-width: 900px) {
+  .article-index {
+    max-height: calc(100vh - var(--article-sticky-top) - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+/* At 320px a three-column table still came out 3 to 9px wider than its column:
+   no cell overflowed, but the uppercase, letter-spaced headers ("REPETICIONES",
+   "POR QUÉ FUNCIONA") set a minimum width the three columns could not share.
+   Below 400px headers tighten their tracking and may break, and cells lose a
+   little padding. Matrices keep their own scroll and are left out. */
+@media (max-width: 399px) {
+  .article-body table:not([data-table='matrix']) thead th {
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body table:not([data-table='matrix']) th,
+  .article-body table:not([data-table='matrix']) td {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+
+  .article-body table:not([data-table='matrix']) td {
+    overflow-wrap: anywhere;
+  }
+}

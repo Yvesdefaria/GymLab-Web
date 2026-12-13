@@ -361,3 +361,28 @@
     grid-column: 1 / -1;
   }
 }
+
+/* On the narrowest phones a three-column explainer still overflowed by up to 70px:
+   the padding and the display face of the header set a minimum width the column
+   could not reach. Tighter cells and wrapping headers make it fit; if a future
+   table still cannot, it scrolls inside its own box instead of being clipped. */
+@media (max-width: 479px) {
+  .calc-page__table {
+    overflow-x: auto;
+  }
+
+  .calc-page__table table {
+    font-size: 0.82rem;
+  }
+
+  .calc-page__table th,
+  .calc-page__table td {
+    padding: 0.55rem 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .calc-page__table thead th {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+}
