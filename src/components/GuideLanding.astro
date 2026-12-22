@@ -52,7 +52,7 @@ const nodes = [
 const pageHref = (target: number) => guidePageHref(lang, pair, target);
 ---
 
-<BaseLayout title={title} description={description} alternates={data.alternates}>
+<BaseLayout title={title} description={description} alternates={data.alternates} noindex={page > 1}>
   <section class="floor-section guides-library">
     <div class="frame">
       <nav class="guides-library__crumbs" aria-label={copy.breadcrumbs}>

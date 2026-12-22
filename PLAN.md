@@ -398,9 +398,11 @@ The rest of the audit below still applies.
 - [x] **Social card completed** (2026-10-29, `99f1ed2`): `twitter:image:alt`, `og:image:type` and
       `og:locale:alternate`, plus three gate assertions per landing.
 - **Deliberately not done, with reasons:**
-      - `lastmod` in the sitemap: the only value available is the build date, which moves on
-        docs-only commits. A `lastmod` that is not the content's real change date teaches Google to
-        distrust the field, which is the opposite of what it is for.
+      - ~~`lastmod` in the sitemap~~ — done on 2026-12-22: the date is each article's own
+        `updated` frontmatter, read when the config loads, so it is the content's real
+        change date and not the build date. Guide, section and home pages have no single
+        source date and carry no `lastmod`. Paginated list pages became `noindex` and left
+        the sitemap in the same change (1,708 URLs, 1,574 with a date, 0 paginated).
       - A per-locale OG image: there is one card for both locales; `og:locale:alternate` declares the
         other audience without inventing a second design. Worth doing only when someone can compose
         an English card that matches the Spanish one.

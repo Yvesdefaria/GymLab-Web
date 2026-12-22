@@ -32,6 +32,26 @@ const ARTICLE_PAIRS = JSON.parse(
   readFileSync(new URL('./src/data/article-pairs.json', import.meta.url), 'utf8'),
 );
 
+// Real change dates for the sitemap: every article's `updated` frontmatter, read
+// from the same file the build renders, keyed by its public path. Block, section
+// and home pages have no single source date, so they get no lastmod instead of a
+// build date that would move on any commit.
+const ARTICLE_LAST_MODIFIED = new Map();
+for (const [esSlug, enSlug] of ARTICLE_PAIRS) {
+  for (const [lang, slug] of [
+    ['es', esSlug],
+    ['en', enSlug],
+  ]) {
+    const source = readFileSync(
+      new URL(`./src/content/articles/${lang}/${slug.slice(1)}.md`, import.meta.url),
+      'utf8',
+    );
+    const frontmatter = source.slice(0, source.indexOf('\n---', 4));
+    const updated = /^updated:\s*"(\d{4}-\d{2}-\d{2})"/m.exec(frontmatter);
+    if (updated) ARTICLE_LAST_MODIFIED.set(`/${lang}${slug}/`, updated[1]);
+  }
+}
+
 // Localized block and section paths for the guides cascade. The route pages,
 // page alternates and the i18n gate read the same map.
 const GUIDE_ROUTE_MAP = JSON.parse(
@@ -105,8 +125,13 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { es: 'es', en: 'en' },
       },
-      // The unprefixed paths are redirect stubs, never content.
-      filter: (page) => /^\/(?:es|en)\//.test(new URL(page).pathname),
+      // The unprefixed paths are redirect stubs, never content. Paginated list
+      // pages are noindex (see GuideLanding) and stay out of the sitemap so the
+      // two signals agree.
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return /^\/(?:es|en)\//.test(pathname) && !PAGE_SEGMENT.test(pathname.replace(/\/$/, ''));
+      },
       // @astrojs/sitemap pairs locales by path, which no longer works now that the
       // English calculators have their own slugs. The alternates are rebuilt from
       // ROUTE_PAIRS so the sitemap and the markup publish the same three links.
@@ -114,8 +139,10 @@ export default defineConfig({
         const url = new URL(item.url);
         const pair = pairFor(url.pathname);
         if (!pair) return item;
+        const lastmod = ARTICLE_LAST_MODIFIED.get(url.pathname);
         return {
           ...item,
+          ...(lastmod ? { lastmod } : {}),
           links: [
             { lang: 'es', url: withSlash('es', pair.es) },
             { lang: 'en', url: withSlash('en', pair.en) },
