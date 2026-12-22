@@ -409,6 +409,29 @@ The rest of the audit below still applies.
 
 ### T16 — Cloudflare, open items
 
+- [ ] **DNSSEC DS record at DonDominio** (started 2026-12-22): DNSSEC is `pending` at Cloudflare
+      with DS `gymlab.dev. 3600 IN DS 2371 13 2
+      43A41D0594573D313F7B22E2E66B5171E3CC03F96A03AC54F68C87A06FA24440` (key tag 2371,
+      algorithm 13, digest SHA-256). Add that DS at the registrar; the zone only becomes `active`
+      once it resolves there. Until then the domain resolves but is not validated.
+- [x] **Cloudflare hardening applied on 2026-12-22** (all read back after the write):
+      - *Rate limit*: the existing 100 req/10 s per IP rule no longer counts verified bots
+        (`not cf.client.bot`) nor `/robots.txt`, `/sitemap-index.xml`, `/sitemap-0.xml`; it was
+        throttling the crawlers of the 1,139 URLs still waiting for a first crawl.
+      - *WAF custom rules*: added `(not cf.edge.server_port in {80 443}) or (not http.host in
+        {"gymlab.dev" "www.gymlab.dev" "app.gymlab.dev"})` — Cloudflare serves proxied zones on
+        alternate ports (verified: 8443, 2053, 2083 returned 200) and the wildcard certificate
+        accepted forged hosts (24 requests became 530 origin DNS errors). The exploit-probe rule
+        now also covers `.svn`, `telescope`, `*.js.map`, `squirrelmail`, `roundcube`,
+        `includes/config.inc.php`, `actuator`, `nomad`, `secrets`, `info.php`, `appsettings.json`,
+        `env.js`, `config.js`. Live check: ports, unknown hosts and every probe path answer 403.
+      - *Cache*: immutable 1-year rule for `gymlab.dev`/`www` `/_astro/*` and `/fonts/*` (echoed as
+        `CF-Cache-Status: HIT`, `Cache-Control: public, max-age=31536000, immutable`). It mirrors the
+        `app.gymlab.dev/assets/*` rule; only those two rules are set.
+      - *SSL*: `full` → `full (strict)`.
+      - *Bot Fight Mode*: on (`fight_mode` + `enable_js`); `ai_bots_protection` stays `disabled` on
+        purpose so AI answers can still cite the site.
+      - *`workers.dev`*: the worker subdomain is off; `gymlab.dev` and `www.gymlab.dev` stay.
 - [ ] **Web Analytics beacon on `app.gymlab.dev`** — **blocked by decision, not technique**: it is a new
       collection that the privacy policy and Play Data Safety do not declare yet, and the app repo
       requires an approved manual push. The three steps go together. Owner chose to pause it on
